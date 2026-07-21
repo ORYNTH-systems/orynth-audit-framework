@@ -1,0 +1,73 @@
+﻿{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "title":  "ORYNTH Assessment Configuration",
+    "type":  "object",
+    "additionalProperties":  false,
+    "required":  [
+                     "assessment_id",
+                     "organization",
+                     "system",
+                     "system_version",
+                     "framework_version",
+                     "control_catalog_version",
+                     "scope",
+                     "lead_assessor",
+                     "audit_authority",
+                     "assessment_status"
+                 ],
+    "properties":  {
+                       "assessment_id":  {
+                                             "type":  "string",
+                                             "pattern":  "^AUDIT-[0-9]{4,}$"
+                                         },
+                       "organization":  {
+                                            "minLength":  1,
+                                            "type":  "string"
+                                        },
+                       "system":  {
+                                      "minLength":  1,
+                                      "type":  "string"
+                                  },
+                       "system_version":  {
+                                              "minLength":  1,
+                                              "type":  "string"
+                                          },
+                       "framework_version":  {
+                                                 "minLength":  1,
+                                                 "type":  "string"
+                                             },
+                       "control_catalog_version":  {
+                                                       "minLength":  1,
+                                                       "type":  "string"
+                                                   },
+                       "scope":  {
+                                     "minLength":  1,
+                                     "type":  "string"
+                                 },
+                       "lead_assessor":  {
+                                             "minLength":  1,
+                                             "type":  "string"
+                                         },
+                       "audit_authority":  {
+                                               "minLength":  1,
+                                               "type":  "string"
+                                           },
+                       "assessment_status":  {
+                                                 "type":  "string",
+                                                 "enum":  [
+                                                              "AUTHORIZED",
+                                                              "SCOPING",
+                                                              "EVIDENCE_COLLECTION",
+                                                              "ASSESSMENT",
+                                                              "FINDINGS_OPEN",
+                                                              "REMEDIATION",
+                                                              "VALIDATION",
+                                                              "REPORTING",
+                                                              "COMPLETE",
+                                                              "SUSPENDED",
+                                                              "CANCELLED",
+                                                              "NOT_ASSESSABLE"
+                                                          ]
+                                             }
+                   }
+}

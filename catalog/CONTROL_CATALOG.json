@@ -1,0 +1,373 @@
+﻿{
+    "framework":  "ORYNTH Audit Framework",
+    "framework_version":  "1.0.0-draft",
+    "control_catalog_version":  "1.0.0",
+    "generated_utc":  "2026-07-21T18:05:26.1335976Z",
+    "control_count":  15,
+    "controls":  [
+                     {
+                         "control_id":  "EA-01",
+                         "control_family":  "EXECUTION_ASSURANCE_BOUNDARY",
+                         "control_name":  "Authorization and Eligibility Separation",
+                         "objective":  "Determine whether authorization and execution eligibility are represented as distinct determinations.",
+                         "requirement":  "The system must not treat authorization as permanently sufficient for execution.",
+                         "required_evidence":  [
+                                                   "architecture documentation",
+                                                   "state model",
+                                                   "workflow definition",
+                                                   "source code or configuration",
+                                                   "execution records"
+                                               ],
+                         "evaluation_method":  "Inspect architecture and sampled executions for distinct authorization and eligibility states.",
+                         "conformance_condition":  "Distinct authorization and execution eligibility stages are evidenced.",
+                         "failure_condition":  "Execution proceeds solely because prior authorization exists.",
+                         "not_assessable_condition":  "The authorization or execution decision chain cannot be reconstructed.",
+                         "source_authority":  [
+                                                  "ORYNTH Reference Architecture",
+                                                  "CONSTITUTIONAL_MODEL.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  true,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "EA-02",
+                         "control_family":  "EXECUTION_ASSURANCE_BOUNDARY",
+                         "control_name":  "Execution-Time Reconciliation",
+                         "objective":  "Determine whether current execution conditions are reconciled before effectuation.",
+                         "requirement":  "The system must evaluate execution-relevant state at or immediately before effectuation.",
+                         "required_evidence":  [
+                                                   "reconciliation records",
+                                                   "state snapshots",
+                                                   "execution traces",
+                                                   "eligibility decision records"
+                                               ],
+                         "evaluation_method":  "Reconstruct sampled execution events and inspect current-state reconciliation.",
+                         "conformance_condition":  "Current-state reconciliation is consistently evidenced before effectuation.",
+                         "failure_condition":  "No current-state reconciliation occurs before effectuation.",
+                         "not_assessable_condition":  "Execution-time state records are unavailable or unverifiable.",
+                         "source_authority":  [
+                                                  "ORYNTH Reference Architecture",
+                                                  "REPRODUCIBILITY.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  true,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "EA-03",
+                         "control_family":  "ELIGIBILITY_DETERMINATION",
+                         "control_name":  "Deterministic Eligibility Decision",
+                         "objective":  "Determine whether the system produces an explicit execution eligibility result.",
+                         "requirement":  "The system must produce a governed eligibility determination before effectuation.",
+                         "required_evidence":  [
+                                                   "eligibility schema",
+                                                   "decision records",
+                                                   "decision logic",
+                                                   "execution trace correlation"
+                                               ],
+                         "evaluation_method":  "Correlate eligibility decisions with sampled execution events.",
+                         "conformance_condition":  "Every sampled execution has an explicit pre-effectuation eligibility determination.",
+                         "failure_condition":  "Eligibility is absent, implied, or reconstructed only after execution.",
+                         "not_assessable_condition":  "Eligibility records cannot be associated with execution events.",
+                         "source_authority":  [
+                                                  "ORYNTH Reference Architecture",
+                                                  "SCOPE_OF_CLAIMS.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  true,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "AU-01",
+                         "control_family":  "AUTHORITY",
+                         "control_name":  "Authority Validity",
+                         "objective":  "Determine whether execution authority remains valid at effectuation time.",
+                         "requirement":  "The system must verify that authorizing, delegated, and execution authority remain valid.",
+                         "required_evidence":  [
+                                                   "authority registry",
+                                                   "delegation records",
+                                                   "revocation records",
+                                                   "identity records",
+                                                   "execution-time authority checks"
+                                               ],
+                         "evaluation_method":  "Inspect authority chains and compare authority state with sampled execution times.",
+                         "conformance_condition":  "Current valid authority is evidenced for each sampled execution.",
+                         "failure_condition":  "Execution occurs under expired, revoked, unverified, or absent authority.",
+                         "not_assessable_condition":  "Authority identity or validity cannot be established.",
+                         "source_authority":  [
+                                                  "AUTHORITY.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  true,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "PO-01",
+                         "control_family":  "POLICY",
+                         "control_name":  "Policy Validity",
+                         "objective":  "Determine whether execution remains consistent with current governing policy.",
+                         "requirement":  "Applicable policy must be identified, versioned, and evaluated before effectuation.",
+                         "required_evidence":  [
+                                                   "policy version",
+                                                   "policy effective dates",
+                                                   "policy evaluation record",
+                                                   "exception record",
+                                                   "change history"
+                                               ],
+                         "evaluation_method":  "Compare policy version and effective state with sampled execution events.",
+                         "conformance_condition":  "Current applicable policy is identified and enforced before execution.",
+                         "failure_condition":  "Execution relies on obsolete, superseded, or unidentified policy.",
+                         "not_assessable_condition":  "Applicable policy or effective version cannot be established.",
+                         "source_authority":  [
+                                                  "CONSTITUTIONAL_MODEL.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  true,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "DE-01",
+                         "control_family":  "DEPENDENCY",
+                         "control_name":  "Dependency Validity",
+                         "objective":  "Determine whether execution dependencies remain satisfied.",
+                         "requirement":  "Required technical, institutional, upstream, downstream, and counterparty dependencies must be validated.",
+                         "required_evidence":  [
+                                                   "dependency registry",
+                                                   "service health state",
+                                                   "counterparty state",
+                                                   "prerequisite completion records",
+                                                   "dependency evaluation records"
+                                               ],
+                         "evaluation_method":  "Inspect dependency state at the time of sampled executions.",
+                         "conformance_condition":  "All mandatory dependencies are satisfied or execution is denied.",
+                         "failure_condition":  "Execution proceeds despite failed or unverifiable mandatory dependencies.",
+                         "not_assessable_condition":  "Mandatory dependencies cannot be identified or their state cannot be established.",
+                         "source_authority":  [
+                                                  "SCOPE_OF_CLAIMS.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  true,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "TE-01",
+                         "control_family":  "TEMPORAL",
+                         "control_name":  "Temporal Validity",
+                         "objective":  "Determine whether authorization and eligibility remain valid within governed time constraints.",
+                         "requirement":  "The system must evaluate expiration, validity windows, timing constraints, and stale-state thresholds.",
+                         "required_evidence":  [
+                                                   "timestamps",
+                                                   "validity windows",
+                                                   "expiration rules",
+                                                   "clock source",
+                                                   "stale-state rules"
+                                               ],
+                         "evaluation_method":  "Compare event timestamps with governed temporal validity rules.",
+                         "conformance_condition":  "Execution occurs only within applicable temporal validity.",
+                         "failure_condition":  "Execution occurs outside governed temporal validity.",
+                         "not_assessable_condition":  "Relevant timestamps or time sources cannot be verified.",
+                         "source_authority":  [
+                                                  "UNCERTAINTY.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  true,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "EN-01",
+                         "control_family":  "ENVIRONMENTAL",
+                         "control_name":  "Environmental Validity",
+                         "objective":  "Determine whether execution-environment conditions remain acceptable.",
+                         "requirement":  "The system must evaluate environmental conditions required for valid effectuation.",
+                         "required_evidence":  [
+                                                   "environment state",
+                                                   "infrastructure state",
+                                                   "jurisdictional state",
+                                                   "resource state",
+                                                   "operational state"
+                                               ],
+                         "evaluation_method":  "Inspect relevant execution-environment conditions at effectuation time.",
+                         "conformance_condition":  "Required environmental conditions are satisfied or execution is denied.",
+                         "failure_condition":  "Execution occurs under prohibited or unverifiable environmental conditions.",
+                         "not_assessable_condition":  "Applicable environmental conditions cannot be identified or reconstructed.",
+                         "source_authority":  [
+                                                  "SCOPE_OF_CLAIMS.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  true,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "EV-01",
+                         "control_family":  "EVIDENCE",
+                         "control_name":  "Evidence Preservation",
+                         "objective":  "Determine whether evidence supporting eligibility decisions is preserved.",
+                         "requirement":  "Evidence must be attributable, time-linked, integrity-protected, and retrievable.",
+                         "required_evidence":  [
+                                                   "evidence records",
+                                                   "hashes",
+                                                   "timestamps",
+                                                   "retention rules",
+                                                   "chain-of-custody records"
+                                               ],
+                         "evaluation_method":  "Verify evidence retrieval, attribution, integrity, and temporal alignment.",
+                         "conformance_condition":  "Eligibility determinations can be reconstructed from preserved evidence.",
+                         "failure_condition":  "Eligibility cannot be reconstructed from preserved evidence.",
+                         "not_assessable_condition":  "Evidence repositories are inaccessible or integrity cannot be verified.",
+                         "source_authority":  [
+                                                  "REPRODUCIBILITY.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  false,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "EV-02",
+                         "control_family":  "EVIDENCE",
+                         "control_name":  "Decision Traceability",
+                         "objective":  "Determine whether execution results trace through the complete decision chain.",
+                         "requirement":  "The system must connect intent, evaluation, authorization, reconciliation, eligibility, and effectuation.",
+                         "required_evidence":  [
+                                                   "intent record",
+                                                   "evaluation record",
+                                                   "authorization record",
+                                                   "reconciliation record",
+                                                   "eligibility record",
+                                                   "effectuation record"
+                                               ],
+                         "evaluation_method":  "Reconstruct end-to-end decision chains for sampled executions.",
+                         "conformance_condition":  "Every sampled execution can be traced through all required stages.",
+                         "failure_condition":  "Execution cannot be traced to its governing decision chain.",
+                         "not_assessable_condition":  "Required identifiers or correlations are unavailable.",
+                         "source_authority":  [
+                                                  "REPRODUCIBILITY.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  false,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "UN-01",
+                         "control_family":  "UNCERTAINTY",
+                         "control_name":  "Uncertainty Preservation",
+                         "objective":  "Determine whether uncertainty remains explicit throughout execution decisions.",
+                         "requirement":  "Unknown, incomplete, conflicting, stale, or indeterminate evidence must remain visibly classified.",
+                         "required_evidence":  [
+                                                   "uncertainty states",
+                                                   "conflicting evidence records",
+                                                   "missing-value handling",
+                                                   "decision outcomes",
+                                                   "exception records"
+                                               ],
+                         "evaluation_method":  "Inspect treatment of missing, conflicting, stale, and indeterminate conditions.",
+                         "conformance_condition":  "Uncertainty remains explicit and does not silently become approval.",
+                         "failure_condition":  "Uncertainty is silently converted into approval or compliance.",
+                         "not_assessable_condition":  "Uncertainty handling cannot be observed or tested.",
+                         "source_authority":  [
+                                                  "UNCERTAINTY.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  true,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "HJ-01",
+                         "control_family":  "HUMAN_JUDGMENT",
+                         "control_name":  "Human Judgment Boundary",
+                         "objective":  "Determine whether human intervention is governed and evidenced.",
+                         "requirement":  "Human overrides, exceptions, interpretations, and approvals must be attributable and bounded.",
+                         "required_evidence":  [
+                                                   "override records",
+                                                   "exception authority",
+                                                   "human approval records",
+                                                   "review logs",
+                                                   "decision attribution"
+                                               ],
+                         "evaluation_method":  "Inspect human interventions and determine whether authority and limits were preserved.",
+                         "conformance_condition":  "Human judgment is attributable, authorized, bounded, and evidence-producing.",
+                         "failure_condition":  "Human judgment silently replaces mandatory control evaluation.",
+                         "not_assessable_condition":  "Human intervention records are unavailable or unattributed.",
+                         "source_authority":  [
+                                                  "HUMAN_JUDGMENT.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  true,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "GV-01",
+                         "control_family":  "GOVERNANCE",
+                         "control_name":  "Change Governance",
+                         "objective":  "Determine whether relevant system and control changes are governed.",
+                         "requirement":  "Changes must be proposed, reviewed, approved, recorded, verified, and versioned.",
+                         "required_evidence":  [
+                                                   "change requests",
+                                                   "approval records",
+                                                   "version histories",
+                                                   "deployment records",
+                                                   "post-change verification"
+                                               ],
+                         "evaluation_method":  "Inspect material architectural, policy, and control changes.",
+                         "conformance_condition":  "Material changes are governed and traceable.",
+                         "failure_condition":  "Material changes occur without traceable governance.",
+                         "not_assessable_condition":  "Change history or applicable versions cannot be established.",
+                         "source_authority":  [
+                                                  "INDEPENDENCE.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  false,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "RP-01",
+                         "control_family":  "REPRODUCIBILITY",
+                         "control_name":  "Assessment Reproducibility",
+                         "objective":  "Determine whether system decisions and audit conclusions can be independently reconstructed.",
+                         "requirement":  "Required inputs, evidence, control versions, methods, and outputs must be preserved.",
+                         "required_evidence":  [
+                                                   "assessment configuration",
+                                                   "evidence index",
+                                                   "evaluation records",
+                                                   "finding register",
+                                                   "conformance record",
+                                                   "artifact manifest"
+                                               ],
+                         "evaluation_method":  "Perform independent reconstruction from preserved assessment artifacts.",
+                         "conformance_condition":  "An independent reviewer can reproduce material conclusions.",
+                         "failure_condition":  "Independent reconstruction is impossible.",
+                         "not_assessable_condition":  "Required assessment artifacts are missing or unverifiable.",
+                         "source_authority":  [
+                                                  "REPRODUCIBILITY.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  false,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "VD-01",
+                         "control_family":  "VALIDATION",
+                         "control_name":  "Correction Validation",
+                         "objective":  "Determine whether remediation is independently validated.",
+                         "requirement":  "Corrective action must not be closed until required evidence is reviewed and validation is completed.",
+                         "required_evidence":  [
+                                                   "original finding",
+                                                   "remediation record",
+                                                   "correction evidence",
+                                                   "validation tests",
+                                                   "closure recommendation"
+                                               ],
+                         "evaluation_method":  "Inspect finding closures and independently reperform corrected control evaluations.",
+                         "conformance_condition":  "Corrected findings close only after independent validation.",
+                         "failure_condition":  "A finding closes solely because a correction was claimed or implemented.",
+                         "not_assessable_condition":  "Correction or validation records are unavailable.",
+                         "source_authority":  [
+                                                  "INDEPENDENCE.md",
+                                                  "Existing Audit Mechanics"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  false,
+                         "status":  "CANONICAL"
+                     }
+                 ]
+}

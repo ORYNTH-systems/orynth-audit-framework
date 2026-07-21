@@ -1,0 +1,13 @@
+﻿{
+    "assessment_id":  "AUDIT-0001",
+    "organization":  "Reference Organization",
+    "system":  "Deferred Execution Platform",
+    "system_version":  "1.0.0",
+    "framework_version":  "1.0.0-draft",
+    "control_catalog_version":  "1.0.0",
+    "scope":  "Reference execution path demonstrating authorization-to-effectuation failure.",
+    "lead_assessor":  "ORYNTH Reference Assessor",
+    "audit_authority":  "ORYNTH Audit Framework Reference Assessment",
+    "assessment_status":  "COMPLETE",
+    "created_utc":  "2026-07-21T18:05:27.8550302Z"
+}

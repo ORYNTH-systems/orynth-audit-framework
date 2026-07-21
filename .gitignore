@@ -1,0 +1,43 @@
+﻿# ORYNTH Audit Framework
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Python / temporary environments
+__pycache__/
+*.pyc
+.env
+
+# PowerShell temporary files
+*.tmp
+*.temp
+
+# Runtime backups
+*.bak
+*.bak-*
+*.pre-*
+
+# Diagnostic output
+diagnostics/*.log
+diagnostics/*.txt
+
+# Local audit execution artifacts
+audit-workspace/*/PHASE*-LIFECYCLE-*.log
+audit-workspace/*/PHASE*-COMPLETION-EVIDENCE-*/
+
+# Local release staging
+release-staging/
+
+# Build artifacts
+dist/
+build/
+
+# Temporary exports
+*.zip
+*.tar
+*.gz

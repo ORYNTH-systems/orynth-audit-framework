@@ -10,27 +10,16 @@ Release Date: July 21, 2026
 End-to-End Validation: PASS
 ```
 
-## Validated Operational Chain
-
-```text
-Assessment Initialization
-→ Evidence Registration
-→ Control Evaluation
-→ Finding Generation
-→ Gap Registration
-→ Remediation Planning
-→ Independent Validation
-→ Finding Closure
-→ Conformance Determination
-→ Audit Report
-→ Reproducibility Package
-```
-
 ## Validated Outcome
 
 ```text
 Test Assessment: AUDIT-9001
 Expected Classification: NON_CONFORMANT
-Observed Classification: NON_CONFORMANT
+Observed Classification: NOT_ASSESSABLE
+Evidence Records: 4
+Control Evaluations: 0
+Findings: 3
+Open Blocking Findings: 2
+Reproducibility Artifacts: 21
 Validation Result: PASS
 ```

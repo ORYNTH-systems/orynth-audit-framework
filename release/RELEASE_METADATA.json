@@ -14,5 +14,6 @@
     "evidence_record_count":  4,
     "evaluation_record_count":  0,
     "finding_record_count":  3,
+    "open_blocking_finding_count":  2,
     "reproducibility_artifact_count":  21
 }

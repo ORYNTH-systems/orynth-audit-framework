@@ -483,9 +483,9 @@
         "ArtifactPath":  "release\\RELEASE_METADATA.json",
         "ArtifactType":  "JSON",
         "FrameworkVersion":  "1.0.0-rc1",
-        "SHA256":  "BC0931142072E4526416C19314880C17625244A58733B1A1A83D2D852DE8CA46",
-        "SizeBytes":  661,
-        "ModifiedUTC":  "2026-07-21T18:17:52.6930632Z"
+        "SHA256":  "91B6E19F7608EE10E808551F5656776C29EA42E2776964B23CF5A919CB5D371B",
+        "SizeBytes":  701,
+        "ModifiedUTC":  "2026-07-21T18:57:24.9441758Z"
     },
     {
         "ArtifactPath":  "release\\RELEASE_NOTES_v1.0.0-rc1.md",
@@ -499,9 +499,9 @@
         "ArtifactPath":  "release\\RELEASE_STAMP.md",
         "ArtifactType":  "MARKDOWN",
         "FrameworkVersion":  "1.0.0-rc1",
-        "SHA256":  "8E3F83FF7AE1321813B0DC607BADD7FD730D8CF90434614352E5639776A1BB61",
-        "SizeBytes":  786,
-        "ModifiedUTC":  "2026-07-21T18:17:52.7738378Z"
+        "SHA256":  "984B32D3C7629D8A3E1D854164202BDFF93F17BA18C7CD43B6FAB81AAAFD1609",
+        "SizeBytes":  575,
+        "ModifiedUTC":  "2026-07-21T18:57:25.0221993Z"
     },
     {
         "ArtifactPath":  "schemas\\ASSESSMENT_CONFIGURATION_SCHEMA.json",
@@ -675,9 +675,9 @@
         "ArtifactPath":  "validation\\PHASE_6_VALIDATION.md",
         "ArtifactType":  "MARKDOWN",
         "FrameworkVersion":  "1.0.0-rc1",
-        "SHA256":  "BEFC2FA1D84643B81709180E6508871AD8E2A7F882924098356589858CCCD0A7",
+        "SHA256":  "6B5F42ED6451D3BD7D866CC88A73F12D792E3E4A41151889F8B34F00B736126F",
         "SizeBytes":  715,
-        "ModifiedUTC":  "2026-07-21T18:17:52.8916089Z"
+        "ModifiedUTC":  "2026-07-21T18:57:25.0998406Z"
     },
     {
         "ArtifactPath":  "VERSION",
@@ -685,6 +685,6 @@
         "FrameworkVersion":  "1.0.0-rc1",
         "SHA256":  "99594E9F6F42CC957CCAA97F6583D7973E4A284C87CCDEECD273EC1D3D6B3A06",
         "SizeBytes":  14,
-        "ModifiedUTC":  "2026-07-21T18:17:52.6333029Z"
+        "ModifiedUTC":  "2026-07-21T18:57:24.8884357Z"
     }
 ]

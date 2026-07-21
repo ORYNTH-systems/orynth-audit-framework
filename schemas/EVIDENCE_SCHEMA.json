@@ -1,0 +1,99 @@
+﻿{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "title":  "ORYNTH Audit Evidence Record",
+    "type":  "object",
+    "additionalProperties":  false,
+    "required":  [
+                     "evidence_id",
+                     "assessment_id",
+                     "evidence_class",
+                     "title",
+                     "source_system",
+                     "source_artifact",
+                     "created_timestamp",
+                     "collected_timestamp",
+                     "custodian",
+                     "integrity_method",
+                     "associated_control_ids",
+                     "admissibility_status",
+                     "verification_status"
+                 ],
+    "properties":  {
+                       "evidence_id":  {
+                                           "type":  "string",
+                                           "pattern":  "^EVID-[0-9]{4,}$"
+                                       },
+                       "assessment_id":  {
+                                             "type":  "string",
+                                             "pattern":  "^AUDIT-[0-9]{4,}$"
+                                         },
+                       "evidence_class":  {
+                                              "type":  "string"
+                                          },
+                       "title":  {
+                                     "minLength":  1,
+                                     "type":  "string"
+                                 },
+                       "source_system":  {
+                                             "minLength":  1,
+                                             "type":  "string"
+                                         },
+                       "source_artifact":  {
+                                               "minLength":  1,
+                                               "type":  "string"
+                                           },
+                       "created_timestamp":  {
+                                                 "type":  "string",
+                                                 "format":  "date-time"
+                                             },
+                       "collected_timestamp":  {
+                                                   "type":  "string",
+                                                   "format":  "date-time"
+                                               },
+                       "custodian":  {
+                                         "minLength":  1,
+                                         "type":  "string"
+                                     },
+                       "integrity_method":  {
+                                                "minLength":  1,
+                                                "type":  "string"
+                                            },
+                       "sha256":  {
+                                      "type":  [
+                                                   "string",
+                                                   "null"
+                                               ],
+                                      "pattern":  "^[A-Fa-f0-9]{64}$"
+                                  },
+                       "associated_control_ids":  {
+                                                      "items":  {
+                                                                    "type":  "string",
+                                                                    "pattern":  "^[A-Z]{2}-[0-9]{2}$"
+                                                                },
+                                                      "type":  "array"
+                                                  },
+                       "admissibility_status":  {
+                                                    "type":  "string",
+                                                    "enum":  [
+                                                                 "ADMISSIBLE",
+                                                                 "ADMISSIBLE_WITH_LIMITATIONS",
+                                                                 "INADMISSIBLE",
+                                                                 "NOT_VERIFIED",
+                                                                 "MISSING",
+                                                                 "CONFLICTING",
+                                                                 "STALE",
+                                                                 "INDETERMINATE"
+                                                             ]
+                                                },
+                       "verification_status":  {
+                                                   "type":  "string",
+                                                   "enum":  [
+                                                                "OPEN",
+                                                                "VERIFIED",
+                                                                "FAILED_VERIFICATION",
+                                                                "NOT_VERIFIABLE",
+                                                                "PENDING"
+                                                            ]
+                                               }
+                   }
+}

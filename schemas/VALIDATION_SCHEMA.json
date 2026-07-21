@@ -1,0 +1,71 @@
+﻿{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "title":  "ORYNTH Audit Validation Record",
+    "type":  "object",
+    "additionalProperties":  false,
+    "required":  [
+                     "validation_id",
+                     "assessment_id",
+                     "finding_id",
+                     "control_id",
+                     "validator",
+                     "validation_date",
+                     "system_version",
+                     "method",
+                     "result",
+                     "closure_recommendation"
+                 ],
+    "properties":  {
+                       "validation_id":  {
+                                             "type":  "string",
+                                             "pattern":  "^VAL-[0-9]{4,}$"
+                                         },
+                       "assessment_id":  {
+                                             "type":  "string",
+                                             "pattern":  "^AUDIT-[0-9]{4,}$"
+                                         },
+                       "finding_id":  {
+                                          "type":  "string",
+                                          "pattern":  "^FIND-[0-9]{4,}$"
+                                      },
+                       "control_id":  {
+                                          "type":  "string",
+                                          "pattern":  "^[A-Z]{2}-[0-9]{2}$"
+                                      },
+                       "validator":  {
+                                         "minLength":  1,
+                                         "type":  "string"
+                                     },
+                       "validation_date":  {
+                                               "type":  "string",
+                                               "format":  "date"
+                                           },
+                       "system_version":  {
+                                              "minLength":  1,
+                                              "type":  "string"
+                                          },
+                       "method":  {
+                                      "minLength":  1,
+                                      "type":  "string"
+                                  },
+                       "result":  {
+                                      "type":  "string",
+                                      "enum":  [
+                                                   "VALIDATED",
+                                                   "PARTIALLY_VALIDATED",
+                                                   "FAILED_VALIDATION",
+                                                   "NOT_VALIDATABLE"
+                                               ]
+                                  },
+                       "closure_recommendation":  {
+                                                      "type":  "string",
+                                                      "enum":  [
+                                                                   "CLOSE",
+                                                                   "REOPEN",
+                                                                   "KEEP_OPEN",
+                                                                   "REMEDIATE_FURTHER",
+                                                                   "NOT_ASSESSABLE"
+                                                               ]
+                                                  }
+                   }
+}

@@ -1,0 +1,1 @@
+﻿EvidenceID,AssessmentID,EvidenceClass,Title,Description,SourceSystem,SourceArtifact,SystemVersion,PolicyVersion,ControlVersion,CreatedTimestamp,CollectedTimestamp,RelevantTimeWindow,Custodian,IntegrityMethod,SHA256,AccessLocation,RetentionRule,AssociatedControlIDs,AssociatedFindingIDs,AdmissibilityStatus,VerificationStatus,Notes

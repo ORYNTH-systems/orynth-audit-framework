@@ -1,0 +1,65 @@
+﻿{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "title":  "ORYNTH Audit Conformance Record",
+    "type":  "object",
+    "additionalProperties":  false,
+    "required":  [
+                     "classification_id",
+                     "assessment_id",
+                     "system",
+                     "system_version",
+                     "scope",
+                     "control_catalog_version",
+                     "classification",
+                     "rationale",
+                     "approver",
+                     "date"
+                 ],
+    "properties":  {
+                       "classification_id":  {
+                                                 "type":  "string",
+                                                 "pattern":  "^CONF-[0-9]{4,}$"
+                                             },
+                       "assessment_id":  {
+                                             "type":  "string",
+                                             "pattern":  "^AUDIT-[0-9]{4,}$"
+                                         },
+                       "system":  {
+                                      "minLength":  1,
+                                      "type":  "string"
+                                  },
+                       "system_version":  {
+                                              "minLength":  1,
+                                              "type":  "string"
+                                          },
+                       "scope":  {
+                                     "minLength":  1,
+                                     "type":  "string"
+                                 },
+                       "control_catalog_version":  {
+                                                       "minLength":  1,
+                                                       "type":  "string"
+                                                   },
+                       "classification":  {
+                                              "type":  "string",
+                                              "enum":  [
+                                                           "CONFORMANT",
+                                                           "PARTIALLY_CONFORMANT",
+                                                           "NON_CONFORMANT",
+                                                           "NOT_ASSESSABLE"
+                                                       ]
+                                          },
+                       "rationale":  {
+                                         "minLength":  1,
+                                         "type":  "string"
+                                     },
+                       "approver":  {
+                                        "minLength":  1,
+                                        "type":  "string"
+                                    },
+                       "date":  {
+                                    "type":  "string",
+                                    "format":  "date"
+                                }
+                   }
+}

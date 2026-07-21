@@ -64,4 +64,5 @@ $record = [pscustomobject]@{
 
 $record | Export-Csv $registerPath -Append -NoTypeInformation -Encoding UTF8
 
-Write-Host "Added $evaluationId for $ControlId: $Result" -ForegroundColor Green
+Write-Host "Added $evaluationId for ${ControlId}: $Result" -ForegroundColor Green
+

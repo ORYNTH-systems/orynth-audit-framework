@@ -136,6 +136,14 @@
         "ModifiedUTC":  "2026-07-21T17:32:23.9800669Z"
     },
     {
+        "ArtifactPath":  "engine\\Add-AuditFinding.ps1",
+        "ArtifactType":  "POWERSHELL",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "490EF7D4F3A0F460F07E636697B95F981068000603EE386D3B29315B85BCEB10",
+        "SizeBytes":  3374,
+        "ModifiedUTC":  "2026-07-21T18:10:17.7631353Z"
+    },
+    {
         "ArtifactPath":  "engine\\Add-ControlEvaluation.ps1",
         "ArtifactType":  "POWERSHELL",
         "FrameworkVersion":  "1.0.0-draft",
@@ -144,12 +152,44 @@
         "ModifiedUTC":  "2026-07-21T18:05:26.8892971Z"
     },
     {
+        "ArtifactPath":  "engine\\Add-EvidenceRecord.ps1",
+        "ArtifactType":  "POWERSHELL",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "FBC0027025A32AEE0F34E9A2A83BED82ACF81ABB8B8585FE5028560A11C51E64",
+        "SizeBytes":  3647,
+        "ModifiedUTC":  "2026-07-21T18:10:17.3641278Z"
+    },
+    {
+        "ArtifactPath":  "engine\\Add-RemediationRecord.ps1",
+        "ArtifactType":  "POWERSHELL",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "5E74F3EBE8A96141953D6D240B712F95CC524C74376D85CC4C8029F2AAB19DA6",
+        "SizeBytes":  3117,
+        "ModifiedUTC":  "2026-07-21T18:10:18.1298361Z"
+    },
+    {
+        "ArtifactPath":  "engine\\Add-ValidationRecord.ps1",
+        "ArtifactType":  "POWERSHELL",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "75CC545DF0583870A4CED585877ED85638944033B99A3875BA6EE218C3F5BFA2",
+        "SizeBytes":  3329,
+        "ModifiedUTC":  "2026-07-21T18:10:18.5281553Z"
+    },
+    {
         "ArtifactPath":  "engine\\Get-ConformanceDetermination.ps1",
         "ArtifactType":  "POWERSHELL",
         "FrameworkVersion":  "1.0.0-draft",
         "SHA256":  "8B507E5B51A64C6F85EF94D74231332231DA5357258640B7D62A24C776862913",
         "SizeBytes":  5746,
         "ModifiedUTC":  "2026-07-21T18:05:27.3010808Z"
+    },
+    {
+        "ArtifactPath":  "engine\\New-AuditReport.ps1",
+        "ArtifactType":  "POWERSHELL",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "15ADF5DDF98247C393F1D5537BF7D49F6BED08F42208FBDE7A34EDDBB9066602",
+        "SizeBytes":  3890,
+        "ModifiedUTC":  "2026-07-21T18:10:18.9315672Z"
     },
     {
         "ArtifactPath":  "engine\\New-OrynthAssessment.ps1",
@@ -472,6 +512,14 @@
         "ModifiedUTC":  "2026-07-21T18:05:27.7531780Z"
     },
     {
+        "ArtifactPath":  "tests\\Test-Phase4Engine.ps1",
+        "ArtifactType":  "POWERSHELL",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "4685EB468549FE7FEE6110D8C092ABC0A6273FC7B17C2FE47361E680434C63EB",
+        "SizeBytes":  1888,
+        "ModifiedUTC":  "2026-07-21T18:10:19.2161682Z"
+    },
+    {
         "ArtifactPath":  "validation\\FRAMEWORK_VALIDATION_RULES.md",
         "ArtifactType":  "MARKDOWN",
         "FrameworkVersion":  "1.0.0-draft",
@@ -494,6 +542,14 @@
         "SHA256":  "738FF29F834F96AACB02BA6D9DAD9AB75486BA6B895870C9A40D86247382808C",
         "SizeBytes":  542,
         "ModifiedUTC":  "2026-07-21T18:05:29.6391715Z"
+    },
+    {
+        "ArtifactPath":  "validation\\PHASE_4_VALIDATION.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "D820D28EC433E5242F9EEDEA23800D8E64415504649D73B3D80A71B3419E3EC3",
+        "SizeBytes":  420,
+        "ModifiedUTC":  "2026-07-21T18:10:19.9864131Z"
     },
     {
         "ArtifactPath":  "VERSION",

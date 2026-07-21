@@ -1,0 +1,19 @@
+﻿cff-version: 1.2.0
+title: "ORYNTH Audit Framework"
+message: "If you use this work, please cite it as a reference architecture and assessment methodology."
+type: software
+authors:
+  - family-names: "Harris"
+    given-names: "Ashley"
+    affiliation: "ORYNTH Systems"
+version: "1.0.0"
+date-released: "2026-07-21"
+repository-code: "https://github.com/ORYNTH-systems/orynth-audit-framework"
+license: "MIT"
+keywords:
+  - audit architecture
+  - execution assurance
+  - verification
+  - governance
+  - evidence model
+  - adaptive systems

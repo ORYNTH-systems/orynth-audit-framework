@@ -1,260 +1,468 @@
 ﻿# ORYNTH Audit Framework
 
-**Version:** 1.0.0-rc1  
-**Status:** Constitutional Baseline and Release Preparation  
-**Maintainer:** ORYNTH Systems  
-**Framework Domain:** Execution Assurance Assessment
+## Constitutional Audit Architecture for Execution Assurance
+
+Version: 1.0.0
+Status: Public Reference Release
 
 ---
 
-## Purpose
+# Overview
 
-The ORYNTH Audit Framework is a reproducible architectural assessment methodology for determining whether an implementation preserves execution assurance between authorization and effectuation.
+The ORYNTH Audit Framework is a reference architecture and assessment methodology for evaluating whether adaptive systems preserve execution assurance between authorization and effectuation.
 
-The framework evaluates whether a system:
+The framework addresses a fundamental systems question:
 
-- distinguishes authorization from execution eligibility;
-- reconstructs relevant conditions at execution time;
-- preserves evidence across the execution lifecycle;
-- records findings, gaps, remediation, and validation;
-- produces reproducible conformance determinations;
-- maintains traceability from architectural requirements to audit conclusions.
+> Does authorization remain valid when execution occurs under changing conditions?
 
-The framework does not replace regulation, organizational governance, security testing, legal review, or domain-specific compliance obligations.
+ORYNTH defines the architectural separation between:
+
+Authorization State
+
+and
+
+Execution Eligibility State.
 
 ---
 
-## Foundational Invariant
+# Core Principle
 
-> Authorization does not permanently guarantee execution eligibility.
+Authorization does not permanently guarantee execution eligibility.
 
-An authorized action remains eligible for execution only when the required authority, policy, dependency, temporal, and environmental conditions remain satisfied at the execution boundary.
+Execution eligibility must be reconstructed from current:
+
+- authority;
+- policy;
+- dependency;
+- temporal;
+- environmental conditions.
+
+---
+
+# Architecture
 
 ```text
+Authorization Domain
+
 Intent
-  ↓
+   |
+   v
 Evaluation
-  ↓
+   |
+   v
 Authorization
-  ↓
+
+Execution Assurance Boundary
+
 State Reconciliation
-  ↓
+   |
+   v
 Execution Eligibility Determination
-  ↓
+
+Execution Domain
+
 Effectuation
-Assessment Questions
-
-The framework determines whether an assessed implementation can demonstrate:
-
-What was intended.
-What was evaluated.
-What was authorized.
-What conditions governed execution.
-What changed after authorization.
-Whether execution eligibility was reconstructed.
-Why effectuation was allowed, blocked, reversed, abandoned, or left indeterminate.
-What evidence supports the resulting determination.
-Conformance States
-
-An implementation may be classified as:
-
-CONFORMANT
-
-PARTIALLY_CONFORMANT
-
-NON_CONFORMANT
-
-NOT_ASSESSABLE
-
-A conformance state must be supported by documented control evaluations, admissible evidence, findings, validation records, and reproducibility artifacts.
-
 Repository Architecture
-orynth-audit-framework/
-
-├── 01_AUDIT_PURPOSE.md
-├── 02_AUDIT_SCOPE.md
-├── 03_AUDIT_PRINCIPLES.md
-├── 04_CONTROL_CATALOG.md
-├── 05_EVIDENCE_MODEL.md
-├── 06_ASSESSMENT_PROCEDURE.md
-├── 07_FINDINGS_CLASSIFICATION.md
-├── 08_REMEDIATION_MODEL.md
-├── 09_VALIDATION_PROCEDURE.md
-├── 11_CONFORMANCE_MODEL.md
-├── 12_REPRODUCIBILITY.md
-├── 13_TRACEABILITY_MATRIX.md
-│
-├── catalog/
-│   └── Machine-readable control catalog
-│
-├── engine/
-│   └── Assessment lifecycle and record-generation commands
-│
-├── schemas/
-│   └── Canonical artifact schemas
-│
-├── registers/
-│   └── Canonical assessment registers
-│
-├── procedures/
-│   └── Audit and reconstruction procedures
-│
-├── governance/
-│   └── Independence, versioning, change, and deprecation governance
-│
-├── profiles/
-│   └── Assessment profiles
-│
-├── templates/
-│   └── Findings, remediation, validation, and conformance templates
-│
-├── validation/
-│   └── Framework validation requirements
-│
-├── tests/
-│   └── Engine and release tests
-│
-├── reference-assessment/
-│   └── Reproducible reference assessment
-│
-├── audit-workspace/
-│   └── Generated assessment workspaces and evidence
-│
-├── release/
-│   └── Release readiness and publication records
-│
-└── release-evidence/
-    └── Release-gate validation evidence
-Canonical Assessment Flow
-Define Scope
-    ↓
-Select Controls
-    ↓
-Collect Evidence
-    ↓
-Evaluate Controls
-    ↓
-Record Findings
-    ↓
-Classify Gaps
-    ↓
-Define Remediation
-    ↓
-Validate Corrections
-    ↓
-Determine Conformance
-    ↓
-Produce Reproducibility Package
-
-No conformance conclusion should exceed the available evidence, assessment scope, or reproducibility state.
-
-Constitutional Constraints
-
-The framework requires:
-
-evidence before conclusion;
-explicit preservation of uncertainty;
-separation of observation from judgment;
-traceability from control to evidence and determination;
-reproducible assessment procedures;
-declared human judgment boundaries;
-controlled framework evolution;
-preservation of historical audit records;
-no silent conversion of missing evidence into passing evidence;
-no inference of conformance beyond the assessed boundary.
-Principal Artifact Families
-Controls
-
-Controls define the architectural properties that an implementation must demonstrate.
-
-Evidence
-
-Evidence records the artifacts, observations, states, and provenance supporting an evaluation.
-
-Evaluations
-
-Evaluations determine whether individual controls are satisfied within the declared assessment boundary.
-
-Findings and Gaps
-
-Findings preserve observed conditions. Gaps identify differences between required and demonstrated states.
-
-Remediation
-
-Remediation records the governed actions required to address confirmed gaps.
-
-Validation
-
-Validation determines whether remediation produced the required corrected state.
-
-Conformance
-
-Conformance aggregates verified control outcomes without exceeding the available evidence.
-
-Reproducibility
-
-Reproducibility artifacts allow another qualified assessor to reconstruct the assessment process and resulting determination.
-
-Relationship to ORYNTH Architecture
-
-The audit framework operationalizes the ORYNTH Reference Architecture and Execution Assurance Foundation.
-
-ORYNTH Reference Architecture
-            +
-Execution Assurance Foundation
-            +
-Audit Evidence and Findings Infrastructure
-            ↓
 ORYNTH Audit Framework
 
-The framework converts architectural invariants into:
+Constitutional Layer
+|
+├── Constitution
+├── Canonical Model
+├── Governance Model
+├── Control Model
+├── Evidence Ontology
+├── Assessment State Model
+├── Audit Mathematics
+├── Implementation Alignment
+├── Runtime Architecture
+├── Repository Verification
+├── Release Architecture
+├── Constitutional Review
+└── Constitutional Freeze
 
-Audit Objectives
-    ↓
-Controls
-    ↓
-Evidence Requirements
-    ↓
-Assessment Procedures
-    ↓
-Findings
-    ↓
-Validation
-    ↓
-Conformance Determinations
 
-The audit framework must not introduce conclusions that cannot be traced to the governing architecture or declared assessment profile.
+Implementation Layer
 
-Public Reference Position
+├── engine/
+├── schemas/
+├── registers/
+├── validation/
+├── procedures/
+└── templates/
 
-The ORYNTH Audit Framework is intended as:
 
-an enterprise assessment methodology;
-an architectural conformance mechanism;
-a reproducible audit reference;
-an implementation-neutral control system;
-an adoption mechanism for execution assurance.
+Assessment Layer
 
-It is not represented as a statutory certification authority or universal substitute for existing legal, regulatory, professional, or organizational obligations.
+├── reference-assessment/
+├── audit-workspace/
+└── release-evidence/
+Framework Capabilities
 
-Release State
+ORYNTH provides:
 
-The repository currently contains:
+Audit Governance
 
-the audit specification;
-machine-readable controls and schemas;
-an operational PowerShell assessment engine;
-canonical registers and templates;
-a reference assessment;
-lifecycle validation;
-release-readiness evidence.
+Defines:
 
-Release status remains governed by the repository release checklist, validation records, and publication-readiness determination.
+authority;
+amendment control;
+version governance;
+constitutional preservation.
+Control Assessment
 
+Defines:
+
+control applicability;
+evaluation states;
+conformance determination.
+Evidence Architecture
+
+Defines:
+
+evidence requirements;
+traceability;
+admissibility;
+reproducibility.
+Assessment Runtime
+
+Provides:
+
+assessment lifecycle;
+evidence registration;
+validation;
+reporting.
+Documentation Map
+
+Start here:
+
+CONSTITUTION.md
+docs/00_ARCHITECTURAL_TRACEABILITY.md
+docs/04_CANONICAL_MODEL.md
+docs/05_GOVERNANCE_MODEL.md
+
+Technical architecture:
+
+docs/06_CONTROL_MODEL.md
+docs/07_EVIDENCE_ONTOLOGY.md
+docs/08_ASSESSMENT_STATE_MODEL.md
+docs/09_AUDIT_MATHEMATICS.md
+
+Implementation:
+
+docs/10_IMPLEMENTATION_ALIGNMENT.md
+docs/11_RUNTIME_ARCHITECTURE.md
+
+Verification and release:
+
+docs/12_REPOSITORY_VERIFICATION.md
+docs/13_RELEASE_ARCHITECTURE.md
+docs/14_CONSTITUTIONAL_REVIEW.md
+docs/15_CONSTITUTIONAL_FREEZE.md
+Reproducibility
+
+ORYNTH preserves:
+
+assessment configuration;
+evidence records;
+control evaluations;
+findings;
+remediation;
+validation;
+release verification.
+
+Every assessment state remains reconstructable from recorded evidence.
+
+Public Reference Status
+
+Version:
+
+1.0.0
+
+Classification:
+
+Public Reference Architecture
+
+The repository represents a governed baseline maintained through constitutional review and controlled evolution.
+
+Governance
+
+Contribution and evolution policies:
+
+CONTRIBUTING.md
+SECURITY.md
+SUPPORT.md
+
+Citation:
+
+CITATION.cff
 License
 
-See LICENSE.
+See:
 
-Citation
+LICENSE
 
-Formal citation metadata will be assigned at public release.
+Related Concepts
+
+ORYNTH focuses on:
+
+execution assurance;
+adaptive system governance;
+evidence-preserving audit architecture;
+state-aware authorization assessment.
+
+# Repository Architecture
+
+```text
+ORYNTH Audit Framework
+
+Constitutional Layer
+|
+├── Constitution
+├── Canonical Model
+├── Governance Model
+├── Control Model
+├── Evidence Ontology
+├── Assessment State Model
+├── Audit Mathematics
+├── Implementation Alignment
+├── Runtime Architecture
+├── Repository Verification
+├── Release Architecture
+├── Constitutional Review
+└── Constitutional Freeze
+
+Implementation Layer
+
+├── engine/
+├── schemas/
+├── registers/
+├── validation/
+├── procedures/
+└── templates/
+
+Assessment Layer
+
+├── reference-assessment/
+├── audit-workspace/
+└── release-evidence/
+Framework Capabilities
+
+ORYNTH provides:
+
+Audit Governance
+
+Defines:
+
+authority;
+amendment control;
+version governance;
+constitutional preservation.
+Control Assessment
+
+Defines:
+
+control applicability;
+evaluation states;
+conformance determination.
+Evidence Architecture
+
+Defines:
+
+evidence requirements;
+traceability;
+admissibility;
+reproducibility.
+Assessment Runtime
+
+Provides:
+
+assessment lifecycle;
+evidence registration;
+validation;
+reporting.
+Documentation Map
+
+Begin with:
+
+CONSTITUTION.md
+docs/00_ARCHITECTURAL_TRACEABILITY.md
+docs/04_CANONICAL_MODEL.md
+docs/05_GOVERNANCE_MODEL.md
+
+Architecture:
+
+docs/06_CONTROL_MODEL.md
+docs/07_EVIDENCE_ONTOLOGY.md
+docs/08_ASSESSMENT_STATE_MODEL.md
+docs/09_AUDIT_MATHEMATICS.md
+
+Implementation:
+
+docs/10_IMPLEMENTATION_ALIGNMENT.md
+docs/11_RUNTIME_ARCHITECTURE.md
+
+Verification:
+
+docs/12_REPOSITORY_VERIFICATION.md
+docs/13_RELEASE_ARCHITECTURE.md
+docs/14_CONSTITUTIONAL_REVIEW.md
+docs/15_CONSTITUTIONAL_FREEZE.md
+Reproducibility
+
+ORYNTH preserves:
+
+assessment configuration;
+evidence records;
+control evaluations;
+findings;
+remediation;
+validation;
+release verification.
+
+Every assessment state remains reconstructable from recorded evidence.
+
+Public Reference Status
+
+Version:
+
+1.0.0
+
+Classification:
+
+Public Reference Architecture
+
+The repository represents a governed baseline maintained through constitutional review and controlled evolution.
+
+Governance
+
+Governance documents:
+
+CONTRIBUTING.md
+SECURITY.md
+SUPPORT.md
+CITATION.cff
+License
+
+See:
+
+LICENSE
+
+
+# Framework Capabilities
+
+ORYNTH provides:
+
+## Audit Governance
+
+Defines:
+
+- authority;
+- amendment control;
+- version governance;
+- constitutional preservation.
+
+## Control Assessment
+
+Defines:
+
+- control applicability;
+- evaluation states;
+- conformance determination.
+
+## Evidence Architecture
+
+Defines:
+
+- evidence requirements;
+- traceability;
+- admissibility;
+- reproducibility.
+
+## Assessment Runtime
+
+Provides:
+
+- assessment lifecycle;
+- evidence registration;
+- validation;
+- reporting.
+
+---
+
+# Documentation Map
+
+Begin with:
+
+1. `CONSTITUTION.md`
+2. `docs/00_ARCHITECTURAL_TRACEABILITY.md`
+3. `docs/04_CANONICAL_MODEL.md`
+4. `docs/05_GOVERNANCE_MODEL.md`
+
+Architecture:
+
+- `docs/06_CONTROL_MODEL.md`
+- `docs/07_EVIDENCE_ONTOLOGY.md`
+- `docs/08_ASSESSMENT_STATE_MODEL.md`
+- `docs/09_AUDIT_MATHEMATICS.md`
+
+Implementation:
+
+- `docs/10_IMPLEMENTATION_ALIGNMENT.md`
+- `docs/11_RUNTIME_ARCHITECTURE.md`
+
+Verification:
+
+- `docs/12_REPOSITORY_VERIFICATION.md`
+- `docs/13_RELEASE_ARCHITECTURE.md`
+- `docs/14_CONSTITUTIONAL_REVIEW.md`
+- `docs/15_CONSTITUTIONAL_FREEZE.md`
+
+---
+
+# Reproducibility
+
+ORYNTH preserves:
+
+- assessment configuration;
+- evidence records;
+- control evaluations;
+- findings;
+- remediation;
+- validation;
+- release verification.
+
+Every assessment state remains reconstructable from recorded evidence.
+
+---
+
+# Public Reference Status
+
+Version:
+
+`1.0.0`
+
+Classification:
+
+Public Reference Architecture
+
+The repository represents a governed baseline maintained through constitutional review and controlled evolution.
+
+---
+
+# Governance
+
+Governance documents:
+
+- `CONTRIBUTING.md`
+- `SECURITY.md`
+- `SUPPORT.md`
+- `CITATION.cff`
+
+---
+
+# License
+
+See:
+
+`LICENSE`

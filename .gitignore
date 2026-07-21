@@ -1,9 +1,0 @@
-﻿.DS_Store
-Thumbs.db
-*.tmp
-*.bak
-.swp
-~$
-audit-workspace/
-evidence-private/
-reports-private/

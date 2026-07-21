@@ -1,0 +1,128 @@
+﻿[
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "ASSESSMENT_CONFIGURATION.json",
+        "SHA256":  "B563D8F902D547C3709A49EF0CBC00D6B19488F67D4868250E6A8A65D20F705A",
+        "SizeBytes":  505,
+        "ModifiedUTC":  "2026-07-21T19:43:34.9488697Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "CONTROL_REGISTER.csv",
+        "SHA256":  "1187FCFF2F98A6E8B1B5689AC82912423D52A27563039933CDB7096D679007D8",
+        "SizeBytes":  1564,
+        "ModifiedUTC":  "2026-07-21T18:01:31.4293614Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "evaluations\\CONTROL_EVALUATION_REGISTER.csv",
+        "SHA256":  "FCB90FAB6279D121612EB1E3697AB76A39F854150BE9FD4A8D48E6680BFE43D0",
+        "SizeBytes":  3366,
+        "ModifiedUTC":  "2026-07-21T20:36:13.0836859Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "evaluations\\CONTROL_EVALUATION_REGISTER.csv.bak-20260721-144700",
+        "SHA256":  "0A33E7A2F569A6C1E548CA05C4330D8D548C73AAC6AFDACEB3FC7382DA58521A",
+        "SizeBytes":  529,
+        "ModifiedUTC":  "2026-07-21T19:46:13.6157083Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "evaluations\\CONTROL_EVALUATION_REGISTER.csv.bak-20260721-145843",
+        "SHA256":  "4F1D9FD7663A548739612CE45D810F2CBB5488D3D7006DB16C19F724D71E7F10",
+        "SizeBytes":  693,
+        "ModifiedUTC":  "2026-07-21T19:55:33.7944100Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "evaluations\\CONTROL_EVALUATION_REGISTER.csv.bak-20260721-145927",
+        "SHA256":  "20B7E6F34508F60FD2C1E54C1E164BB075F12CF12318800A48A3620758B4A0A6",
+        "SizeBytes":  693,
+        "ModifiedUTC":  "2026-07-21T19:58:43.3133465Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "evidence\\artifacts\\CONTROL_REGISTER.csv",
+        "SHA256":  "1187FCFF2F98A6E8B1B5689AC82912423D52A27563039933CDB7096D679007D8",
+        "SizeBytes":  1564,
+        "ModifiedUTC":  "2026-07-21T18:01:31.4293614Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "evidence\\EVIDENCE_REGISTER.csv",
+        "SHA256":  "08F88280EE862ED99C0B0A8870EBC9A3CA80FABD9A97CF7730004D84464A785B",
+        "SizeBytes":  722,
+        "ModifiedUTC":  "2026-07-21T20:14:13.1762914Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "findings\\FINDING_REGISTER.csv",
+        "SHA256":  "B6F7697E03C0D3A40E953EA5313440E1E08210525141BEC326DE22B2186ED8B7",
+        "SizeBytes":  632,
+        "ModifiedUTC":  "2026-07-21T20:24:16.5999523Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "findings\\GAP_REGISTER.csv",
+        "SHA256":  "D61CEDB35719A09710BBEC82EAA4EFC735B8483527B9D06A69F9AA2B8C3A57D9",
+        "SizeBytes":  376,
+        "ModifiedUTC":  "2026-07-21T20:12:11.6624340Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "PHASE6-LIFECYCLE-20260721-155428.log",
+        "SHA256":  "FFF10569D0D9F287226A3062BA54144B4B7660B9DC0C2C6682BFCBBA2543A62D",
+        "SizeBytes":  3005,
+        "ModifiedUTC":  "2026-07-21T20:54:30.1485225Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "remediation\\REMEDIATION_REGISTER.csv",
+        "SHA256":  "5B2DF9E9F67CAEAE987B6A61D7AD8E960AC6E465B69F1889DF1A2A19391D16F7",
+        "SizeBytes":  601,
+        "ModifiedUTC":  "2026-07-21T20:24:16.5999523Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "remediation\\WORKLIST.csv",
+        "SHA256":  "DE0527F2E9045F797543A692793EF5F0DEDEC3042ADC6DC7E1A34EBA09712F98",
+        "SizeBytes":  318,
+        "ModifiedUTC":  "2026-07-21T20:16:52.9433381Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "reports\\AUDIT_REPORT.md",
+        "SHA256":  "5E02C62041117AD98F557E67808D56ACEC31204BB353FDE83A83C63728B0D416",
+        "SizeBytes":  2104,
+        "ModifiedUTC":  "2026-07-21T21:00:44.8346759Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "reports\\CONFORMANCE_DETERMINATION.md",
+        "SHA256":  "BAD854693388474BEEADD5193067BF945C8A12C633D25741CBB72D50C27FD754",
+        "SizeBytes":  645,
+        "ModifiedUTC":  "2026-07-21T21:00:44.8124268Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "reports\\CONFORMANCE_REGISTER.csv",
+        "SHA256":  "4233573A503677453AFCF4341D77C4FDE802CD663C9BC02169055EAA69341A53",
+        "SizeBytes":  1372,
+        "ModifiedUTC":  "2026-07-21T21:00:44.8064690Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "scope\\AUDIT_SCOPE.md",
+        "SHA256":  "81B598EBAC96C84C02D3CDA0086640E2EF7403913C438E5FC7B0CA1890A84822",
+        "SizeBytes":  344,
+        "ModifiedUTC":  "2026-07-21T18:01:32.4867098Z"
+    },
+    {
+        "AssessmentID":  "AUDIT-9001",
+        "ArtifactPath":  "validation\\VALIDATION_REGISTER.csv",
+        "SHA256":  "81536E92D69AA5D99BE7A675023AF4FD69F09DA663D0217C05D5CF2FA19AAE0B",
+        "SizeBytes":  446,
+        "ModifiedUTC":  "2026-07-21T20:24:16.5838692Z"
+    }
+]

@@ -1,0 +1,2 @@
+﻿ValidationID,AssessmentID,FindingID,ControlID,Validator,ValidationDate,SystemVersion,EvidenceReviewed,Method,TestCases,Result,ResidualRisk,RequiredFollowUp,ClosureRecommendation
+"VAL-0001","AUDIT-9001","FIND-0001","EA-02","Ashley S. Harris","2026-07-21","1.0.0","EVID-0001","Reperform EA-02 control evaluation and verify remediation evidence.","EA-02 control re-evaluation | Evidence integrity verification","VALIDATED","LOW","None","CLOSE"

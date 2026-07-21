@@ -1,0 +1,2 @@
+﻿WorkItemID,AssessmentID,GapID,FindingID,ControlID,CorrectionPriority,RequiredCorrection,CorrectionMethod,CorrectionAuthority,CorrectionStatus,VerificationStatus,EvidenceProduced
+"WORK-0001","AUDIT-9001","GAP-0001","FIND-0001","EA-02","3","Implement the required control and revalidate.",,,"NOT_STARTED","OPEN",""

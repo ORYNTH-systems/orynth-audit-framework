@@ -1,0 +1,2 @@
+﻿GapID,AssessmentID,FindingID,ControlID,GapCategory,GapDescription,AffectedArtifact,Severity,BlockingStatus,CorrectionRequired,Status
+"GAP-0001","AUDIT-9001","FIND-0001","EA-02","CONTROL_IMPLEMENTATION","Verification test of the audit finding engine.","CONTROL_REGISTER.csv","MODERATE","NON_BLOCKING_PENDING_REVIEW","Implement the required control and revalidate.","OPEN"

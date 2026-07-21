@@ -1,0 +1,13 @@
+﻿{
+    "assessment_id":  "AUDIT-9001",
+    "organization":  "ORYNTH, Inc.",
+    "system":  "ORYNTH Audit Framework",
+    "system_version":  "1.0.0",
+    "framework_version":  "1.0.0-draft",
+    "control_catalog_version":  "1.0.0",
+    "scope":  "Phase 6 lifecycle orchestration validation",
+    "lead_assessor":  "Ashley S. Harris",
+    "audit_authority":  "ORYNTH Execution Assurance Authority",
+    "assessment_status":  "AUTHORIZED",
+    "created_utc":  "2026-07-21T19:43:34.9478699Z"
+}

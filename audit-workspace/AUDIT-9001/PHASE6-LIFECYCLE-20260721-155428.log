@@ -1,0 +1,83 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260721155429
+Username: DESKTOP-B24PROE\18177
+RunAs User: DESKTOP-B24PROE\18177
+Configuration Name: 
+Machine: DESKTOP-B24PROE (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 7716
+PSVersion: 5.1.26100.8655
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8655
+BuildVersion: 10.0.26100.8655
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\audit-workspace\AUDIT-9001\PHASE6-LIFECYCLE-20260721-155428.log
+PS C:\Users\18177\orynth-audit-framework> try {
+    & $runner `
+        -AssessmentId $assessmentId `
+        -Evaluator 'Ashley S. Harris' `
+        -Approver 'Ashley S. Harris' `
+        -SkipValidation
+
+    if (-not $?) {
+        throw 'Phase 6 lifecycle runner returned an unsuccessful execution state.'
+    }
+}
+finally {
+    Stop-Transcript
+}
+
+=========================================================
+ORYNTH PHASE 6 EXECUTION LIFECYCLE
+=========================================================
+Assessment : AUDIT-9001
+Workspace  : C:\Users\18177\orynth-audit-framework\audit-workspace\AUDIT-9001
+
+Engine component verification: PASS
+Engine invocation layer: READY
+
+Beginning Phase 6 execution...
+[15:54:29] ControlEvaluations
+[15:54:29] Findings
+[15:54:29] Remediation
+[15:54:29] Validation
+[15:54:29] Conformance
+[15:54:29] AuditReport
+[15:54:29] ReproducibilityPackage
+
+Phase 6 orchestration initialized.
+
+Executing control evaluation phase for 15 controls...
+SKIP  EA-01 — existing evaluation: EVAL-0001, EVAL-0002
+SKIP  EA-02 — existing evaluation: EVAL-0003
+SKIP  EA-03 — existing evaluation: EVAL-0004
+SKIP  AU-01 — existing evaluation: EVAL-0005
+SKIP  PO-01 — existing evaluation: EVAL-0006
+SKIP  DE-01 — existing evaluation: EVAL-0007
+SKIP  TE-01 — existing evaluation: EVAL-0008
+SKIP  EN-01 — existing evaluation: EVAL-0009
+SKIP  EV-01 — existing evaluation: EVAL-0010
+SKIP  EV-02 — existing evaluation: EVAL-0011
+SKIP  UN-01 — existing evaluation: EVAL-0012
+SKIP  HJ-01 — existing evaluation: EVAL-0013
+SKIP  GV-01 — existing evaluation: EVAL-0014
+SKIP  RP-01 — existing evaluation: EVAL-0015
+SKIP  VD-01 — existing evaluation: EVAL-0016
+
+CONTROL EVALUATION COVERAGE: PASS
+Registered controls : 15
+Evaluated controls  : 15
+No unsupported conformance claims were automatically created.
+
+Beginning Phase 6 finalization...
+PS C:\Users\18177\orynth-audit-framework> TerminatingError(Invoke-CompatibleEngineComponent): "You cannot call a method on a null-valued expression."
+>> TerminatingError(Invoke-CompatibleEngineComponent): "You cannot call a method on a null-valued expression."
+**********************
+Windows PowerShell transcript end
+End time: 20260721155430
+**********************

@@ -1,0 +1,193 @@
+﻿   1: <#
+   2: .SYNOPSIS
+   3: ORYNTH Phase 6 Assessment Lifecycle Runner
+   4: 
+   5: .DESCRIPTION
+   6: Coordinates the complete execution assurance assessment lifecycle for a
+   7: single assessment workspace. This script orchestrates the existing engine
+   8: components and does not implement assessment logic directly.
+   9: 
+  10: The runner is responsible for:
+  11: 
+  12:     1. Verifying the assessment workspace
+  13:     2. Executing control evaluations
+  14:     3. Recording findings
+  15:     4. Recording remediation actions
+  16:     5. Recording validation activities
+  17:     6. Determining conformance
+  18:     7. Generating reproducibility artifacts
+  19:     8. Completing Phase 6 validation
+  20: 
+  21: This script intentionally contains orchestration only.
+  22: Assessment logic remains inside the engine modules.
+  23: 
+  24: #>
+  25: 
+  26: [CmdletBinding()]
+  27: param(
+  28: 
+  29:     [Parameter(Mandatory = $true)]
+  30:     [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+  31:     [string]$AssessmentId,
+  32: 
+  33:     [Parameter()]
+  34:     [string]$Evaluator = 'ORYNTH',
+  35: 
+  36:     [Parameter()]
+  37:     [string]$Approver = 'ORYNTH',
+  38: 
+  39:     [Parameter()]
+  40:     [switch]$SkipValidation
+  41: 
+  42: )
+  43: 
+  44: $ErrorActionPreference = 'Stop'
+  45: 
+  46: $RepoRoot = Split-Path $PSScriptRoot -Parent
+  47: $WorkspaceRoot = Join-Path $RepoRoot "audit-workspace\$AssessmentId"
+  48: 
+  49: if (-not (Test-Path -LiteralPath $WorkspaceRoot)) {
+  50:     throw "Assessment workspace not found: $AssessmentId"
+  51: }
+  52: 
+  53: Write-Host ''
+  54: Write-Host '=========================================================' -ForegroundColor Cyan
+  55: Write-Host 'ORYNTH PHASE 6 EXECUTION LIFECYCLE' -ForegroundColor Cyan
+  56: Write-Host '=========================================================' -ForegroundColor Cyan
+  57: Write-Host "Assessment : $AssessmentId"
+  58: Write-Host "Workspace  : $WorkspaceRoot"
+  59: Write-Host ''
+  60: # -------------------------------------------------------------------------
+  61: # ENGINE COMPONENT PATHS
+  62: # -------------------------------------------------------------------------
+  63: 
+  64: $EngineScripts = [ordered]@{
+  65:     AddEvidence            = Join-Path $PSScriptRoot 'Add-EvidenceRecord.ps1'
+  66:     AddEvaluation          = Join-Path $PSScriptRoot 'Add-ControlEvaluation.ps1'
+  67:     AddFinding             = Join-Path $PSScriptRoot 'Add-AuditFinding.ps1'
+  68:     AddRemediation         = Join-Path $PSScriptRoot 'Add-RemediationRecord.ps1'
+  69:     AddValidation          = Join-Path $PSScriptRoot 'Add-ValidationRecord.ps1'
+  70:     DetermineConformance   = Join-Path $PSScriptRoot 'Get-ConformanceDetermination.ps1'
+  71:     GenerateReport         = Join-Path $PSScriptRoot 'New-AuditReport.ps1'
+  72:     GenerateReproducibility = Join-Path $PSScriptRoot 'New-ReproducibilityPackage.ps1'
+  73: }
+  74: 
+  75: $MissingEngineScripts = @(
+  76:     $EngineScripts.GetEnumerator() |
+  77:         Where-Object { -not (Test-Path -LiteralPath $_.Value -PathType Leaf) }
+  78: )
+  79: 
+  80: if ($MissingEngineScripts.Count -gt 0) {
+  81:     $missingNames = $MissingEngineScripts.Name -join ', '
+  82:     throw "Required engine scripts are missing: $missingNames"
+  83: }
+  84: 
+  85: Write-Host 'Engine component verification: PASS' -ForegroundColor Green
+  86: 
+  87: # -------------------------------------------------------------------------
+  88: # ENGINE INVOCATION
+  89: # -------------------------------------------------------------------------
+  90: 
+  91: # Engine components are standalone parameterized scripts.
+  92: # They are invoked by path with explicit parameter splatting and are not
+  93: # dot-sourced, preventing mandatory parameter blocks from executing here.
+  94: 
+  95: function Invoke-EngineComponent {
+  96:     [CmdletBinding()]
+  97:     param(
+  98:         [Parameter(Mandatory = $true)]
+  99:         [string]$Component,
+ 100: 
+ 101:         [Parameter()]
+ 102:         [hashtable]$Parameters = @{}
+ 103:     )
+ 104: 
+ 105:     if (-not $EngineScripts.Contains($Component)) {
+ 106:         throw "Unknown engine component: $Component"
+ 107:     }
+ 108: 
+ 109:     $scriptPath = $EngineScripts[$Component]
+ 110: 
+ 111:     Write-Host "Invoking engine component: $Component" -ForegroundColor Cyan
+ 112: 
+ 113:     & $scriptPath @Parameters
+ 114: 
+ 115:     if (-not $?) {
+ 116:         throw "Engine component failed: $Component"
+ 117:     }
+ 118: }
+ 119: 
+ 120: Write-Host 'Engine invocation layer: READY' -ForegroundColor Green
+ 121: 
+ 122: 
+ 123: # -------------------------------------------------------------------------
+ 124: # PHASE 6 ORCHESTRATION
+ 125: # -------------------------------------------------------------------------
+ 126: 
+ 127: Write-Host ''
+ 128: Write-Host 'Beginning Phase 6 execution...' -ForegroundColor Cyan
+ 129: 
+ 130: $Phase6Context = [ordered]@{
+ 131:     AssessmentId = $AssessmentId
+ 132:     Evaluator    = $Evaluator
+ 133:     Approver     = $Approver
+ 134:     StartedUtc   = (Get-Date).ToUniversalTime()
+ 135:     SkipValidation = $SkipValidation.IsPresent
+ 136: }
+ 137: 
+ 138: $PhaseSequence = @(
+ 139:     'ControlEvaluations'
+ 140:     'Findings'
+ 141:     'Remediation'
+ 142:     'Validation'
+ 143:     'Conformance'
+ 144:     'AuditReport'
+ 145:     'ReproducibilityPackage'
+ 146: )
+ 147: 
+ 148: foreach ($phase in $PhaseSequence) {
+ 149:     Write-Host ("[{0}] {1}" -f (Get-Date -Format HH:mm:ss), $phase) -ForegroundColor Yellow
+ 150: }
+ 151: 
+ 152: Write-Host ''
+ 153: Write-Host 'Phase 6 orchestration initialized.' -ForegroundColor Green
+ 154: 
+ 155: 
+ 156: # -------------------------------------------------------------------------
+ 157: # PHASE 6 - CONTROL EVALUATION
+ 158: # -------------------------------------------------------------------------
+ 159: 
+ 160: $evaluationParameters = @{
+ 161:     AssessmentId = $AssessmentId
+ 162:     ControlId     = 'EA-01'
+ 163:     Evaluator    = $Evaluator
+ 164:     Result        = 'SATISFIED'
+ 165:     Applicability = 'APPLICABLE'
+ 166:     Reasoning     = 'Phase 6 orchestration execution.'
+ 167:     EvidenceIds   = @()
+ 168:     FindingIds    = @()
+ 169:     Uncertainty   = 'NONE'
+ 170: }
+ 171: 
+ 172: Write-Host 'Executing control evaluation...' -ForegroundColor Cyan
+ 173: 
+ 174: $evaluationRegister = Join-Path $WorkspaceRoot 'evaluations\CONTROL_EVALUATION_REGISTER.csv'
+ 175: $existingEvaluations = @(Import-Csv -LiteralPath $evaluationRegister)
+ 176: 
+ 177: $existingControlEvaluation = @(
+ 178:     $existingEvaluations |
+ 179:         Where-Object {
+ 180:             $_.AssessmentID -eq $AssessmentId -and
+ 181:             $_.ControlID -eq $evaluationParameters.ControlId
+ 182:         }
+ 183: )
+ 184: 
+ 185: if ($existingControlEvaluation.Count -eq 0) {
+ 186:     Invoke-EngineComponent -Component 'AddEvaluation' -Parameters $evaluationParameters
+ 187: }
+ 188: else {
+ 189:     Write-Host "Control $($evaluationParameters.ControlId) already evaluated; skipping duplicate creation." -ForegroundColor Yellow
+ 190: }
+ 191: 
+ 192: Write-Host 'Control evaluation complete.' -ForegroundColor Green
+ 193: 

@@ -63,7 +63,7 @@ Measure(A) ≡ Measure(A | B(A))
 
 No measure may be generalized beyond the assessment boundary without a separately governed derivation.
 
-Constitutional Measurement Principles
+# Constitutional Measurement Principles
 
 Every audit measure shall preserve the following principles:
 
@@ -77,7 +77,7 @@ Failure remains distinct from non-assessability.
 Weighted measures shall disclose their weighting authority.
 Aggregate values shall preserve underlying distributions.
 No scalar value may replace the complete assessment record.
-Control Applicability
+# Control Applicability
 
 Define an applicability function:
 
@@ -99,7 +99,7 @@ C_unresolved(A) = {c ∈ C(A) | a(c, A) = U}
 
 Unresolved applicability shall not be silently excluded from the denominator of any completeness measure.
 
-Control Coverage
+# Control Coverage
 
 Control coverage measures the proportion of applicable controls for which a governed evaluation exists.
 
@@ -126,7 +126,7 @@ Control coverage does not establish control satisfaction.
 
 It establishes only whether applicable controls were evaluated.
 
-Control Outcome Function
+# Control Outcome Function
 
 For each evaluated control:
 
@@ -147,7 +147,7 @@ the mapping is explicitly declared;
 the mapping does not replace the canonical outcome;
 uncertainty and non-assessability remain distinguishable;
 the aggregation method is reproducible.
-Evidence Requirement Set
+# Evidence Requirement Set
 
 For each applicable control c, define the required evidence set:
 
@@ -161,7 +161,7 @@ S_E(c, A) =
     |
     admissible evidence satisfying r exists within B(A)
 }
-Evidence Completeness
+# Evidence Completeness
 
 Evidence completeness for a control is:
 
@@ -191,7 +191,7 @@ evidence integrity;
 evidentiary sufficiency;
 control satisfaction;
 conformance.
-Evidence Integrity Function
+# Evidence Integrity Function
 
 For each evidence record e:
 
@@ -218,7 +218,7 @@ VerifiedIntegrityRatio(A) =
 
 This ratio shall never be interpreted as an admissibility ratio.
 
-Evidence Admissibility Function
+# Evidence Admissibility Function
 
 For each evidence record:
 
@@ -245,7 +245,7 @@ AdmissibleEvidenceRatio(A) =
 
 Conditionally admissible evidence shall not be counted as fully admissible unless the governing conditions are satisfied and recorded.
 
-Traceability Relation
+# Traceability Relation
 
 Let:
 
@@ -269,7 +269,7 @@ Traceable(x) =
 1, when all required lineage relationships are resolvable
 0, when one or more required relationships are missing
 U, when traceability cannot be determined
-Traceability Completeness
+# Traceability Completeness
 
 Let:
 
@@ -291,7 +291,7 @@ TraceabilityCompleteness(A) =
 
 Artifacts with unresolved traceability shall remain explicitly represented and shall not be silently removed from the denominator.
 
-Dependency Coverage
+# Dependency Coverage
 
 For each control c, let:
 
@@ -323,7 +323,7 @@ for all applicable controls.
 
 A control evaluation shall not be treated as complete when a required governing dependency remains unresolved.
 
-Evaluation Completeness
+# Evaluation Completeness
 
 Let:
 
@@ -351,7 +351,7 @@ Evaluation completeness is distinct from control coverage.
 
 A control may have an evaluation record while that evaluation remains constitutionally incomplete.
 
-Finding Completeness
+# Finding Completeness
 
 Let:
 
@@ -374,7 +374,7 @@ FindingCompleteness(A) =
 
 No finding completeness value may imply that all findings have been remediated.
 
-Remediation Coverage
+# Remediation Coverage
 
 Let:
 
@@ -397,7 +397,7 @@ RemediationCoverage(A) =
 
 Remediation coverage measures assignment, not effectiveness.
 
-Validation Coverage
+# Validation Coverage
 
 Let:
 
@@ -420,7 +420,7 @@ ValidationCoverage(A) =
 
 A completed remediation without validation shall not alter conformance automatically.
 
-Reproducibility Completeness
+# Reproducibility Completeness
 
 Let:
 
@@ -456,7 +456,7 @@ A reproducibility value of 1 means required elements were reconstructable.
 
 It does not prove that the original conclusion was correct.
 
-Assessment Completeness Vector
+# Assessment Completeness Vector
 
 Assessment completeness shall be represented first as a vector:
 
@@ -474,7 +474,7 @@ CompletenessVector(A) = [
 
 The vector preserves dimensional differences that a single scalar would conceal.
 
-Aggregate Assessment Completeness
+# Aggregate Assessment Completeness
 
 An aggregate completeness value may be calculated only when a declared weighting function exists.
 
@@ -509,7 +509,7 @@ UNDEFINED
 
 or explicitly marked as conditional.
 
-Constitutional Admissibility
+# Constitutional Admissibility
 
 Define an assessment admissibility predicate:
 
@@ -532,7 +532,7 @@ Failure of assessment admissibility does not automatically establish non-conform
 It may establish:
 
 NOT_ASSESSABLE
-Conformance Eligibility
+# Conformance Eligibility
 
 An assessment is eligible for conformance determination only when:
 
@@ -549,7 +549,7 @@ Conformance eligibility establishes permission to determine conformance.
 
 It does not determine the conformance outcome.
 
-Conformance Determination Function
+# Conformance Determination Function
 
 Let the conformance determination be:
 
@@ -571,7 +571,7 @@ control criticality is preserved;
 mandatory controls cannot be masked by aggregate performance;
 unresolved evidence is not treated as satisfaction;
 the method is reproducible.
-Critical Control Constraint
+# Critical Control Constraint
 
 Let:
 
@@ -587,7 +587,7 @@ CONFORMANT
 
 A high aggregate score shall not override a failed mandatory or critical control.
 
-Uncertainty Representation
+# Uncertainty Representation
 
 Let:
 
@@ -606,7 +606,7 @@ where X_uncertainty_relevant(A) is the declared set of assessment objects capabl
 
 Uncertainty density shall not be represented as error probability unless a separate statistical model supports that interpretation.
 
-Unknown, Missing, and Zero
+# Unknown, Missing, and Zero
 
 The following values are constitutionally distinct:
 
@@ -626,7 +626,7 @@ UNKNOWN ≠ FALSE
 NOT_APPLICABLE ≠ SATISFIED
 UNDEFINED ≠ FAILURE
 INDETERMINATE ≠ PARTIALLY_SATISFIED
-Monotonicity Constraint
+# Monotonicity Constraint
 
 Adding admissible evidence may improve evidence completeness.
 
@@ -648,7 +648,7 @@ HigherConformance(A)
 
 Audit mathematics shall preserve this non-monotonic property.
 
-Temporal Validity
+# Temporal Validity
 
 Every measure shall possess an evaluation time:
 
@@ -662,7 +662,7 @@ represents the assessment state at time t.
 
 A prior conformance determination shall not be presumed valid after relevant system, policy, authority, dependency, or environmental state changes.
 
-Version Validity
+# Version Validity
 
 Every calculated measure shall reference:
 
@@ -678,7 +678,7 @@ Measure(A)
 
 is constitutionally incomplete without its governing version context.
 
-Precision Constraint
+# Precision Constraint
 
 No derived result may exceed the precision of its inputs.
 
@@ -686,7 +686,7 @@ Where inputs are categorical, uncertain, incomplete, or approximate, derived mea
 
 Unjustified decimal precision is prohibited.
 
-Weighting Governance
+# Weighting Governance
 
 Weights may be assigned only by an authorized profile, specification, or constitutional amendment.
 
@@ -701,7 +701,7 @@ critical-control treatment;
 sensitivity;
 version;
 verification method.
-Metric Non-Substitution
+# Metric Non-Substitution
 
 No metric defined in this document may substitute for:
 
@@ -717,7 +717,7 @@ Metrics summarize governed records.
 
 They do not replace them.
 
-Minimum Release Measures
+# Minimum Release Measures
 
 A released assessment shall report, at minimum:
 
@@ -731,7 +731,7 @@ K(A)
 
 Any omitted measure shall include a documented reason.
 
-Verification Requirements
+# Verification Requirements
 
 Every implemented calculation shall be verified for:
 
@@ -744,7 +744,7 @@ deterministic reproduction;
 boundary enforcement;
 critical-control protection;
 uncertainty preservation.
-Constitutional Constraints
+# Constitutional Constraints
 
 Audit mathematics shall not:
 
@@ -758,7 +758,7 @@ use undocumented weights;
 generalize beyond scope;
 detach results from calculation versions;
 replace categorical determinations with unsupported scores.
-Constitutional Invariant
+# Constitutional Invariant
 
 Audit mathematics shall preserve the structure of the assessment rather than compressing it into false certainty.
 

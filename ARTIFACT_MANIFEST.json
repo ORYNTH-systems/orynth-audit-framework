@@ -1,0 +1,138 @@
+﻿[
+    {
+        "ArtifactPath":  "README.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "54AF8CDAF2BECCD041AF5EF863FE6A44317E51AE5A0033E06A828B137B16964A",
+        "SizeBytes":  3205,
+        "ModifiedUTC":  "2026-07-21T17:32:23.9682370Z"
+    },
+    {
+        "ArtifactPath":  "01_AUDIT_PURPOSE.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "FDFC0AB05C4AF07BDAA8AC14F2737D442007E8F5F5464CDCAC8149073F0E78F9",
+        "SizeBytes":  2283,
+        "ModifiedUTC":  "2026-07-21T17:32:23.9755371Z"
+    },
+    {
+        "ArtifactPath":  "02_AUDIT_SCOPE.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "BF60DEECE56A8B62FDD758F2A8DA1DA1E35BE26A6BEE901C4A64FE043553AF3D",
+        "SizeBytes":  2883,
+        "ModifiedUTC":  "2026-07-21T17:32:24.0185236Z"
+    },
+    {
+        "ArtifactPath":  "03_AUDIT_PRINCIPLES.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "3FCF97F42ACC01DA0AC7A3B3BC1F7FE51AFCED363DBE54FCEE2F8C9F97E74B1E",
+        "SizeBytes":  2712,
+        "ModifiedUTC":  "2026-07-21T17:32:24.0333321Z"
+    },
+    {
+        "ArtifactPath":  "04_CONTROL_CATALOG.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "73C1D2F1095BB6579C04747B747A04DC22FAE1D77A75DD3BE479543F70C2F046",
+        "SizeBytes":  6790,
+        "ModifiedUTC":  "2026-07-21T17:32:24.0373427Z"
+    },
+    {
+        "ArtifactPath":  "05_EVIDENCE_MODEL.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "E36A086C0C76F078BBEA2D9A1C843265357F7C7773DE4BF8589EE6B27451F388",
+        "SizeBytes":  2189,
+        "ModifiedUTC":  "2026-07-21T17:32:23.9935252Z"
+    },
+    {
+        "ArtifactPath":  "06_ASSESSMENT_PROCEDURE.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "2320A8EAFA81C3E861E2180751A5A247F635028F5FF6D5543EAC0969C404486D",
+        "SizeBytes":  3307,
+        "ModifiedUTC":  "2026-07-21T17:32:24.0075237Z"
+    },
+    {
+        "ArtifactPath":  "07_FINDINGS_CLASSIFICATION.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "5075E405FB29F71344FB7B6DED3E98C8797975126102F2EDF4EA770D035F7A81",
+        "SizeBytes":  2330,
+        "ModifiedUTC":  "2026-07-21T17:32:24.0373427Z"
+    },
+    {
+        "ArtifactPath":  "08_REMEDIATION_MODEL.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "49C6174D8D1FF6F1AEBCD987E19B98348D7F39C321D9612A7DFCEF371DB0FBDE",
+        "SizeBytes":  2050,
+        "ModifiedUTC":  "2026-07-21T17:32:24.0215241Z"
+    },
+    {
+        "ArtifactPath":  "09_VALIDATION_PROCEDURE.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "98567A791F368C8C61085F1C73DE3BC00A180545A30268BE44EADD637C260072",
+        "SizeBytes":  2038,
+        "ModifiedUTC":  "2026-07-21T17:32:23.9860837Z"
+    },
+    {
+        "ArtifactPath":  "10_AUDIT_REPORT_TEMPLATE.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "8C92D2CF2EC92DA92FC4C64AA388C77AFA5D8FB69712DADEDE3E7DF4266F9216",
+        "SizeBytes":  2691,
+        "ModifiedUTC":  "2026-07-21T17:32:24.0015239Z"
+    },
+    {
+        "ArtifactPath":  "11_CONFORMANCE_MODEL.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "355D78B3900796CE97E448381D482A2D3D9FD18B3DFB2E6AEF42FEE311244BC1",
+        "SizeBytes":  3500,
+        "ModifiedUTC":  "2026-07-21T17:32:24.0115231Z"
+    },
+    {
+        "ArtifactPath":  "12_REPRODUCIBILITY.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "2A682FF92DDF5BD36674194A23878C473E54000507CBF736E77A05A4570D2884",
+        "SizeBytes":  2354,
+        "ModifiedUTC":  "2026-07-21T17:32:23.9725260Z"
+    },
+    {
+        "ArtifactPath":  "13_TRACEABILITY_MATRIX.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "83776BEB3595479E0C8FACD2BF1BF8C7C3A65FDB083440BC045D6950BF22308D",
+        "SizeBytes":  2685,
+        "ModifiedUTC":  "2026-07-21T17:32:23.9820728Z"
+    },
+    {
+        "ArtifactPath":  "CHANGELOG.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "7B2ACE032ADD380E02CDBBDE8C455459E7326B44B1537B6846090B3BF7F14A1D",
+        "SizeBytes":  139,
+        "ModifiedUTC":  "2026-07-21T17:32:23.9800669Z"
+    },
+    {
+        "ArtifactPath":  "VERSION",
+        "ArtifactType":  "REPOSITORY_CONTROL",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "127C47D5C6A2674BA06CFEAF5C7B520B31201651D68020719365AFDFA26C9DB9",
+        "SizeBytes":  16,
+        "ModifiedUTC":  "2026-07-21T17:32:24.0215241Z"
+    },
+    {
+        "ArtifactPath":  ".gitignore",
+        "ArtifactType":  "REPOSITORY_CONTROL",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "90D4B03A82D9358243BCE15FEFDEF075C9AF83F1776945963AE9E4A14CC74D8B",
+        "SizeBytes":  96,
+        "ModifiedUTC":  "2026-07-21T17:32:23.9860837Z"
+    }
+]

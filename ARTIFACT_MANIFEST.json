@@ -1,11 +1,11 @@
 ﻿[
     {
-        "ArtifactPath":  "README.md",
-        "ArtifactType":  "MARKDOWN",
+        "ArtifactPath":  ".gitignore",
+        "ArtifactType":  "REPOSITORY_CONTROL",
         "FrameworkVersion":  "1.0.0-draft",
-        "SHA256":  "54AF8CDAF2BECCD041AF5EF863FE6A44317E51AE5A0033E06A828B137B16964A",
-        "SizeBytes":  3205,
-        "ModifiedUTC":  "2026-07-21T17:32:23.9682370Z"
+        "SHA256":  "90D4B03A82D9358243BCE15FEFDEF075C9AF83F1776945963AE9E4A14CC74D8B",
+        "SizeBytes":  96,
+        "ModifiedUTC":  "2026-07-21T17:32:23.9860837Z"
     },
     {
         "ArtifactPath":  "01_AUDIT_PURPOSE.md",
@@ -120,19 +120,243 @@
         "ModifiedUTC":  "2026-07-21T17:32:23.9800669Z"
     },
     {
+        "ArtifactPath":  "examples\\EXAMPLE_ASSESSMENT.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "43979E64466BAA2184E2F608E4144CF1F7742A87848355DF0E414CC3BD29590C",
+        "SizeBytes":  363,
+        "ModifiedUTC":  "2026-07-21T18:01:32.4907600Z"
+    },
+    {
+        "ArtifactPath":  "INITIALIZATION_VALIDATION.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "9F11926E0D6E2B6F4DE92EB557F05ECF2F2FACBC4DDFF5498204D507811CB62C",
+        "SizeBytes":  270,
+        "ModifiedUTC":  "2026-07-21T17:32:24.6930680Z"
+    },
+    {
+        "ArtifactPath":  "procedures\\AUDIT_LIFECYCLE.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "FEE4EE1C655267569D5357BA97E2AEDF051AAF9DCB8B2DF821EA4264B9B53201",
+        "SizeBytes":  326,
+        "ModifiedUTC":  "2026-07-21T18:01:32.4817628Z"
+    },
+    {
+        "ArtifactPath":  "procedures\\EXECUTION_SAMPLE_RECONSTRUCTION.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "5410F10EBCE1AF2673E96E3725E2F09B01E51EF44346DD918DBFF63CB469563B",
+        "SizeBytes":  354,
+        "ModifiedUTC":  "2026-07-21T18:01:32.4446205Z"
+    },
+    {
+        "ArtifactPath":  "README.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "54AF8CDAF2BECCD041AF5EF863FE6A44317E51AE5A0033E06A828B137B16964A",
+        "SizeBytes":  3205,
+        "ModifiedUTC":  "2026-07-21T17:32:23.9682370Z"
+    },
+    {
+        "ArtifactPath":  "registers\\ASSESSMENT_REGISTER.csv",
+        "ArtifactType":  "CSV",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "C951FF11C9E809E55A628E38A53A0D16DA69740435281B33923951DA3979EB29",
+        "SizeBytes":  191,
+        "ModifiedUTC":  "2026-07-21T18:01:31.6146558Z"
+    },
+    {
+        "ArtifactPath":  "registers\\CONFORMANCE_REGISTER.csv",
+        "ArtifactType":  "CSV",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "30F448B4DB25A4251C859D53917B4701F7689108ED5233B7B7D2A692F325390A",
+        "SizeBytes":  274,
+        "ModifiedUTC":  "2026-07-21T18:01:31.6067089Z"
+    },
+    {
+        "ArtifactPath":  "registers\\CONTROL_EVALUATION_REGISTER.csv",
+        "ArtifactType":  "CSV",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "3FCD6A9E73991E9FD31AA38D56B94F1D4E882FD651666C3F5076000233D7B0B3",
+        "SizeBytes":  143,
+        "ModifiedUTC":  "2026-07-21T18:01:31.5617232Z"
+    },
+    {
+        "ArtifactPath":  "registers\\CONTROL_REGISTER.csv",
+        "ArtifactType":  "CSV",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "1187FCFF2F98A6E8B1B5689AC82912423D52A27563039933CDB7096D679007D8",
+        "SizeBytes":  1564,
+        "ModifiedUTC":  "2026-07-21T18:01:31.4293614Z"
+    },
+    {
+        "ArtifactPath":  "registers\\EVIDENCE_REGISTER.csv",
+        "ArtifactType":  "CSV",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "BF2510D5CE4666DBD78C850858A737B4391A3C6BD3B0A48649A3C3286D4A7650",
+        "SizeBytes":  246,
+        "ModifiedUTC":  "2026-07-21T18:01:31.5917723Z"
+    },
+    {
+        "ArtifactPath":  "registers\\FINDING_REGISTER.csv",
+        "ArtifactType":  "CSV",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "FCFE51D7C61347DFA74D3D5C2581F856E12CD1F6DEA54CB1E7B076C8B43ADECF",
+        "SizeBytes":  237,
+        "ModifiedUTC":  "2026-07-21T18:01:31.5673724Z"
+    },
+    {
+        "ArtifactPath":  "registers\\GAP_REGISTER.csv",
+        "ArtifactType":  "CSV",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "6D63037E7753E6EA2E365656FDC0F5AFB64D6D14A8A99B203FC89D08564FD661",
+        "SizeBytes":  137,
+        "ModifiedUTC":  "2026-07-21T18:01:31.6106542Z"
+    },
+    {
+        "ArtifactPath":  "registers\\REMEDIATION_REGISTER.csv",
+        "ArtifactType":  "CSV",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "D631AAE193EA7D9A9D8FA3DA2249E4C90CB570C1CCBC1CAC7B4080491A54D989",
+        "SizeBytes":  230,
+        "ModifiedUTC":  "2026-07-21T18:01:31.5947700Z"
+    },
+    {
+        "ArtifactPath":  "registers\\TRACEABILITY_REGISTER.csv",
+        "ArtifactType":  "CSV",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "9CBB88A6BFEA12810307AB9CA81AA987CCB2FF062F586BA7C020CD01317D4FF0",
+        "SizeBytes":  4481,
+        "ModifiedUTC":  "2026-07-21T18:01:31.6940726Z"
+    },
+    {
+        "ArtifactPath":  "registers\\VALIDATION_REGISTER.csv",
+        "ArtifactType":  "CSV",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "5D158B050E95F28559C4ACB804A6C65CDB7AC6DE9BE84289D4E19F0889F2664E",
+        "SizeBytes":  182,
+        "ModifiedUTC":  "2026-07-21T18:01:31.5847717Z"
+    },
+    {
+        "ArtifactPath":  "registers\\WORKLIST.csv",
+        "ArtifactType":  "CSV",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "99F1DF74FFF554288746B43F558D9694CC3D4B5389026D447E3CAF559B1A5839",
+        "SizeBytes":  182,
+        "ModifiedUTC":  "2026-07-21T18:01:31.6006555Z"
+    },
+    {
+        "ArtifactPath":  "schemas\\CONFORMANCE_SCHEMA.json",
+        "ArtifactType":  "JSON",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "4B53E701AEBC53F7B8EA2B83BC91E3EF3E2D8857F3F31D835E3B7D752DC0AC0B",
+        "SizeBytes":  2348,
+        "ModifiedUTC":  "2026-07-21T18:01:32.1613142Z"
+    },
+    {
+        "ArtifactPath":  "schemas\\CONTROL_SCHEMA.json",
+        "ArtifactType":  "JSON",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "6FC92F219DC8534CE5621AB845090A29B4D2DA676D3E550A3B940A26F5768E39",
+        "SizeBytes":  2134,
+        "ModifiedUTC":  "2026-07-21T18:01:32.1316332Z"
+    },
+    {
+        "ArtifactPath":  "schemas\\EVIDENCE_SCHEMA.json",
+        "ArtifactType":  "JSON",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "1AF6816C3BDE9A2DF7785B088E7CF7E2BDE3B3C0F581B22D59629AFFB053DD9A",
+        "SizeBytes":  2896,
+        "ModifiedUTC":  "2026-07-21T18:01:32.1552965Z"
+    },
+    {
+        "ArtifactPath":  "schemas\\FINDING_SCHEMA.json",
+        "ArtifactType":  "JSON",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "5A36AB3C0458BE78139664A09AEF24789A4E3490350C9F75505D99EA2634720E",
+        "SizeBytes":  2649,
+        "ModifiedUTC":  "2026-07-21T18:01:32.1644485Z"
+    },
+    {
+        "ArtifactPath":  "schemas\\REMEDIATION_SCHEMA.json",
+        "ArtifactType":  "JSON",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "87F2C8F293DBCF121EB16C0DF17C39170C2A87FC4FEAF224E0D545EF104448F2",
+        "SizeBytes":  1757,
+        "ModifiedUTC":  "2026-07-21T18:01:32.1593135Z"
+    },
+    {
+        "ArtifactPath":  "schemas\\VALIDATION_SCHEMA.json",
+        "ArtifactType":  "JSON",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "BA4DA8619CEE6387CB130867A2AD620BEA7701976ADDE66CA56947DDCA21FD88",
+        "SizeBytes":  2602,
+        "ModifiedUTC":  "2026-07-21T18:01:32.1316332Z"
+    },
+    {
+        "ArtifactPath":  "templates\\AUDIT_SCOPE_TEMPLATE.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "81B598EBAC96C84C02D3CDA0086640E2EF7403913C438E5FC7B0CA1890A84822",
+        "SizeBytes":  344,
+        "ModifiedUTC":  "2026-07-21T18:01:32.4867098Z"
+    },
+    {
+        "ArtifactPath":  "templates\\CONFORMANCE_TEMPLATE.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "6064726970964BC355BBE2550F7FB507A11833416B9BCDFFE14524E04279A9DF",
+        "SizeBytes":  265,
+        "ModifiedUTC":  "2026-07-21T18:01:32.4887194Z"
+    },
+    {
+        "ArtifactPath":  "templates\\CONTROL_EVALUATION_TEMPLATE.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "413738A2B5B8371C0C41E06635FFCE2AB4D59008D661E8E5D0454B0BE3124063",
+        "SizeBytes":  189,
+        "ModifiedUTC":  "2026-07-21T18:01:32.4617073Z"
+    },
+    {
+        "ArtifactPath":  "templates\\FINDING_TEMPLATE.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "DA7F475FE0FEF165E9FEFC98A74C15223EB1EB25CCF39520BC8856B1CBBDA569",
+        "SizeBytes":  232,
+        "ModifiedUTC":  "2026-07-21T18:01:32.4572896Z"
+    },
+    {
+        "ArtifactPath":  "templates\\REMEDIATION_TEMPLATE.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "8C6E2C3E694BB867B0E08797110F2EA530958BD8D98EA0D7F9DCCA3FD1D32333",
+        "SizeBytes":  203,
+        "ModifiedUTC":  "2026-07-21T18:01:32.4747228Z"
+    },
+    {
+        "ArtifactPath":  "templates\\VALIDATION_TEMPLATE.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "84A9E8C73F0575D2BBC13CAA63F523841D0BE54C4045E456F7B408790C3EEF11",
+        "SizeBytes":  227,
+        "ModifiedUTC":  "2026-07-21T18:01:32.4837523Z"
+    },
+    {
+        "ArtifactPath":  "validation\\FRAMEWORK_VALIDATION_RULES.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "558B6C7ABA893DBEDDF7BDA4D5B16AE0A57DC6EC60507C1A9B6B0AB94AC338D7",
+        "SizeBytes":  489,
+        "ModifiedUTC":  "2026-07-21T18:01:32.4777276Z"
+    },
+    {
         "ArtifactPath":  "VERSION",
         "ArtifactType":  "REPOSITORY_CONTROL",
         "FrameworkVersion":  "1.0.0-draft",
         "SHA256":  "127C47D5C6A2674BA06CFEAF5C7B520B31201651D68020719365AFDFA26C9DB9",
         "SizeBytes":  16,
         "ModifiedUTC":  "2026-07-21T17:32:24.0215241Z"
-    },
-    {
-        "ArtifactPath":  ".gitignore",
-        "ArtifactType":  "REPOSITORY_CONTROL",
-        "FrameworkVersion":  "1.0.0-draft",
-        "SHA256":  "90D4B03A82D9358243BCE15FEFDEF075C9AF83F1776945963AE9E4A14CC74D8B",
-        "SizeBytes":  96,
-        "ModifiedUTC":  "2026-07-21T17:32:23.9860837Z"
     }
 ]

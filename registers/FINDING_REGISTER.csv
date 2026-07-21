@@ -1,1 +1,1 @@
-﻿FindingID,AssessmentID,ControlID,GapID,Category,Title,Description,AffectedArtifact,AffectedComponent,AffectedExecutionStage,Severity,BlockingStatus,CorrectionClass,RequiredCorrection,CorrectionMethod,CorrectionAuthority,EvidenceIDs,VerificationStatus,Disposition,CreatedDate,ClosedDate
+﻿FindingID,AssessmentID,ControlID,GapID,Category,Title,Description,AffectedArtifact,AffectedComponent,AffectedExecutionStage,Severity,BlockingStatus,RequiredCorrection,EvidenceIDs,VerificationStatus,Disposition,CreatedDate,ClosedDate

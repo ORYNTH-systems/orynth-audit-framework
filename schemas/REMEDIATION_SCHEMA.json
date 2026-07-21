@@ -2,18 +2,13 @@
     "$schema":  "https://json-schema.org/draft/2020-12/schema",
     "title":  "ORYNTH Audit Remediation Record",
     "type":  "object",
-    "additionalProperties":  false,
     "required":  [
                      "remediation_id",
                      "assessment_id",
                      "finding_id",
                      "control_id",
-                     "required_correction",
                      "planned_action",
-                     "implementation_owner",
-                     "target_date",
-                     "validation_status",
-                     "closure_status"
+                     "validation_status"
                  ],
     "properties":  {
                        "remediation_id":  {
@@ -32,33 +27,12 @@
                                           "type":  "string",
                                           "pattern":  "^[A-Z]{2}-[0-9]{2}$"
                                       },
-                       "required_correction":  {
-                                                   "minLength":  1,
-                                                   "type":  "string"
-                                               },
                        "planned_action":  {
                                               "minLength":  1,
                                               "type":  "string"
                                           },
-                       "implementation_owner":  {
-                                                    "minLength":  1,
-                                                    "type":  "string"
-                                                },
-                       "target_date":  {
-                                           "type":  "string",
-                                           "format":  "date"
-                                       },
                        "validation_status":  {
                                                  "type":  "string"
-                                             },
-                       "closure_status":  {
-                                              "type":  "string",
-                                              "enum":  [
-                                                           "OPEN",
-                                                           "CLOSURE_PENDING",
-                                                           "CLOSED",
-                                                           "REOPENED"
-                                                       ]
-                                          }
+                                             }
                    }
 }

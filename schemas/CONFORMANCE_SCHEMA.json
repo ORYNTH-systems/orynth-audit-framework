@@ -2,18 +2,14 @@
     "$schema":  "https://json-schema.org/draft/2020-12/schema",
     "title":  "ORYNTH Audit Conformance Record",
     "type":  "object",
-    "additionalProperties":  false,
     "required":  [
                      "classification_id",
                      "assessment_id",
                      "system",
                      "system_version",
                      "scope",
-                     "control_catalog_version",
                      "classification",
-                     "rationale",
-                     "approver",
-                     "date"
+                     "rationale"
                  ],
     "properties":  {
                        "classification_id":  {
@@ -36,10 +32,6 @@
                                      "minLength":  1,
                                      "type":  "string"
                                  },
-                       "control_catalog_version":  {
-                                                       "minLength":  1,
-                                                       "type":  "string"
-                                                   },
                        "classification":  {
                                               "type":  "string",
                                               "enum":  [
@@ -52,14 +44,6 @@
                        "rationale":  {
                                          "minLength":  1,
                                          "type":  "string"
-                                     },
-                       "approver":  {
-                                        "minLength":  1,
-                                        "type":  "string"
-                                    },
-                       "date":  {
-                                    "type":  "string",
-                                    "format":  "date"
-                                }
+                                     }
                    }
 }

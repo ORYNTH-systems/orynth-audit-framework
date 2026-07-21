@@ -2,21 +2,14 @@
     "$schema":  "https://json-schema.org/draft/2020-12/schema",
     "title":  "ORYNTH Audit Control Record",
     "type":  "object",
-    "additionalProperties":  false,
     "required":  [
                      "control_id",
                      "control_family",
                      "control_name",
-                     "objective",
-                     "requirement",
-                     "required_evidence",
-                     "evaluation_method",
-                     "conformance_condition",
-                     "failure_condition",
-                     "not_assessable_condition",
-                     "source_authority",
                      "mandatory",
-                     "status"
+                     "status",
+                     "version",
+                     "source"
                  ],
     "properties":  {
                        "control_id":  {
@@ -31,44 +24,6 @@
                                             "minLength":  1,
                                             "type":  "string"
                                         },
-                       "objective":  {
-                                         "minLength":  1,
-                                         "type":  "string"
-                                     },
-                       "requirement":  {
-                                           "minLength":  1,
-                                           "type":  "string"
-                                       },
-                       "required_evidence":  {
-                                                 "minItems":  1,
-                                                 "items":  {
-                                                               "type":  "string"
-                                                           },
-                                                 "type":  "array"
-                                             },
-                       "evaluation_method":  {
-                                                 "minLength":  1,
-                                                 "type":  "string"
-                                             },
-                       "conformance_condition":  {
-                                                     "minLength":  1,
-                                                     "type":  "string"
-                                                 },
-                       "failure_condition":  {
-                                                 "minLength":  1,
-                                                 "type":  "string"
-                                             },
-                       "not_assessable_condition":  {
-                                                        "minLength":  1,
-                                                        "type":  "string"
-                                                    },
-                       "source_authority":  {
-                                                "minItems":  1,
-                                                "items":  {
-                                                              "type":  "string"
-                                                          },
-                                                "type":  "array"
-                                            },
                        "mandatory":  {
                                          "type":  "boolean"
                                      },
@@ -78,10 +33,16 @@
                                                    "CANONICAL",
                                                    "DRAFT",
                                                    "PROPOSED",
-                                                   "NON_CANONICAL",
-                                                   "REQUIRES_SOURCE_AUTHORITY",
                                                    "RETIRED"
                                                ]
+                                  },
+                       "version":  {
+                                       "minLength":  1,
+                                       "type":  "string"
+                                   },
+                       "source":  {
+                                      "minLength":  1,
+                                      "type":  "string"
                                   }
                    }
 }

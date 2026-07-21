@@ -41,9 +41,25 @@ if ($controlRegister.ControlID -notcontains $ControlId) {
     throw "Unknown control ID: $ControlId"
 }
 
-$existing = Import-Csv $registerPath
-$nextNumber = $existing.Count + 1
-$evaluationId = "EVAL-{0:D4}" -f $nextNumber
+$existing = @(Import-Csv -LiteralPath $registerPath)
+
+$existingNumbers = @(
+    $existing |
+        ForEach-Object {
+            if ($_.EvaluationID -match '^EVAL-(\d+)$') {
+                [int]$Matches[1]
+            }
+        }
+)
+
+$nextNumber = if ($existingNumbers.Count -gt 0) {
+    [int](($existingNumbers | Measure-Object -Maximum).Maximum) + 1
+}
+else {
+    1
+}
+
+$evaluationId = 'EVAL-{0:D4}' -f $nextNumber
 $configuration = Get-Content "$workspaceRoot\ASSESSMENT_CONFIGURATION.json" -Raw | ConvertFrom-Json
 
 $record = [pscustomobject]@{
@@ -65,4 +81,5 @@ $record = [pscustomobject]@{
 $record | Export-Csv $registerPath -Append -NoTypeInformation -Encoding UTF8
 
 Write-Host "Added $evaluationId for ${ControlId}: $Result" -ForegroundColor Green
+
 

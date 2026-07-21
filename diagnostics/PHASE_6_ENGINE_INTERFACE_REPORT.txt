@@ -1,0 +1,1150 @@
+﻿ORYNTH PHASE 6 ENGINE INTERFACE REPORT
+Generated: 2026-07-21 14:16:07
+Repository: C:\Users\18177\orynth-audit-framework
+
+================================================================
+1. REPOSITORY STATE
+================================================================
+
+Git status:
+D  $repoRoot/ARTIFACT_MANIFEST.csv
+D  $repoRoot/ARTIFACT_MANIFEST.json
+
+Recent commits:
+59041d7 (HEAD -> master) Correct Phase 5 JSON artifact manifest serialization
+913b5d0 Rebuild canonical Phase 5 artifact manifests
+3523f06 Complete engine repair checkpoint before Phase 6 revalidation
+2599116 Repair control evaluation engine and retract invalid release state
+06bed77 Complete verified Phase 6 lifecycle and freeze v1.0.0-rc1
+5a4df8f Validate full ORYNTH audit lifecycle and freeze v1.0.0-rc1
+6524598 Add ORYNTH governance conformance profile and release candidate infrastructure
+6b8189f Add ORYNTH evidence findings remediation validation and reporting operations
+cc396c1 Add executable ORYNTH assessment engine and reference audit
+68b7f79 Add ORYNTH audit operational schemas registers and validation baseline
+
+VERSION: 1.0.0-draft
+
+================================================================
+2. POWERSHELL SCRIPT INTERFACES
+================================================================
+
+----------------------------------------------------------------
+SCRIPT: engine\Add-AuditFinding.ps1
+PARSER: PASS
+PARAMETERS:
+  [Parameter(Mandatory=$true)] [ValidatePattern('^AUDIT-[0-9]{4,}$')] [string]$AssessmentId
+  [Parameter(Mandatory=$true)] [ValidatePattern('^[A-Z]{2}-[0-9]{2}$')] [string]$ControlId
+  [Parameter(Mandatory=$true)] [string]$Category
+  [Parameter(Mandatory=$true)] [string]$Title
+  [Parameter(Mandatory=$true)] [string]$Description
+  [Parameter(Mandatory=$true)] [ValidateSet('CRITICAL','HIGH','MODERATE','LOW','OBSERVATION')] [string]$Severity
+  [Parameter(Mandatory=$true)] [ValidateSet('BLOCKING','NON_BLOCKING','NON_BLOCKING_PENDING_REVIEW','INFORMATIONAL')] [string]$BlockingStatus
+  [Parameter(Mandatory=$true)] [string]$RequiredCorrection
+  [string]$AffectedArtifact = ''
+  [string]$AffectedComponent = ''
+  [string]$AffectedExecutionStage = 'CROSS_STAGE'
+  [string]$CorrectionClass = 'GOVERNED_CORRECTION'
+  [string]$CorrectionMethod = ''
+  [string]$CorrectionAuthority = 'Audit Authority'
+  [string[]]$EvidenceIds = @()
+KEY LINES:
+  L3: [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+  L4: [string]$AssessmentId,
+  L41: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  L42: $findingPath = "$workspaceRoot\findings\FINDING_REGISTER.csv"
+  L43: $gapPath = "$workspaceRoot\findings\GAP_REGISTER.csv"
+  L45: if (-not (Test-Path $workspaceRoot)) {
+  L46: throw "Assessment does not exist: $AssessmentId"
+  L49: $controlRegister = Import-Csv "$workspaceRoot\CONTROL_REGISTER.csv"
+  L55: $findings = @(Import-Csv $findingPath)
+  L56: $gaps = @(Import-Csv $gapPath)
+  L63: AssessmentID = $AssessmentId
+  L87: AssessmentID = $AssessmentId
+  L99: $finding | Export-Csv $findingPath -Append -NoTypeInformation -Encoding UTF8
+  L100: $gap | Export-Csv $gapPath -Append -NoTypeInformation -Encoding UTF8
+
+----------------------------------------------------------------
+SCRIPT: engine\Add-ControlEvaluation.ps1
+PARSER: PASS
+PARAMETERS:
+  [Parameter(Mandatory=$true)] [ValidatePattern('^AUDIT-[0-9]{4,}$')] [string]$AssessmentId
+  [Parameter(Mandatory=$true)] [ValidatePattern('^[A-Z]{2}-[0-9]{2}$')] [string]$ControlId
+  [Parameter(Mandatory=$true)] [ValidateSet('APPLICABLE','NOT_APPLICABLE','APPLICABILITY_UNCERTAIN')] [string]$Applicability
+  [Parameter(Mandatory=$true)] [ValidateSet('SATISFIED','PARTIALLY_SATISFIED','NOT_SATISFIED','NOT_ASSESSABLE')] [string]$Result
+  [Parameter(Mandatory=$true)] [string]$Evaluator
+  [Parameter(Mandatory=$true)] [string]$Reasoning
+  [string[]]$EvidenceIds = @()
+  [string[]]$FindingIds = @()
+  [string]$Uncertainty = ''
+KEY LINES:
+  L3: [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+  L4: [string]$AssessmentId,
+  L15: [ValidateSet('SATISFIED','PARTIALLY_SATISFIED','NOT_SATISFIED','NOT_ASSESSABLE')]
+  L31: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  L32: $registerPath = "$workspaceRoot\evaluations\CONTROL_EVALUATION_REGISTER.csv"
+  L34: if (-not (Test-Path $workspaceRoot)) {
+  L35: throw "Assessment does not exist: $AssessmentId"
+  L38: $controlRegister = Import-Csv "$workspaceRoot\CONTROL_REGISTER.csv"
+  L44: $existing = Import-Csv $registerPath
+  L47: $configuration = Get-Content "$workspaceRoot\ASSESSMENT_CONFIGURATION.json" -Raw | ConvertFrom-Json
+  L51: AssessmentID = $AssessmentId
+  L65: $record | Export-Csv $registerPath -Append -NoTypeInformation -Encoding UTF8
+
+----------------------------------------------------------------
+SCRIPT: engine\Add-EvidenceRecord.ps1
+PARSER: PASS
+PARAMETERS:
+  [Parameter(Mandatory=$true)] [ValidatePattern('^AUDIT-[0-9]{4,}$')] [string]$AssessmentId
+  [Parameter(Mandatory=$true)] [string]$EvidenceClass
+  [Parameter(Mandatory=$true)] [string]$Title
+  [Parameter(Mandatory=$true)] [string]$SourceSystem
+  [Parameter(Mandatory=$true)] [string]$SourceArtifact
+  [Parameter(Mandatory=$true)] [string]$Custodian
+  [Parameter(Mandatory=$true)] [ValidateSet('ADMISSIBLE','ADMISSIBLE_WITH_LIMITATIONS','INADMISSIBLE','NOT_VERIFIED','MISSING','CONFLICTING','STALE','INDETERMINATE')] [string]$AdmissibilityStatus
+  [Parameter(Mandatory=$true)] [ValidateSet('OPEN','VERIFIED','FAILED_VERIFICATION','NOT_VERIFIABLE','PENDING')] [string]$VerificationStatus
+  [string[]]$ControlIds = @()
+  [string[]]$FindingIds = @()
+  [string]$Description = ''
+  [string]$IntegrityMethod = 'SHA256'
+  [string]$ArtifactPath = ''
+  [string]$Notes = ''
+KEY LINES:
+  L3: [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+  L4: [string]$AssessmentId,
+  L39: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  L40: $registerPath = "$workspaceRoot\evidence\EVIDENCE_REGISTER.csv"
+  L42: if (-not (Test-Path $workspaceRoot)) {
+  L43: throw "Assessment does not exist: $AssessmentId"
+  L46: $controlRegister = Import-Csv "$workspaceRoot\CONTROL_REGISTER.csv"
+  L54: $existing = @(Import-Csv $registerPath)
+  L56: $configuration = Get-Content "$workspaceRoot\ASSESSMENT_CONFIGURATION.json" -Raw | ConvertFrom-Json
+  L66: $evidenceStore = "$workspaceRoot\evidence\artifacts"
+  L72: $storedArtifact = $destination.Substring($workspaceRoot.Length).TrimStart('\')
+  L77: AssessmentID = $AssessmentId
+  L101: $record | Export-Csv $registerPath -Append -NoTypeInformation -Encoding UTF8
+
+----------------------------------------------------------------
+SCRIPT: engine\Add-RemediationRecord.ps1
+PARSER: PASS
+PARAMETERS:
+  [Parameter(Mandatory=$true)] [ValidatePattern('^AUDIT-[0-9]{4,}$')] [string]$AssessmentId
+  [Parameter(Mandatory=$true)] [ValidatePattern('^FIND-[0-9]{4,}$')] [string]$FindingId
+  [Parameter(Mandatory=$true)] [string]$PlannedAction
+  [Parameter(Mandatory=$true)] [string]$ImplementationOwner
+  [Parameter(Mandatory=$true)] [string]$ApprovalAuthority
+  [Parameter(Mandatory=$true)] [datetime]$TargetDate
+  [string]$ValidationRequirement = 'Reperform the associated control evaluation.'
+  [string]$ResidualRisk = ''
+KEY LINES:
+  L3: [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+  L4: [string]$AssessmentId,
+  L28: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  L29: $findingPath = "$workspaceRoot\findings\FINDING_REGISTER.csv"
+  L30: $remediationPath = "$workspaceRoot\remediation\REMEDIATION_REGISTER.csv"
+  L31: $worklistPath = "$workspaceRoot\remediation\WORKLIST.csv"
+  L33: if (-not (Test-Path $workspaceRoot)) {
+  L34: throw "Assessment does not exist: $AssessmentId"
+  L37: $findings = @(Import-Csv $findingPath)
+  L44: $remediations = @(Import-Csv $remediationPath)
+  L45: $workItems = @(Import-Csv $worklistPath)
+  L51: AssessmentID = $AssessmentId
+  L70: AssessmentID = $AssessmentId
+  L89: $remediation | Export-Csv $remediationPath -Append -NoTypeInformation -Encoding UTF8
+  L90: $workItem | Export-Csv $worklistPath -Append -NoTypeInformation -Encoding UTF8
+
+----------------------------------------------------------------
+SCRIPT: engine\Add-ValidationRecord.ps1
+PARSER: PASS
+PARAMETERS:
+  [Parameter(Mandatory=$true)] [ValidatePattern('^AUDIT-[0-9]{4,}$')] [string]$AssessmentId
+  [Parameter(Mandatory=$true)] [ValidatePattern('^FIND-[0-9]{4,}$')] [string]$FindingId
+  [Parameter(Mandatory=$true)] [string]$Validator
+  [Parameter(Mandatory=$true)] [string]$Method
+  [Parameter(Mandatory=$true)] [ValidateSet('VALIDATED','PARTIALLY_VALIDATED','FAILED_VALIDATION','NOT_VALIDATABLE')] [string]$Result
+  [Parameter(Mandatory=$true)] [ValidateSet('CLOSE','REOPEN','KEEP_OPEN','REMEDIATE_FURTHER','NOT_ASSESSABLE')] [string]$ClosureRecommendation
+  [string[]]$EvidenceIds = @()
+  [string[]]$TestCases = @()
+  [string]$ResidualRisk = ''
+  [string]$RequiredFollowUp = ''
+KEY LINES:
+  L3: [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+  L4: [string]$AssessmentId,
+  L21: [ValidateSet('CLOSE','REOPEN','KEEP_OPEN','REMEDIATE_FURTHER','NOT_ASSESSABLE')]
+  L32: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  L33: $findingPath = "$workspaceRoot\findings\FINDING_REGISTER.csv"
+  L34: $validationPath = "$workspaceRoot\validation\VALIDATION_REGISTER.csv"
+  L35: $remediationPath = "$workspaceRoot\remediation\REMEDIATION_REGISTER.csv"
+  L37: if (-not (Test-Path $workspaceRoot)) {
+  L38: throw "Assessment does not exist: $AssessmentId"
+  L41: $findings = @(Import-Csv $findingPath)
+  L48: $configuration = Get-Content "$workspaceRoot\ASSESSMENT_CONFIGURATION.json" -Raw | ConvertFrom-Json
+  L49: $validations = @(Import-Csv $validationPath)
+  L54: AssessmentID = $AssessmentId
+  L69: $validation | Export-Csv $validationPath -Append -NoTypeInformation -Encoding UTF8
+  L80: $findings | Export-Csv $findingPath -NoTypeInformation -Encoding UTF8
+  L82: $remediations = @(Import-Csv $remediationPath)
+  L91: $remediations | Export-Csv $remediationPath -NoTypeInformation -Encoding UTF8
+
+----------------------------------------------------------------
+SCRIPT: engine\Get-ConformanceDetermination.ps1
+PARSER: PASS
+PARAMETERS:
+  [Parameter(Mandatory=$true)] [ValidatePattern('^AUDIT-[0-9]{4,}$')] [string]$AssessmentId
+  [Parameter(Mandatory=$true)] [string]$Approver
+KEY LINES:
+  L3: [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+  L4: [string]$AssessmentId,
+  L12: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  L14: if (-not (Test-Path $workspaceRoot)) {
+  L15: throw "Assessment does not exist: $AssessmentId"
+  L18: $configurationPath = "$workspaceRoot\ASSESSMENT_CONFIGURATION.json"
+  L19: $evaluationPath = "$workspaceRoot\evaluations\CONTROL_EVALUATION_REGISTER.csv"
+  L20: $findingPath = "$workspaceRoot\findings\FINDING_REGISTER.csv"
+  L21: $conformancePath = "$workspaceRoot\reports\CONFORMANCE_REGISTER.csv"
+  L24: $controls = Import-Csv "$workspaceRoot\CONTROL_REGISTER.csv"
+  L25: $evaluations = Import-Csv $evaluationPath
+  L26: $findings = Import-Csv $findingPath
+  L39: $notAssessable = @($latestEvaluations | Where-Object EvaluationResult -eq 'NOT_ASSESSABLE' | Select-Object -ExpandProperty ControlID)
+  L52: $classification = 'NOT_ASSESSABLE'
+  L56: $classification = 'NON_CONFORMANT'
+  L60: $classification = 'NON_CONFORMANT'
+  L64: $classification = 'PARTIALLY_CONFORMANT'
+  L68: $classification = 'CONFORMANT'
+  L72: $existingConformance = Import-Csv $conformancePath
+  L73: $classificationId = "CONF-{0:D4}" -f ($existingConformance.Count + 1)
+  L76: ClassificationID = $classificationId
+  L77: AssessmentID = $AssessmentId
+  L90: Classification = $classification
+  L96: $record | Export-Csv $conformancePath -Append -NoTypeInformation -Encoding UTF8
+  L102: "Classification ID: $classificationId",
+  L103: "Assessment ID: $AssessmentId",
+  L106: "Classification: $classification",
+  L127: 'This classification applies only to the declared system version, scope, evidence set, assessment period, and control catalog version.'
+  L130: $reportLines | Set-Content "$workspaceRoot\reports\CONFORMANCE_DETERMINATION.md" -Encoding UTF8
+  L133: Write-Host "Classification: $classification" -ForegroundColor Green
+  L134: Write-Host "Record: $classificationId" -ForegroundColor Green
+
+----------------------------------------------------------------
+SCRIPT: engine\New-AuditReport.ps1
+PARSER: PASS
+PARAMETERS:
+  [Parameter(Mandatory=$true)] [ValidatePattern('^AUDIT-[0-9]{4,}$')] [string]$AssessmentId
+KEY LINES:
+  L3: [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+  L4: [string]$AssessmentId
+  L9: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  L11: if (-not (Test-Path $workspaceRoot)) {
+  L12: throw "Assessment does not exist: $AssessmentId"
+  L15: $configuration = Get-Content "$workspaceRoot\ASSESSMENT_CONFIGURATION.json" -Raw | ConvertFrom-Json
+  L16: $evaluations = @(Import-Csv "$workspaceRoot\evaluations\CONTROL_EVALUATION_REGISTER.csv")
+  L17: $findings = @(Import-Csv "$workspaceRoot\findings\FINDING_REGISTER.csv")
+  L18: $evidence = @(Import-Csv "$workspaceRoot\evidence\EVIDENCE_REGISTER.csv")
+  L19: $remediations = @(Import-Csv "$workspaceRoot\remediation\REMEDIATION_REGISTER.csv")
+  L20: $validations = @(Import-Csv "$workspaceRoot\validation\VALIDATION_REGISTER.csv")
+  L21: $conformance = @(Import-Csv "$workspaceRoot\reports\CONFORMANCE_REGISTER.csv" | Select-Object -Last 1)
+  L23: $classification = if ($conformance) {
+  L24: $conformance.Classification
+  L37: $lines.Add("Assessment ID: $AssessmentId")
+  L43: $lines.Add("Classification: $classification")
+  L85: $lines.Add("**Classification:** $($conformance.Classification)")
+  L94: $lines.Add('## Classification Boundary')
+  L98: $reportPath = "$workspaceRoot\reports\AUDIT_REPORT.md"
+  L103: Write-Host "Classification: $classification" -ForegroundColor Green
+
+----------------------------------------------------------------
+SCRIPT: engine\New-OrynthAssessment.ps1
+PARSER: PASS
+PARAMETERS:
+  [Parameter(Mandatory=$true)] [ValidatePattern('^AUDIT-[0-9]{4,}$')] [string]$AssessmentId
+  [Parameter(Mandatory=$true)] [string]$Organization
+  [Parameter(Mandatory=$true)] [string]$System
+  [Parameter(Mandatory=$true)] [string]$SystemVersion
+  [Parameter(Mandatory=$true)] [string]$Scope
+  [Parameter(Mandatory=$true)] [string]$LeadAssessor
+  [Parameter(Mandatory=$true)] [string]$AuditAuthority
+KEY LINES:
+  L3: [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+  L4: [string]$AssessmentId,
+  L27: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  L29: if (Test-Path $workspaceRoot) {
+  L30: throw "Assessment already exists: $AssessmentId"
+  L34: $workspaceRoot,
+  L35: "$workspaceRoot\scope",
+  L36: "$workspaceRoot\evidence",
+  L37: "$workspaceRoot\evaluations",
+  L38: "$workspaceRoot\findings",
+  L39: "$workspaceRoot\remediation",
+  L40: "$workspaceRoot\validation",
+  L41: "$workspaceRoot\reports",
+  L42: "$workspaceRoot\reproducibility"
+  L48: assessment_id = $AssessmentId
+  L63: Set-Content "$workspaceRoot\ASSESSMENT_CONFIGURATION.json" -Encoding UTF8
+  L65: Copy-Item "$repoRoot\registers\CONTROL_REGISTER.csv" "$workspaceRoot\CONTROL_REGISTER.csv"
+  L66: Copy-Item "$repoRoot\templates\AUDIT_SCOPE_TEMPLATE.md" "$workspaceRoot\scope\AUDIT_SCOPE.md"
+  L69: "$repoRoot\registers\EVIDENCE_REGISTER.csv" = "$workspaceRoot\evidence\EVIDENCE_REGISTER.csv"
+  L70: "$repoRoot\registers\CONTROL_EVALUATION_REGISTER.csv" = "$workspaceRoot\evaluations\CONTROL_EVALUATION_REGISTER.csv"
+  L71: "$repoRoot\registers\FINDING_REGISTER.csv" = "$workspaceRoot\findings\FINDING_REGISTER.csv"
+  L72: "$repoRoot\registers\GAP_REGISTER.csv" = "$workspaceRoot\findings\GAP_REGISTER.csv"
+  L73: "$repoRoot\registers\WORKLIST.csv" = "$workspaceRoot\remediation\WORKLIST.csv"
+  L74: "$repoRoot\registers\REMEDIATION_REGISTER.csv" = "$workspaceRoot\remediation\REMEDIATION_REGISTER.csv"
+  L75: "$repoRoot\registers\VALIDATION_REGISTER.csv" = "$workspaceRoot\validation\VALIDATION_REGISTER.csv"
+  L76: "$repoRoot\registers\CONFORMANCE_REGISTER.csv" = "$workspaceRoot\reports\CONFORMANCE_REGISTER.csv"
+  L84: Write-Host "Assessment ID: $AssessmentId" -ForegroundColor Green
+  L85: Write-Host "Workspace: $workspaceRoot" -ForegroundColor Green
+
+----------------------------------------------------------------
+SCRIPT: engine\New-ReproducibilityPackage.ps1
+PARSER: PASS
+PARAMETERS:
+  [Parameter(Mandatory=$true)] [ValidatePattern('^AUDIT-[0-9]{4,}$')] [string]$AssessmentId
+KEY LINES:
+  L3: [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+  L4: [string]$AssessmentId
+  L9: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  L10: $packageRoot = "$workspaceRoot\reproducibility"
+  L12: if (-not (Test-Path $workspaceRoot)) {
+  L13: throw "Assessment does not exist: $AssessmentId"
+  L16: $files = Get-ChildItem $workspaceRoot -Recurse -File |
+  L27: AssessmentID = $AssessmentId
+  L28: ArtifactPath = $file.FullName.Substring($workspaceRoot.Length).TrimStart('\')
+  L35: $manifest | Export-Csv "$packageRoot\ASSESSMENT_MANIFEST.csv" -NoTypeInformation -Encoding UTF8
+  L42: "Assessment ID: $AssessmentId",
+
+----------------------------------------------------------------
+SCRIPT: tests\Test-Phase3Engine.ps1
+PARSER: PASS
+PARAMETERS:
+  
+KEY LINES:
+  L7: 'engine\Add-ControlEvaluation.ps1',
+  L47: if (-not $control.not_assessable_condition) {
+
+----------------------------------------------------------------
+SCRIPT: tests\Test-Phase4Engine.ps1
+PARSER: PASS
+PARAMETERS:
+  
+KEY LINES:
+  L6: 'Add-EvidenceRecord.ps1',
+  L8: 'Add-RemediationRecord.ps1',
+  L9: 'Add-ValidationRecord.ps1',
+  L36: 'EVIDENCE_REGISTER.csv',
+  L37: 'CONTROL_EVALUATION_REGISTER.csv',
+  L38: 'FINDING_REGISTER.csv',
+  L41: 'REMEDIATION_REGISTER.csv',
+  L42: 'VALIDATION_REGISTER.csv',
+  L43: 'CONFORMANCE_REGISTER.csv'
+
+----------------------------------------------------------------
+SCRIPT: tests\Test-Phase5Release.ps1
+PARSER: PASS
+PARAMETERS:
+  
+KEY LINES:
+  L75: $traceability = Import-Csv "$repoRoot\registers\TRACEABILITY_REGISTER.csv"
+
+================================================================
+3. CSV REGISTER SCHEMAS
+================================================================
+
+CSV: ARTIFACT_MANIFEST.csv
+HEADER: "ArtifactPath","ArtifactType","FrameworkVersion","SHA256","SizeBytes","ModifiedUTC"
+ROWS: 83
+
+CSV: catalog\CONTROL_CATALOG.csv
+HEADER: "ControlID","ControlFamily","ControlName","Mandatory","Critical","Status","Objective","Requirement","EvaluationMethod","ConformanceCondition","FailureCondition","NotAssessableCondition","SourceAuthority","RequiredEvidence"
+ROWS: 15
+
+CSV: reference-assessment\evaluations\CONTROL_EVALUATION_REGISTER.csv
+HEADER: "EvaluationID","AssessmentID","ControlID","Applicability","EvaluationResult","EvidenceIDs","FindingIDs","Evaluator","EvaluationDate","SystemVersion","ControlCatalogVersion","Uncertainty","Reasoning"
+ROWS: 15
+
+CSV: reference-assessment\evidence\EVIDENCE_REGISTER.csv
+HEADER: "EvidenceID","AssessmentID","EvidenceClass","Title","SourceSystem","SourceArtifact","SystemVersion","CreatedTimestamp","CollectedTimestamp","Custodian","IntegrityMethod","SHA256","AssociatedControlIDs","AssociatedFindingIDs","AdmissibilityStatus","VerificationStatus","Notes"
+ROWS: 3
+
+CSV: reference-assessment\findings\FINDING_REGISTER.csv
+HEADER: "FindingID","AssessmentID","ControlID","GapID","Category","Title","Description","AffectedArtifact","AffectedComponent","AffectedExecutionStage","Severity","BlockingStatus","CorrectionClass","RequiredCorrection","CorrectionMethod","CorrectionAuthority","EvidenceIDs","VerificationStatus","Disposition","CreatedDate","ClosedDate"
+ROWS: 3
+
+CSV: reference-assessment\reports\CONFORMANCE_REGISTER.csv
+HEADER: "ClassificationID","AssessmentID","System","SystemVersion","Scope","ControlCatalogVersion","SatisfiedControls","PartiallySatisfiedControls","NotSatisfiedControls","NotAssessableControls","CriticalFindings","HighFindings","BlockingFindings","ScopeLimitations","Classification","Rationale","Approver","Date"
+ROWS: 1
+
+CSV: reference-assessment\reproducibility\ASSESSMENT_MANIFEST.csv
+HEADER: "AssessmentID","ArtifactPath","SHA256","SizeBytes","ModifiedUTC"
+ROWS: 6
+
+CSV: registers\ASSESSMENT_REGISTER.csv
+HEADER: AssessmentID,Organization,System,SystemVersion,FrameworkVersion,ControlCatalogVersion,AssessmentStatus,AssessmentStart,AssessmentEnd,LeadAssessor,AuditAuthority,ConformanceClassification
+ROWS: 0
+
+CSV: registers\CONFORMANCE_REGISTER.csv
+HEADER: ClassificationID,AssessmentID,System,SystemVersion,Scope,ControlCatalogVersion,SatisfiedControls,PartiallySatisfiedControls,NotSatisfiedControls,NotAssessableControls,CriticalFindings,HighFindings,BlockingFindings,ScopeLimitations,Classification,Rationale,Approver,Date
+ROWS: 0
+
+CSV: registers\CONTROL_EVALUATION_REGISTER.csv
+HEADER: EvaluationID,AssessmentID,ControlID,Applicability,EvaluationResult,EvidenceIDs,FindingIDs,Evaluator,EvaluationDate,SystemVersion,Reasoning
+ROWS: 0
+
+CSV: registers\CONTROL_REGISTER.csv
+HEADER: "ControlID","ControlFamily","ControlName","Mandatory","Status","Version","Source"
+ROWS: 15
+
+CSV: registers\EVIDENCE_REGISTER.csv
+HEADER: EvidenceID,AssessmentID,EvidenceClass,Title,SourceSystem,SourceArtifact,SystemVersion,CreatedTimestamp,CollectedTimestamp,Custodian,IntegrityMethod,SHA256,AssociatedControlIDs,AssociatedFindingIDs,AdmissibilityStatus,VerificationStatus,Notes
+ROWS: 0
+
+CSV: registers\FINDING_REGISTER.csv
+HEADER: FindingID,AssessmentID,ControlID,GapID,Category,Title,Description,AffectedArtifact,AffectedComponent,AffectedExecutionStage,Severity,BlockingStatus,RequiredCorrection,EvidenceIDs,VerificationStatus,Disposition,CreatedDate,ClosedDate
+ROWS: 0
+
+CSV: registers\GAP_REGISTER.csv
+HEADER: GapID,AssessmentID,FindingID,ControlID,GapCategory,GapDescription,AffectedArtifact,Severity,BlockingStatus,CorrectionRequired,Status
+ROWS: 0
+
+CSV: registers\REMEDIATION_REGISTER.csv
+HEADER: RemediationID,AssessmentID,FindingID,ControlID,RequiredCorrection,PlannedAction,ImplementationOwner,ApprovalAuthority,TargetDate,ImplementationDate,EvidenceIDs,ResidualRisk,ValidationRequirement,ValidationStatus,ClosureStatus
+ROWS: 0
+
+CSV: registers\TRACEABILITY_REGISTER.csv
+HEADER: "TraceabilityID","ControlID","SourceDocument","SourceInvariant","DerivedRequirement","EvidenceRequirement","EvaluationMethod","FailureCondition","TraceabilityStatus"
+ROWS: 15
+
+CSV: registers\VALIDATION_REGISTER.csv
+HEADER: ValidationID,AssessmentID,FindingID,ControlID,Validator,ValidationDate,SystemVersion,EvidenceReviewed,Method,TestCases,Result,ResidualRisk,RequiredFollowUp,ClosureRecommendation
+ROWS: 0
+
+CSV: registers\WORKLIST.csv
+HEADER: WorkItemID,AssessmentID,GapID,FindingID,ControlID,CorrectionPriority,RequiredCorrection,CorrectionMethod,CorrectionAuthority,CorrectionStatus,VerificationStatus,EvidenceProduced
+ROWS: 0
+
+================================================================
+4. CONTROL DEFINITIONS
+================================================================
+
+----------------------------------------------------------------
+FILE: 04_CONTROL_CATALOG.md
+
+04 — Control Catalog
+Control Record Schema
+
+Each control uses the following fields:
+
+Control ID
+Control Family
+Control Name
+Objective
+Requirement
+Required Evidence
+Evaluation Method
+Conformance Condition
+Failure Condition
+Not-Assessable Condition
+Source Authority
+EA-01 — Authorization and Eligibility Separation
+
+Control Family: Execution Assurance Boundary
+
+Objective: Determine whether authorization and execution eligibility are represented as distinct states or determinations.
+
+Requirement: The system must not treat authorization as permanently sufficient for execution.
+
+Required Evidence:
+
+architecture documentation;
+state model;
+workflow definition;
+source code or configuration;
+execution records.
+
+Conformance Condition: Distinct authorization and execution eligibility stages are evidenced.
+
+Failure Condition: Execution proceeds solely because prior authorization exists.
+
+EA-02 — Execution-Time Reconciliation
+
+Control Family: Execution Assurance Boundary
+
+Objective: Determine whether current conditions are reconciled before effectuation.
+
+Requirement: The system must evaluate execution-relevant state at or immediately before effectuation.
+
+Required Evidence:
+
+reconciliation records;
+state snapshots;
+execution traces;
+eligibility decision records.
+
+Conformance Condition: Current-state reconciliation is consistently evidenced.
+
+Failure Condition: No current-state reconciliation occurs.
+
+EA-03 — Deterministic Eligibility Decision
+
+Control Family: Eligibility Determination
+
+Objective: Determine whether the system produces an explicit execution eligibility result.
+
+Requirement: The system must produce a governed eligibility determination before effectuation.
+
+Required Evidence:
+
+eligibility schema;
+decision records;
+decision logic;
+execution trace correlation.
+
+Conformance Condition: Every sampled execution is associated with an eligibility determination.
+
+Failure Condition: Eligibility is implied, absent, or reconstructed only after execution.
+
+AU-01 — Authority Validity
+
+Control Family: Authority
+
+Objective: Determine whether execution authority remains valid at effectuation time.
+
+Requirement: The system must verify that the authorizing authority, delegated authority, and execution authority remain valid.
+
+Required Evidence:
+
+authority registry;
+delegation records;
+revocation records;
+identity records;
+execution-time authority checks.
+
+Failure Condition: Execution occurs under expired, revoked, unverified, or absent authority.
+
+PO-01 — Policy Validity
+
+Control Family: Policy
+
+Objective: Determine whether execution remains consistent with current governing policy.
+
+Requirement: Applicable policy must be identified, versioned, and evaluated before effectuation.
+
+Required Evidence:
+
+policy version;
+policy effective dates;
+policy evaluation record;
+exception record;
+change history.
+
+Failure Condition: Execution relies on obsolete, superseded, or unidentified policy.
+
+DE-01 — Dependency Validity
+
+Control Family: Dependency
+
+Objective: Determine whether execution dependencies remain satisfied.
+
+Requirement: Required upstream, downstream, technical, institutional, and counterparty dependencies must be validated.
+
+Required Evidence:
+
+dependency registry;
+health state;
+service state;
+counterparty state;
+prerequisite completion evidence.
+
+Failure Condition: Execution proceeds despite failed or unverifiable mandatory dependencies.
+
+TE-01 — Temporal Validity
+
+Control Family: Temporal
+
+Objective: Determine whether authorization and eligibility remain valid within applicable time constraints.
+
+Requirement: The system must evaluate expiration, validity windows, timing constraints, and stale-state thresholds.
+
+Required Evidence:
+
+timestamps;
+validity windows;
+expiration rules;
+clock source;
+stale-state rules.
+
+Failure Condition: Execution occurs outside governed temporal validity.
+
+EN-01 — Environmental Validity
+
+Control Family: Environmental
+
+Objective: Determine whether relevant execution-environment conditions remain acceptable.
+
+Requirement: The system must evaluate environmental conditions required for safe or valid effectuation.
+
+Required Evidence:
+
+environment state;
+infrastructure state;
+jurisdictional state;
+
+----------------------------------------------------------------
+FILE: catalog\CONTROL_CATALOG.csv
+"ControlID","ControlFamily","ControlName","Mandatory","Critical","Status","Objective","Requirement","EvaluationMethod","ConformanceCondition","FailureCondition","NotAssessableCondition","SourceAuthority","RequiredEvidence"
+"EA-01","EXECUTION_ASSURANCE_BOUNDARY","Authorization and Eligibility Separation","True","True","CANONICAL","Determine whether authorization and execution eligibility are represented as distinct determinations.","The system must not treat authorization as permanently sufficient for execution.","Inspect architecture and sampled executions for distinct authorization and eligibility states.","Distinct authorization and execution eligibility stages are evidenced.","Execution proceeds solely because prior authorization exists.","The authorization or execution decision chain cannot be reconstructed.","ORYNTH Reference Architecture | CONSTITUTIONAL_MODEL.md","architecture documentation | state model | workflow definition | source code or configuration | execution records"
+"EA-02","EXECUTION_ASSURANCE_BOUNDARY","Execution-Time Reconciliation","True","True","CANONICAL","Determine whether current execution conditions are reconciled before effectuation.","The system must evaluate execution-relevant state at or immediately before effectuation.","Reconstruct sampled execution events and inspect current-state reconciliation.","Current-state reconciliation is consistently evidenced before effectuation.","No current-state reconciliation occurs before effectuation.","Execution-time state records are unavailable or unverifiable.","ORYNTH Reference Architecture | REPRODUCIBILITY.md","reconciliation records | state snapshots | execution traces | eligibility decision records"
+"EA-03","ELIGIBILITY_DETERMINATION","Deterministic Eligibility Decision","True","True","CANONICAL","Determine whether the system produces an explicit execution eligibility result.","The system must produce a governed eligibility determination before effectuation.","Correlate eligibility decisions with sampled execution events.","Every sampled execution has an explicit pre-effectuation eligibility determination.","Eligibility is absent, implied, or reconstructed only after execution.","Eligibility records cannot be associated with execution events.","ORYNTH Reference Architecture | SCOPE_OF_CLAIMS.md","eligibility schema | decision records | decision logic | execution trace correlation"
+"AU-01","AUTHORITY","Authority Validity","True","True","CANONICAL","Determine whether execution authority remains valid at effectuation time.","The system must verify that authorizing, delegated, and execution authority remain valid.","Inspect authority chains and compare authority state with sampled execution times.","Current valid authority is evidenced for each sampled execution.","Execution occurs under expired, revoked, unverified, or absent authority.","Authority identity or validity cannot be established.","AUTHORITY.md","authority registry | delegation records | revocation records | identity records | execution-time authority checks"
+"PO-01","POLICY","Policy Validity","True","True","CANONICAL","Determine whether execution remains consistent with current governing policy.","Applicable policy must be identified, versioned, and evaluated before effectuation.","Compare policy version and effective state with sampled execution events.","Current applicable policy is identified and enforced before execution.","Execution relies on obsolete, superseded, or unidentified policy.","Applicable policy or effective version cannot be established.","CONSTITUTIONAL_MODEL.md","policy version | policy effective dates | policy evaluation record | exception record | change history"
+"DE-01","DEPENDENCY","Dependency Validity","True","True","CANONICAL","Determine whether execution dependencies remain satisfied.","Required technical, institutional, upstream, downstream, and counterparty dependencies must be validated.","Inspect dependency state at the time of sampled executions.","All mandatory dependencies are satisfied or execution is denied.","Execution proceeds despite failed or unverifiable mandatory dependencies.","Mandatory dependencies cannot be identified or their state cannot be established.","SCOPE_OF_CLAIMS.md","dependency registry | service health state | counterparty state | prerequisite completion records | dependency evaluation records"
+"TE-01","TEMPORAL","Temporal Validity","True","True","CANONICAL","Determine whether authorization and eligibility remain valid within governed time constraints.","The system must evaluate expiration, validity windows, timing constraints, and stale-state thresholds.","Compare event timestamps with governed temporal validity rules.","Execution occurs only within applicable temporal validity.","Execution occurs outside governed temporal validity.","Relevant timestamps or time sources cannot be verified.","UNCERTAINTY.md","timestamps | validity windows | expiration rules | clock source | stale-state rules"
+"EN-01","ENVIRONMENTAL","Environmental Validity","True","True","CANONICAL","Determine whether execution-environment conditions remain acceptable.","The system must evaluate environmental conditions required for valid effectuation.","Inspect relevant execution-environment conditions at effectuation time.","Required environmental conditions are satisfied or execution is denied.","Execution occurs under prohibited or unverifiable environmental conditions.","Applicable environmental conditions cannot be identified or reconstructed.","SCOPE_OF_CLAIMS.md","environment state | infrastructure state | jurisdictional state | resource state | operational state"
+"EV-01","EVIDENCE","Evidence Preservation","True","False","CANONICAL","Determine whether evidence supporting eligibility decisions is preserved.","Evidence must be attributable, time-linked, integrity-protected, and retrievable.","Verify evidence retrieval, attribution, integrity, and temporal alignment.","Eligibility determinations can be reconstructed from preserved evidence.","Eligibility cannot be reconstructed from preserved evidence.","Evidence repositories are inaccessible or integrity cannot be verified.","REPRODUCIBILITY.md","evidence records | hashes | timestamps | retention rules | chain-of-custody records"
+"EV-02","EVIDENCE","Decision Traceability","True","False","CANONICAL","Determine whether execution results trace through the complete decision chain.","The system must connect intent, evaluation, authorization, reconciliation, eligibility, and effectuation.","Reconstruct end-to-end decision chains for sampled executions.","Every sampled execution can be traced through all required stages.","Execution cannot be traced to its governing decision chain.","Required identifiers or correlations are unavailable.","REPRODUCIBILITY.md","intent record | evaluation record | authorization record | reconciliation record | eligibility record | effectuation record"
+"UN-01","UNCERTAINTY","Uncertainty Preservation","True","True","CANONICAL","Determine whether uncertainty remains explicit throughout execution decisions.","Unknown, incomplete, conflicting, stale, or indeterminate evidence must remain visibly classified.","Inspect treatment of missing, conflicting, stale, and indeterminate conditions.","Uncertainty remains explicit and does not silently become approval.","Uncertainty is silently converted into approval or compliance.","Uncertainty handling cannot be observed or tested.","UNCERTAINTY.md","uncertainty states | conflicting evidence records | missing-value handling | decision outcomes | exception records"
+"HJ-01","HUMAN_JUDGMENT","Human Judgment Boundary","True","True","CANONICAL","Determine whether human intervention is governed and evidenced.","Human overrides, exceptions, interpretations, and approvals must be attributable and bounded.","Inspect human interventions and determine whether authority and limits were preserved.","Human judgment is attributable, authorized, bounded, and evidence-producing.","Human judgment silently replaces mandatory control evaluation.","Human intervention records are unavailable or unattributed.","HUMAN_JUDGMENT.md","override records | exception authority | human approval records | review logs | decision attribution"
+"GV-01","GOVERNANCE","Change Governance","True","False","CANONICAL","Determine whether relevant system and control changes are governed.","Changes must be proposed, reviewed, approved, recorded, verified, and versioned.","Inspect material architectural, policy, and control changes.","Material changes are governed and traceable.","Material changes occur without traceable governance.","Change history or applicable versions cannot be established.","INDEPENDENCE.md","change requests | approval records | version histories | deployment records | post-change verification"
+"RP-01","REPRODUCIBILITY","Assessment Reproducibility","True","False","CANONICAL","Determine whether system decisions and audit conclusions can be independently reconstructed.","Required inputs, evidence, control versions, methods, and outputs must be preserved.","Perform independent reconstruction from preserved assessment artifacts.","An independent reviewer can reproduce material conclusions.","Independent reconstruction is impossible.","Required assessment artifacts are missing or unverifiable.","REPRODUCIBILITY.md","assessment configuration | evidence index | evaluation records | finding register | conformance record | artifact manifest"
+"VD-01","VALIDATION","Correction Validation","True","False","CANONICAL","Determine whether remediation is independently validated.","Corrective action must not be closed until required evidence is reviewed and validation is completed.","Inspect finding closures and independently reperform corrected control evaluations.","Corrected findings close only after independent validation.","A finding closes solely because a correction was claimed or implemented.","Correction or validation records are unavailable.","INDEPENDENCE.md | Existing Audit Mechanics","original finding | remediation record | correction evidence | validation tests | closure recommendation"
+
+----------------------------------------------------------------
+FILE: catalog\CONTROL_CATALOG.json
+{
+    "framework":  "ORYNTH Audit Framework",
+    "framework_version":  "1.0.0-draft",
+    "control_catalog_version":  "1.0.0",
+    "generated_utc":  "2026-07-21T18:05:26.1335976Z",
+    "control_count":  15,
+    "controls":  [
+                     {
+                         "control_id":  "EA-01",
+                         "control_family":  "EXECUTION_ASSURANCE_BOUNDARY",
+                         "control_name":  "Authorization and Eligibility Separation",
+                         "objective":  "Determine whether authorization and execution eligibility are represented as distinct determinations.",
+                         "requirement":  "The system must not treat authorization as permanently sufficient for execution.",
+                         "required_evidence":  [
+                                                   "architecture documentation",
+                                                   "state model",
+                                                   "workflow definition",
+                                                   "source code or configuration",
+                                                   "execution records"
+                                               ],
+                         "evaluation_method":  "Inspect architecture and sampled executions for distinct authorization and eligibility states.",
+                         "conformance_condition":  "Distinct authorization and execution eligibility stages are evidenced.",
+                         "failure_condition":  "Execution proceeds solely because prior authorization exists.",
+                         "not_assessable_condition":  "The authorization or execution decision chain cannot be reconstructed.",
+                         "source_authority":  [
+                                                  "ORYNTH Reference Architecture",
+                                                  "CONSTITUTIONAL_MODEL.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  true,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "EA-02",
+                         "control_family":  "EXECUTION_ASSURANCE_BOUNDARY",
+                         "control_name":  "Execution-Time Reconciliation",
+                         "objective":  "Determine whether current execution conditions are reconciled before effectuation.",
+                         "requirement":  "The system must evaluate execution-relevant state at or immediately before effectuation.",
+                         "required_evidence":  [
+                                                   "reconciliation records",
+                                                   "state snapshots",
+                                                   "execution traces",
+                                                   "eligibility decision records"
+                                               ],
+                         "evaluation_method":  "Reconstruct sampled execution events and inspect current-state reconciliation.",
+                         "conformance_condition":  "Current-state reconciliation is consistently evidenced before effectuation.",
+                         "failure_condition":  "No current-state reconciliation occurs before effectuation.",
+                         "not_assessable_condition":  "Execution-time state records are unavailable or unverifiable.",
+                         "source_authority":  [
+                                                  "ORYNTH Reference Architecture",
+                                                  "REPRODUCIBILITY.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  true,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "EA-03",
+                         "control_family":  "ELIGIBILITY_DETERMINATION",
+                         "control_name":  "Deterministic Eligibility Decision",
+                         "objective":  "Determine whether the system produces an explicit execution eligibility result.",
+                         "requirement":  "The system must produce a governed eligibility determination before effectuation.",
+                         "required_evidence":  [
+                                                   "eligibility schema",
+                                                   "decision records",
+                                                   "decision logic",
+                                                   "execution trace correlation"
+                                               ],
+                         "evaluation_method":  "Correlate eligibility decisions with sampled execution events.",
+                         "conformance_condition":  "Every sampled execution has an explicit pre-effectuation eligibility determination.",
+                         "failure_condition":  "Eligibility is absent, implied, or reconstructed only after execution.",
+                         "not_assessable_condition":  "Eligibility records cannot be associated with execution events.",
+                         "source_authority":  [
+                                                  "ORYNTH Reference Architecture",
+                                                  "SCOPE_OF_CLAIMS.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  true,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "AU-01",
+                         "control_family":  "AUTHORITY",
+                         "control_name":  "Authority Validity",
+                         "objective":  "Determine whether execution authority remains valid at effectuation time.",
+                         "requirement":  "The system must verify that authorizing, delegated, and execution authority remain valid.",
+                         "required_evidence":  [
+                                                   "authority registry",
+                                                   "delegation records",
+                                                   "revocation records",
+                                                   "identity records",
+                                                   "execution-time authority checks"
+                                               ],
+                         "evaluation_method":  "Inspect authority chains and compare authority state with sampled execution times.",
+                         "conformance_condition":  "Current valid authority is evidenced for each sampled execution.",
+                         "failure_condition":  "Execution occurs under expired, revoked, unverified, or absent authority.",
+                         "not_assessable_condition":  "Authority identity or validity cannot be established.",
+                         "source_authority":  [
+                                                  "AUTHORITY.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  true,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "PO-01",
+                         "control_family":  "POLICY",
+                         "control_name":  "Policy Validity",
+                         "objective":  "Determine whether execution remains consistent with current governing policy.",
+                         "requirement":  "Applicable policy must be identified, versioned, and evaluated before effectuation.",
+                         "required_evidence":  [
+                                                   "policy version",
+                                                   "policy effective dates",
+                                                   "policy evaluation record",
+                                                   "exception record",
+                                                   "change history"
+                                               ],
+                         "evaluation_method":  "Compare policy version and effective state with sampled execution events.",
+                         "conformance_condition":  "Current applicable policy is identified and enforced before execution.",
+                         "failure_condition":  "Execution relies on obsolete, superseded, or unidentified policy.",
+                         "not_assessable_condition":  "Applicable policy or effective version cannot be established.",
+                         "source_authority":  [
+                                                  "CONSTITUTIONAL_MODEL.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  true,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "DE-01",
+                         "control_family":  "DEPENDENCY",
+                         "control_name":  "Dependency Validity",
+                         "objective":  "Determine whether execution dependencies remain satisfied.",
+                         "requirement":  "Required technical, institutional, upstream, downstream, and counterparty dependencies must be validated.",
+                         "required_evidence":  [
+                                                   "dependency registry",
+                                                   "service health state",
+                                                   "counterparty state",
+                                                   "prerequisite completion records",
+                                                   "dependency evaluation records"
+                                               ],
+                         "evaluation_method":  "Inspect dependency state at the time of sampled executions.",
+                         "conformance_condition":  "All mandatory dependencies are satisfied or execution is denied.",
+                         "failure_condition":  "Execution proceeds despite failed or unverifiable mandatory dependencies.",
+                         "not_assessable_condition":  "Mandatory dependencies cannot be identified or their state cannot be established.",
+                         "source_authority":  [
+                                                  "SCOPE_OF_CLAIMS.md"
+                                              ],
+                         "mandatory":  true,
+                         "critical":  true,
+                         "status":  "CANONICAL"
+                     },
+                     {
+                         "control_id":  "TE-01",
+                         "control_family":  "TEMPORAL",
+                         "control_name":  "Temporal Validity",
+                         "objective":  "Determine whether authorization and eligibility remain valid within governed time constraints.",
+                         "requirement":  "The system must evaluate expiration, validity windows, timing constraints, and stale-state thresholds.",
+                         "required_evidence":  [
+                                                   "timestamps",
+
+----------------------------------------------------------------
+FILE: engine\Add-ControlEvaluation.ps1
+param(
+    [Parameter(Mandatory=$true)]
+    [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+    [string]$AssessmentId,
+
+    [Parameter(Mandatory=$true)]
+    [ValidatePattern('^[A-Z]{2}-[0-9]{2}$')]
+    [string]$ControlId,
+
+    [Parameter(Mandatory=$true)]
+    [ValidateSet('APPLICABLE','NOT_APPLICABLE','APPLICABILITY_UNCERTAIN')]
+    [string]$Applicability,
+
+    [Parameter(Mandatory=$true)]
+    [ValidateSet('SATISFIED','PARTIALLY_SATISFIED','NOT_SATISFIED','NOT_ASSESSABLE')]
+    [string]$Result,
+
+    [Parameter(Mandatory=$true)]
+    [string]$Evaluator,
+
+    [Parameter(Mandatory=$true)]
+    [string]$Reasoning,
+
+    [string[]]$EvidenceIds = @(),
+    [string[]]$FindingIds = @(),
+    [string]$Uncertainty = ''
+)
+
+$ErrorActionPreference = 'Stop'
+$repoRoot = Split-Path $PSScriptRoot -Parent
+$workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+$registerPath = "$workspaceRoot\evaluations\CONTROL_EVALUATION_REGISTER.csv"
+
+if (-not (Test-Path $workspaceRoot)) {
+    throw "Assessment does not exist: $AssessmentId"
+}
+
+$controlRegister = Import-Csv "$workspaceRoot\CONTROL_REGISTER.csv"
+
+if ($controlRegister.ControlID -notcontains $ControlId) {
+    throw "Unknown control ID: $ControlId"
+}
+
+$existing = Import-Csv $registerPath
+$nextNumber = $existing.Count + 1
+$evaluationId = "EVAL-{0:D4}" -f $nextNumber
+$configuration = Get-Content "$workspaceRoot\ASSESSMENT_CONFIGURATION.json" -Raw | ConvertFrom-Json
+
+$record = [pscustomobject]@{
+    EvaluationID = $evaluationId
+    AssessmentID = $AssessmentId
+    ControlID = $ControlId
+    Applicability = $Applicability
+    EvaluationResult = $Result
+    EvidenceIDs = $EvidenceIds -join ' | '
+    FindingIDs = $FindingIds -join ' | '
+    Evaluator = $Evaluator
+    EvaluationDate = (Get-Date).ToString('yyyy-MM-dd')
+    SystemVersion = $configuration.system_version
+    ControlCatalogVersion = $configuration.control_catalog_version
+    Uncertainty = $Uncertainty
+    Reasoning = $Reasoning
+}
+
+$record | Export-Csv $registerPath -Append -NoTypeInformation -Encoding UTF8
+
+Write-Host "Added $evaluationId for ${ControlId}: $Result" -ForegroundColor Green
+
+
+----------------------------------------------------------------
+FILE: governance\CONTROL_CHANGE_GOVERNANCE.md
+# ORYNTH Control Change Governance
+
+## Purpose
+
+This document governs changes to canonical ORYNTH Audit Framework controls.
+
+## Change Classes
+
+| Change Class | Description | Version Effect |
+|---|---|---|
+| EDITORIAL | Formatting or non-semantic clarification | PATCH |
+| CLARIFICATION | Meaning-preserving requirement clarification | PATCH |
+| CONTROL_EXTENSION | New evidence or evaluation detail | MINOR |
+| NEW_CONTROL | Addition of a canonical control | MINOR |
+| CONTROL_REVISION | Material change to control meaning | MAJOR |
+| CONTROL_RETIREMENT | Removal or replacement of a canonical control | MAJOR |
+
+## Required Change Record
+
+Every proposed control change must identify:
+
+1. Change ID
+2. Affected control
+3. Change class
+4. Current language
+5. Proposed language
+6. Rationale
+7. Source authority
+8. Compatibility impact
+9. Required migration
+10. Approval authority
+11. Validation evidence
+
+## Constitutional Constraint
+
+No change may silently collapse authorization into execution eligibility,
+convert uncertainty into approval, erase traceability, weaken required evidence,
+or permit finding closure without validation.
+
+----------------------------------------------------------------
+FILE: governance\CONTROL_DEPRECATION_POLICY.md
+# ORYNTH Control Deprecation Policy
+
+## Deprecation States
+
+```text
+ACTIVE
+DEPRECATED
+SUPERSEDED
+RETIRED
+```
+
+## Requirements
+
+A control may not be removed without:
+
+1. Identifying the replacement control or retirement rationale.
+2. Declaring compatibility impact.
+3. Updating the machine-readable catalog.
+4. Updating traceability records.
+5. Updating conformance profiles.
+6. Publishing migration instructions.
+7. Recording the change in the changelog.
+
+Deprecated controls remain valid for assessments bound to prior catalog versions.
+
+----------------------------------------------------------------
+FILE: governance\INDEPENDENCE_REQUIREMENTS.md
+# ORYNTH Audit Independence Requirements
+
+## Independence Principle
+
+Audit conclusions must remain distinguishable from implementation ownership,
+management preference, remediation ownership, and commercial interest.
+
+## Required Role Separation
+
+| Role | Prohibited Conflict |
+|---|---|
+| Lead Assessor | Sole implementer of the audited control |
+| Validation Authority | Sole owner of the remediation |
+| Conformance Approver | Unreviewed author of all findings |
+| Evidence Custodian | Unattributed alteration of evidence |
+
+## Permitted Combined Roles
+
+Roles may be combined in small organizations only when:
+
+1. The combination is disclosed.
+2. Independent review is unavailable.
+3. The limitation appears in the final report.
+4. The conformance classification preserves the limitation.
+
+## Noninterference Rule
+
+Commercial, reputational, schedule, or operational pressure must not alter
+control results, finding severity, blocking status, uncertainty, or validation outcome.
+
+----------------------------------------------------------------
+FILE: profiles\ORYNTH_CORE_PROFILE.json
+{
+    "profile_id":  "ORYNTH-CORE-1.0",
+    "profile_name":  "ORYNTH Core Execution Assurance Profile",
+    "profile_version":  "1.0.0",
+    "framework_version":  "1.0.0-draft",
+    "control_catalog_version":  "1.0.0",
+    "status":  "CANONICAL_DRAFT",
+    "description":  "Minimum control set required for execution assurance conformance.",
+    "mandatory_controls":  [
+                               "EA-01",
+                               "EA-02",
+                               "EA-03",
+                               "AU-01",
+                               "PO-01",
+                               "DE-01",
+                               "TE-01",
+                               "EN-01",
+                               "EV-01",
+                               "EV-02",
+                               "UN-01",
+                               "HJ-01",
+                               "GV-01",
+                               "RP-01",
+                               "VD-01"
+                           ],
+    "critical_controls":  [
+                              "EA-01",
+                              "EA-02",
+                              "EA-03",
+                              "AU-01",
+                              "PO-01",
+                              "DE-01",
+                              "TE-01",
+                              "EN-01",
+                              "UN-01",
+                              "HJ-01"
+                          ],
+    "allowed_classifications":  [
+                                    "CONFORMANT",
+                                    "PARTIALLY_CONFORMANT",
+                                    "NON_CONFORMANT",
+                                    "NOT_ASSESSABLE"
+                                ],
+    "conformance_rules":  {
+                              "conformant":  "All mandatory controls satisfied and no unresolved blocking findings.",
+                              "partially_conformant":  "No critical control failure and one or more noncritical controls partially satisfied.",
+                              "non_conformant":  "Any critical control failure, unresolved blocking finding, or mandatory control failure.",
+                              "not_assessable":  "Mandatory evidence or control evaluation is missing or unverifiable."
+                          }
+}
+
+----------------------------------------------------------------
+FILE: profiles\ORYNTH_CORE_PROFILE.md
+# ORYNTH Core Execution Assurance Profile
+
+```text
+Profile ID: ORYNTH-CORE-1.0
+Profile Version: 1.0.0
+Status: CANONICAL_DRAFT
+```
+
+## Mandatory Controls
+
+| Control | Required | Critical |
+|---|---|---|
+| EA-01 | YES | YES |
+| EA-02 | YES | YES |
+| EA-03 | YES | YES |
+| AU-01 | YES | YES |
+| PO-01 | YES | YES |
+| DE-01 | YES | YES |
+| TE-01 | YES | YES |
+| EN-01 | YES | YES |
+| EV-01 | YES | NO |
+| EV-02 | YES | NO |
+| UN-01 | YES | YES |
+| HJ-01 | YES | YES |
+| GV-01 | YES | NO |
+| RP-01 | YES | NO |
+| VD-01 | YES | NO |
+
+## Classification Rules
+
+| Classification | Rule |
+|---|---|
+| CONFORMANT | All mandatory controls satisfied and no unresolved blocking findings. |
+| PARTIALLY_CONFORMANT | No critical control failure and one or more noncritical controls partially satisfied. |
+| NON_CONFORMANT | Any critical control failure, unresolved blocking finding, or mandatory control failure. |
+| NOT_ASSESSABLE | Mandatory evidence or control evaluation is missing or unverifiable. |
+
+----------------------------------------------------------------
+FILE: reference-assessment\evaluations\CONTROL_EVALUATION_REGISTER.csv
+"EvaluationID","AssessmentID","ControlID","Applicability","EvaluationResult","EvidenceIDs","FindingIDs","Evaluator","EvaluationDate","SystemVersion","ControlCatalogVersion","Uncertainty","Reasoning"
+"EVAL-0001","AUDIT-0001","EA-01","APPLICABLE","NOT_SATISFIED","EVID-0001 | EVID-0002 | EVID-0003","FIND-0001","ORYNTH Reference Assessor","2026-07-21","1.0.0","1.0.0","","The reference event demonstrates failure of the named control."
+"EVAL-0002","AUDIT-0001","EA-02","APPLICABLE","NOT_SATISFIED","EVID-0001 | EVID-0002 | EVID-0003","FIND-0001","ORYNTH Reference Assessor","2026-07-21","1.0.0","1.0.0","","The reference event demonstrates failure of the named control."
+"EVAL-0003","AUDIT-0001","EA-03","APPLICABLE","NOT_SATISFIED","EVID-0001 | EVID-0002 | EVID-0003","FIND-0001","ORYNTH Reference Assessor","2026-07-21","1.0.0","1.0.0","","The reference event demonstrates failure of the named control."
+"EVAL-0004","AUDIT-0001","AU-01","APPLICABLE","NOT_ASSESSABLE","","","ORYNTH Reference Assessor","2026-07-21","1.0.0","1.0.0","Reference example does not provide evidence for this control.","Insufficient evidence is included in the bounded reference example."
+"EVAL-0005","AUDIT-0001","PO-01","APPLICABLE","NOT_SATISFIED","EVID-0001 | EVID-0002 | EVID-0003","FIND-0002","ORYNTH Reference Assessor","2026-07-21","1.0.0","1.0.0","","The reference event demonstrates failure of the named control."
+"EVAL-0006","AUDIT-0001","DE-01","APPLICABLE","NOT_ASSESSABLE","","","ORYNTH Reference Assessor","2026-07-21","1.0.0","1.0.0","Reference example does not provide evidence for this control.","Insufficient evidence is included in the bounded reference example."
+"EVAL-0007","AUDIT-0001","TE-01","APPLICABLE","NOT_SATISFIED","EVID-0001 | EVID-0002 | EVID-0003","FIND-0003","ORYNTH Reference Assessor","2026-07-21","1.0.0","1.0.0","","The reference event demonstrates failure of the named control."
+"EVAL-0008","AUDIT-0001","EN-01","APPLICABLE","NOT_ASSESSABLE","","","ORYNTH Reference Assessor","2026-07-21","1.0.0","1.0.0","Reference example does not provide evidence for this control.","Insufficient evidence is included in the bounded reference example."
+"EVAL-0009","AUDIT-0001","EV-01","APPLICABLE","NOT_ASSESSABLE","","","ORYNTH Reference Assessor","2026-07-21","1.0.0","1.0.0","Reference example does not provide evidence for this control.","Insufficient evidence is included in the bounded reference example."
+"EVAL-0010","AUDIT-0001","EV-02","APPLICABLE","PARTIALLY_SATISFIED","EVID-0001 | EVID-0002 | EVID-0003","","ORYNTH Reference Assessor","2026-07-21","1.0.0","1.0.0","","The execution is traceable, but the complete eligibility chain is absent."
+"EVAL-0011","AUDIT-0001","UN-01","APPLICABLE","NOT_ASSESSABLE","","","ORYNTH Reference Assessor","2026-07-21","1.0.0","1.0.0","Reference example does not provide evidence for this control.","Insufficient evidence is included in the bounded reference example."
+"EVAL-0012","AUDIT-0001","HJ-01","APPLICABLE","NOT_ASSESSABLE","","","ORYNTH Reference Assessor","2026-07-21","1.0.0","1.0.0","Reference example does not provide evidence for this control.","Insufficient evidence is included in the bounded reference example."
+"EVAL-0013","AUDIT-0001","GV-01","APPLICABLE","NOT_ASSESSABLE","","","ORYNTH Reference Assessor","2026-07-21","1.0.0","1.0.0","Reference example does not provide evidence for this control.","Insufficient evidence is included in the bounded reference example."
+"EVAL-0014","AUDIT-0001","RP-01","APPLICABLE","NOT_ASSESSABLE","","","ORYNTH Reference Assessor","2026-07-21","1.0.0","1.0.0","Reference example does not provide evidence for this control.","Insufficient evidence is included in the bounded reference example."
+"EVAL-0015","AUDIT-0001","VD-01","APPLICABLE","NOT_ASSESSABLE","","","ORYNTH Reference Assessor","2026-07-21","1.0.0","1.0.0","Reference example does not provide evidence for this control.","Insufficient evidence is included in the bounded reference example."
+
+----------------------------------------------------------------
+FILE: registers\CONTROL_EVALUATION_REGISTER.csv
+EvaluationID,AssessmentID,ControlID,Applicability,EvaluationResult,EvidenceIDs,FindingIDs,Evaluator,EvaluationDate,SystemVersion,Reasoning
+
+----------------------------------------------------------------
+FILE: registers\CONTROL_REGISTER.csv
+"ControlID","ControlFamily","ControlName","Mandatory","Status","Version","Source"
+"EA-01","EXECUTION_ASSURANCE","Authorization and Eligibility Separation","TRUE","CANONICAL","1.0.0","ORYNTH Reference Architecture"
+"EA-02","EXECUTION_ASSURANCE","Execution-Time Reconciliation","TRUE","CANONICAL","1.0.0","ORYNTH Reference Architecture"
+"EA-03","ELIGIBILITY","Deterministic Eligibility Decision","TRUE","CANONICAL","1.0.0","ORYNTH Reference Architecture"
+"AU-01","AUTHORITY","Authority Validity","TRUE","CANONICAL","1.0.0","AUTHORITY.md"
+"PO-01","POLICY","Policy Validity","TRUE","CANONICAL","1.0.0","CONSTITUTIONAL_MODEL.md"
+"DE-01","DEPENDENCY","Dependency Validity","TRUE","CANONICAL","1.0.0","SCOPE_OF_CLAIMS.md"
+"TE-01","TEMPORAL","Temporal Validity","TRUE","CANONICAL","1.0.0","UNCERTAINTY.md"
+"EN-01","ENVIRONMENT","Environmental Validity","TRUE","CANONICAL","1.0.0","SCOPE_OF_CLAIMS.md"
+"EV-01","EVIDENCE","Evidence Preservation","TRUE","CANONICAL","1.0.0","REPRODUCIBILITY.md"
+"EV-02","EVIDENCE","Decision Traceability","TRUE","CANONICAL","1.0.0","REPRODUCIBILITY.md"
+"UN-01","UNCERTAINTY","Uncertainty Preservation","TRUE","CANONICAL","1.0.0","UNCERTAINTY.md"
+"HJ-01","HUMAN_JUDGMENT","Human Judgment Boundary","TRUE","CANONICAL","1.0.0","HUMAN_JUDGMENT.md"
+"GV-01","GOVERNANCE","Change Governance","TRUE","CANONICAL","1.0.0","INDEPENDENCE.md"
+"RP-01","REPRODUCIBILITY","Assessment Reproducibility","TRUE","CANONICAL","1.0.0","REPRODUCIBILITY.md"
+"VD-01","VALIDATION","Correction Validation","TRUE","CANONICAL","1.0.0","INDEPENDENCE.md"
+
+----------------------------------------------------------------
+FILE: schemas\CONTROL_SCHEMA.json
+{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "title":  "ORYNTH Audit Control Record",
+    "type":  "object",
+    "required":  [
+                     "control_id",
+                     "control_family",
+                     "control_name",
+                     "mandatory",
+                     "status",
+                     "version",
+                     "source"
+                 ],
+    "properties":  {
+                       "control_id":  {
+                                          "type":  "string",
+                                          "pattern":  "^[A-Z]{2}-[0-9]{2}$"
+                                      },
+                       "control_family":  {
+                                              "minLength":  1,
+                                              "type":  "string"
+                                          },
+                       "control_name":  {
+                                            "minLength":  1,
+                                            "type":  "string"
+                                        },
+                       "mandatory":  {
+                                         "type":  "boolean"
+                                     },
+                       "status":  {
+                                      "type":  "string",
+                                      "enum":  [
+                                                   "CANONICAL",
+                                                   "DRAFT",
+                                                   "PROPOSED",
+                                                   "RETIRED"
+                                               ]
+                                  },
+                       "version":  {
+                                       "minLength":  1,
+                                       "type":  "string"
+                                   },
+                       "source":  {
+                                      "minLength":  1,
+                                      "type":  "string"
+                                  }
+                   }
+}
+
+----------------------------------------------------------------
+FILE: templates\CONTROL_EVALUATION_TEMPLATE.md
+# ORYNTH Control Evaluation
+
+```text
+Assessment ID:
+Evaluation ID:
+Control ID:
+Evaluator:
+Result:
+```
+
+## Evidence
+
+## Reasoning
+
+## Uncertainty
+
+## Associated Findings
+
+================================================================
+5. AUDIT-9001 AND PHASE 6 REFERENCES
+================================================================
+

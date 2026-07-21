@@ -1,0 +1,1431 @@
+﻿ORYNTH PHASE 6 SOURCE BUNDLE
+Generated: 2026-07-21 14:18:09
+Repository: C:\Users\18177\orynth-audit-framework
+
+
+================================================================
+FILE: engine\Add-AuditFinding.ps1
+================================================================
+
+   1: param(
+   2:     [Parameter(Mandatory=$true)]
+   3:     [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+   4:     [string]$AssessmentId,
+   5: 
+   6:     [Parameter(Mandatory=$true)]
+   7:     [ValidatePattern('^[A-Z]{2}-[0-9]{2}$')]
+   8:     [string]$ControlId,
+   9: 
+  10:     [Parameter(Mandatory=$true)]
+  11:     [string]$Category,
+  12: 
+  13:     [Parameter(Mandatory=$true)]
+  14:     [string]$Title,
+  15: 
+  16:     [Parameter(Mandatory=$true)]
+  17:     [string]$Description,
+  18: 
+  19:     [Parameter(Mandatory=$true)]
+  20:     [ValidateSet('CRITICAL','HIGH','MODERATE','LOW','OBSERVATION')]
+  21:     [string]$Severity,
+  22: 
+  23:     [Parameter(Mandatory=$true)]
+  24:     [ValidateSet('BLOCKING','NON_BLOCKING','NON_BLOCKING_PENDING_REVIEW','INFORMATIONAL')]
+  25:     [string]$BlockingStatus,
+  26: 
+  27:     [Parameter(Mandatory=$true)]
+  28:     [string]$RequiredCorrection,
+  29: 
+  30:     [string]$AffectedArtifact = '',
+  31:     [string]$AffectedComponent = '',
+  32:     [string]$AffectedExecutionStage = 'CROSS_STAGE',
+  33:     [string]$CorrectionClass = 'GOVERNED_CORRECTION',
+  34:     [string]$CorrectionMethod = '',
+  35:     [string]$CorrectionAuthority = 'Audit Authority',
+  36:     [string[]]$EvidenceIds = @()
+  37: )
+  38: 
+  39: $ErrorActionPreference = 'Stop'
+  40: $repoRoot = Split-Path $PSScriptRoot -Parent
+  41: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  42: $findingPath = "$workspaceRoot\findings\FINDING_REGISTER.csv"
+  43: $gapPath = "$workspaceRoot\findings\GAP_REGISTER.csv"
+  44: 
+  45: if (-not (Test-Path $workspaceRoot)) {
+  46:     throw "Assessment does not exist: $AssessmentId"
+  47: }
+  48: 
+  49: $controlRegister = Import-Csv "$workspaceRoot\CONTROL_REGISTER.csv"
+  50: 
+  51: if ($controlRegister.ControlID -notcontains $ControlId) {
+  52:     throw "Unknown control ID: $ControlId"
+  53: }
+  54: 
+  55: $findings = @(Import-Csv $findingPath)
+  56: $gaps = @(Import-Csv $gapPath)
+  57: $findingId = "FIND-{0:D4}" -f ($findings.Count + 1)
+  58: $gapId = "GAP-{0:D4}" -f ($gaps.Count + 1)
+  59: $createdDate = (Get-Date).ToString('yyyy-MM-dd')
+  60: 
+  61: $finding = [pscustomobject]@{
+  62:     FindingID = $findingId
+  63:     AssessmentID = $AssessmentId
+  64:     ControlID = $ControlId
+  65:     GapID = $gapId
+  66:     Category = $Category
+  67:     Title = $Title
+  68:     Description = $Description
+  69:     AffectedArtifact = $AffectedArtifact
+  70:     AffectedComponent = $AffectedComponent
+  71:     AffectedExecutionStage = $AffectedExecutionStage
+  72:     Severity = $Severity
+  73:     BlockingStatus = $BlockingStatus
+  74:     CorrectionClass = $CorrectionClass
+  75:     RequiredCorrection = $RequiredCorrection
+  76:     CorrectionMethod = $CorrectionMethod
+  77:     CorrectionAuthority = $CorrectionAuthority
+  78:     EvidenceIDs = $EvidenceIds -join ' | '
+  79:     VerificationStatus = 'OPEN'
+  80:     Disposition = 'REQUIRES_CORRECTION'
+  81:     CreatedDate = $createdDate
+  82:     ClosedDate = ''
+  83: }
+  84: 
+  85: $gap = [pscustomobject]@{
+  86:     GapID = $gapId
+  87:     AssessmentID = $AssessmentId
+  88:     FindingID = $findingId
+  89:     ControlID = $ControlId
+  90:     GapCategory = $Category
+  91:     GapDescription = $Description
+  92:     AffectedArtifact = $AffectedArtifact
+  93:     Severity = $Severity
+  94:     BlockingStatus = $BlockingStatus
+  95:     CorrectionRequired = $RequiredCorrection
+  96:     Status = 'OPEN'
+  97: }
+  98: 
+  99: $finding | Export-Csv $findingPath -Append -NoTypeInformation -Encoding UTF8
+ 100: $gap | Export-Csv $gapPath -Append -NoTypeInformation -Encoding UTF8
+ 101: 
+ 102: Write-Host "`nFINDING CREATED" -ForegroundColor Green
+ 103: Write-Host "Finding ID: $findingId" -ForegroundColor Green
+ 104: Write-Host "Gap ID: $gapId" -ForegroundColor Green
+ 105: Write-Host "Severity: $Severity" -ForegroundColor Green
+
+================================================================
+FILE: engine\Add-ControlEvaluation.ps1
+================================================================
+
+   1: param(
+   2:     [Parameter(Mandatory=$true)]
+   3:     [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+   4:     [string]$AssessmentId,
+   5: 
+   6:     [Parameter(Mandatory=$true)]
+   7:     [ValidatePattern('^[A-Z]{2}-[0-9]{2}$')]
+   8:     [string]$ControlId,
+   9: 
+  10:     [Parameter(Mandatory=$true)]
+  11:     [ValidateSet('APPLICABLE','NOT_APPLICABLE','APPLICABILITY_UNCERTAIN')]
+  12:     [string]$Applicability,
+  13: 
+  14:     [Parameter(Mandatory=$true)]
+  15:     [ValidateSet('SATISFIED','PARTIALLY_SATISFIED','NOT_SATISFIED','NOT_ASSESSABLE')]
+  16:     [string]$Result,
+  17: 
+  18:     [Parameter(Mandatory=$true)]
+  19:     [string]$Evaluator,
+  20: 
+  21:     [Parameter(Mandatory=$true)]
+  22:     [string]$Reasoning,
+  23: 
+  24:     [string[]]$EvidenceIds = @(),
+  25:     [string[]]$FindingIds = @(),
+  26:     [string]$Uncertainty = ''
+  27: )
+  28: 
+  29: $ErrorActionPreference = 'Stop'
+  30: $repoRoot = Split-Path $PSScriptRoot -Parent
+  31: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  32: $registerPath = "$workspaceRoot\evaluations\CONTROL_EVALUATION_REGISTER.csv"
+  33: 
+  34: if (-not (Test-Path $workspaceRoot)) {
+  35:     throw "Assessment does not exist: $AssessmentId"
+  36: }
+  37: 
+  38: $controlRegister = Import-Csv "$workspaceRoot\CONTROL_REGISTER.csv"
+  39: 
+  40: if ($controlRegister.ControlID -notcontains $ControlId) {
+  41:     throw "Unknown control ID: $ControlId"
+  42: }
+  43: 
+  44: $existing = Import-Csv $registerPath
+  45: $nextNumber = $existing.Count + 1
+  46: $evaluationId = "EVAL-{0:D4}" -f $nextNumber
+  47: $configuration = Get-Content "$workspaceRoot\ASSESSMENT_CONFIGURATION.json" -Raw | ConvertFrom-Json
+  48: 
+  49: $record = [pscustomobject]@{
+  50:     EvaluationID = $evaluationId
+  51:     AssessmentID = $AssessmentId
+  52:     ControlID = $ControlId
+  53:     Applicability = $Applicability
+  54:     EvaluationResult = $Result
+  55:     EvidenceIDs = $EvidenceIds -join ' | '
+  56:     FindingIDs = $FindingIds -join ' | '
+  57:     Evaluator = $Evaluator
+  58:     EvaluationDate = (Get-Date).ToString('yyyy-MM-dd')
+  59:     SystemVersion = $configuration.system_version
+  60:     ControlCatalogVersion = $configuration.control_catalog_version
+  61:     Uncertainty = $Uncertainty
+  62:     Reasoning = $Reasoning
+  63: }
+  64: 
+  65: $record | Export-Csv $registerPath -Append -NoTypeInformation -Encoding UTF8
+  66: 
+  67: Write-Host "Added $evaluationId for ${ControlId}: $Result" -ForegroundColor Green
+  68: 
+
+================================================================
+FILE: engine\Add-EvidenceRecord.ps1
+================================================================
+
+   1: param(
+   2:     [Parameter(Mandatory=$true)]
+   3:     [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+   4:     [string]$AssessmentId,
+   5: 
+   6:     [Parameter(Mandatory=$true)]
+   7:     [string]$EvidenceClass,
+   8: 
+   9:     [Parameter(Mandatory=$true)]
+  10:     [string]$Title,
+  11: 
+  12:     [Parameter(Mandatory=$true)]
+  13:     [string]$SourceSystem,
+  14: 
+  15:     [Parameter(Mandatory=$true)]
+  16:     [string]$SourceArtifact,
+  17: 
+  18:     [Parameter(Mandatory=$true)]
+  19:     [string]$Custodian,
+  20: 
+  21:     [Parameter(Mandatory=$true)]
+  22:     [ValidateSet('ADMISSIBLE','ADMISSIBLE_WITH_LIMITATIONS','INADMISSIBLE','NOT_VERIFIED','MISSING','CONFLICTING','STALE','INDETERMINATE')]
+  23:     [string]$AdmissibilityStatus,
+  24: 
+  25:     [Parameter(Mandatory=$true)]
+  26:     [ValidateSet('OPEN','VERIFIED','FAILED_VERIFICATION','NOT_VERIFIABLE','PENDING')]
+  27:     [string]$VerificationStatus,
+  28: 
+  29:     [string[]]$ControlIds = @(),
+  30:     [string[]]$FindingIds = @(),
+  31:     [string]$Description = '',
+  32:     [string]$IntegrityMethod = 'SHA256',
+  33:     [string]$ArtifactPath = '',
+  34:     [string]$Notes = ''
+  35: )
+  36: 
+  37: $ErrorActionPreference = 'Stop'
+  38: $repoRoot = Split-Path $PSScriptRoot -Parent
+  39: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  40: $registerPath = "$workspaceRoot\evidence\EVIDENCE_REGISTER.csv"
+  41: 
+  42: if (-not (Test-Path $workspaceRoot)) {
+  43:     throw "Assessment does not exist: $AssessmentId"
+  44: }
+  45: 
+  46: $controlRegister = Import-Csv "$workspaceRoot\CONTROL_REGISTER.csv"
+  47: 
+  48: foreach ($controlId in $ControlIds) {
+  49:     if ($controlRegister.ControlID -notcontains $controlId) {
+  50:         throw "Unknown control ID: $controlId"
+  51:     }
+  52: }
+  53: 
+  54: $existing = @(Import-Csv $registerPath)
+  55: $evidenceId = "EVID-{0:D4}" -f ($existing.Count + 1)
+  56: $configuration = Get-Content "$workspaceRoot\ASSESSMENT_CONFIGURATION.json" -Raw | ConvertFrom-Json
+  57: $createdTimestamp = (Get-Date).ToUniversalTime().ToString('o')
+  58: $sha256 = ''
+  59: $storedArtifact = $SourceArtifact
+  60: 
+  61: if ($ArtifactPath) {
+  62:     if (-not (Test-Path $ArtifactPath -PathType Leaf)) {
+  63:         throw "Evidence artifact not found: $ArtifactPath"
+  64:     }
+  65: 
+  66:     $evidenceStore = "$workspaceRoot\evidence\artifacts"
+  67:     New-Item -ItemType Directory -Path $evidenceStore -Force | Out-Null
+  68: 
+  69:     $destination = Join-Path $evidenceStore (Split-Path $ArtifactPath -Leaf)
+  70:     Copy-Item $ArtifactPath $destination -Force
+  71:     $sha256 = (Get-FileHash $destination -Algorithm SHA256).Hash
+  72:     $storedArtifact = $destination.Substring($workspaceRoot.Length).TrimStart('\')
+  73: }
+  74: 
+  75: $record = [pscustomobject]@{
+  76:     EvidenceID = $evidenceId
+  77:     AssessmentID = $AssessmentId
+  78:     EvidenceClass = $EvidenceClass
+  79:     Title = $Title
+  80:     Description = $Description
+  81:     SourceSystem = $SourceSystem
+  82:     SourceArtifact = $storedArtifact
+  83:     SystemVersion = $configuration.system_version
+  84:     PolicyVersion = ''
+  85:     ControlVersion = $configuration.control_catalog_version
+  86:     CreatedTimestamp = $createdTimestamp
+  87:     CollectedTimestamp = $createdTimestamp
+  88:     RelevantTimeWindow = ''
+  89:     Custodian = $Custodian
+  90:     IntegrityMethod = $IntegrityMethod
+  91:     SHA256 = $sha256
+  92:     AccessLocation = $storedArtifact
+  93:     RetentionRule = 'Assessment lifecycle plus governed retention period'
+  94:     AssociatedControlIDs = $ControlIds -join ' | '
+  95:     AssociatedFindingIDs = $FindingIds -join ' | '
+  96:     AdmissibilityStatus = $AdmissibilityStatus
+  97:     VerificationStatus = $VerificationStatus
+  98:     Notes = $Notes
+  99: }
+ 100: 
+ 101: $record | Export-Csv $registerPath -Append -NoTypeInformation -Encoding UTF8
+ 102: 
+ 103: Write-Host "`nEVIDENCE RECORDED" -ForegroundColor Green
+ 104: Write-Host "Evidence ID: $evidenceId" -ForegroundColor Green
+ 105: Write-Host "Status: $AdmissibilityStatus / $VerificationStatus" -ForegroundColor Green
+
+================================================================
+FILE: engine\Add-RemediationRecord.ps1
+================================================================
+
+   1: param(
+   2:     [Parameter(Mandatory=$true)]
+   3:     [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+   4:     [string]$AssessmentId,
+   5: 
+   6:     [Parameter(Mandatory=$true)]
+   7:     [ValidatePattern('^FIND-[0-9]{4,}$')]
+   8:     [string]$FindingId,
+   9: 
+  10:     [Parameter(Mandatory=$true)]
+  11:     [string]$PlannedAction,
+  12: 
+  13:     [Parameter(Mandatory=$true)]
+  14:     [string]$ImplementationOwner,
+  15: 
+  16:     [Parameter(Mandatory=$true)]
+  17:     [string]$ApprovalAuthority,
+  18: 
+  19:     [Parameter(Mandatory=$true)]
+  20:     [datetime]$TargetDate,
+  21: 
+  22:     [string]$ValidationRequirement = 'Reperform the associated control evaluation.',
+  23:     [string]$ResidualRisk = ''
+  24: )
+  25: 
+  26: $ErrorActionPreference = 'Stop'
+  27: $repoRoot = Split-Path $PSScriptRoot -Parent
+  28: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  29: $findingPath = "$workspaceRoot\findings\FINDING_REGISTER.csv"
+  30: $remediationPath = "$workspaceRoot\remediation\REMEDIATION_REGISTER.csv"
+  31: $worklistPath = "$workspaceRoot\remediation\WORKLIST.csv"
+  32: 
+  33: if (-not (Test-Path $workspaceRoot)) {
+  34:     throw "Assessment does not exist: $AssessmentId"
+  35: }
+  36: 
+  37: $findings = @(Import-Csv $findingPath)
+  38: $finding = $findings | Where-Object FindingID -eq $FindingId | Select-Object -First 1
+  39: 
+  40: if (-not $finding) {
+  41:     throw "Finding does not exist: $FindingId"
+  42: }
+  43: 
+  44: $remediations = @(Import-Csv $remediationPath)
+  45: $workItems = @(Import-Csv $worklistPath)
+  46: $remediationId = "REM-{0:D4}" -f ($remediations.Count + 1)
+  47: $workItemId = "WORK-{0:D4}" -f ($workItems.Count + 1)
+  48: 
+  49: $remediation = [pscustomobject]@{
+  50:     RemediationID = $remediationId
+  51:     AssessmentID = $AssessmentId
+  52:     FindingID = $FindingId
+  53:     ControlID = $finding.ControlID
+  54:     CorrectionClass = $finding.CorrectionClass
+  55:     RequiredCorrection = $finding.RequiredCorrection
+  56:     PlannedAction = $PlannedAction
+  57:     ImplementationOwner = $ImplementationOwner
+  58:     ApprovalAuthority = $ApprovalAuthority
+  59:     TargetDate = $TargetDate.ToString('yyyy-MM-dd')
+  60:     ImplementationDate = ''
+  61:     EvidenceIDs = ''
+  62:     ResidualRisk = $ResidualRisk
+  63:     ValidationRequirement = $ValidationRequirement
+  64:     ValidationStatus = 'PLANNED'
+  65:     ClosureStatus = 'OPEN'
+  66: }
+  67: 
+  68: $workItem = [pscustomobject]@{
+  69:     WorkItemID = $workItemId
+  70:     AssessmentID = $AssessmentId
+  71:     GapID = $finding.GapID
+  72:     FindingID = $FindingId
+  73:     ControlID = $finding.ControlID
+  74:     CorrectionPriority = switch ($finding.Severity) {
+  75:         'CRITICAL' { 1 }
+  76:         'HIGH' { 2 }
+  77:         'MODERATE' { 3 }
+  78:         'LOW' { 4 }
+  79:         default { 5 }
+  80:     }
+  81:     RequiredCorrection = $finding.RequiredCorrection
+  82:     CorrectionMethod = $finding.CorrectionMethod
+  83:     CorrectionAuthority = $finding.CorrectionAuthority
+  84:     CorrectionStatus = 'NOT_STARTED'
+  85:     VerificationStatus = 'OPEN'
+  86:     EvidenceProduced = ''
+  87: }
+  88: 
+  89: $remediation | Export-Csv $remediationPath -Append -NoTypeInformation -Encoding UTF8
+  90: $workItem | Export-Csv $worklistPath -Append -NoTypeInformation -Encoding UTF8
+  91: 
+  92: Write-Host "`nREMEDIATION CREATED" -ForegroundColor Green
+  93: Write-Host "Remediation ID: $remediationId" -ForegroundColor Green
+  94: Write-Host "Work Item ID: $workItemId" -ForegroundColor Green
+
+================================================================
+FILE: engine\Add-ValidationRecord.ps1
+================================================================
+
+   1: param(
+   2:     [Parameter(Mandatory=$true)]
+   3:     [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+   4:     [string]$AssessmentId,
+   5: 
+   6:     [Parameter(Mandatory=$true)]
+   7:     [ValidatePattern('^FIND-[0-9]{4,}$')]
+   8:     [string]$FindingId,
+   9: 
+  10:     [Parameter(Mandatory=$true)]
+  11:     [string]$Validator,
+  12: 
+  13:     [Parameter(Mandatory=$true)]
+  14:     [string]$Method,
+  15: 
+  16:     [Parameter(Mandatory=$true)]
+  17:     [ValidateSet('VALIDATED','PARTIALLY_VALIDATED','FAILED_VALIDATION','NOT_VALIDATABLE')]
+  18:     [string]$Result,
+  19: 
+  20:     [Parameter(Mandatory=$true)]
+  21:     [ValidateSet('CLOSE','REOPEN','KEEP_OPEN','REMEDIATE_FURTHER','NOT_ASSESSABLE')]
+  22:     [string]$ClosureRecommendation,
+  23: 
+  24:     [string[]]$EvidenceIds = @(),
+  25:     [string[]]$TestCases = @(),
+  26:     [string]$ResidualRisk = '',
+  27:     [string]$RequiredFollowUp = ''
+  28: )
+  29: 
+  30: $ErrorActionPreference = 'Stop'
+  31: $repoRoot = Split-Path $PSScriptRoot -Parent
+  32: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  33: $findingPath = "$workspaceRoot\findings\FINDING_REGISTER.csv"
+  34: $validationPath = "$workspaceRoot\validation\VALIDATION_REGISTER.csv"
+  35: $remediationPath = "$workspaceRoot\remediation\REMEDIATION_REGISTER.csv"
+  36: 
+  37: if (-not (Test-Path $workspaceRoot)) {
+  38:     throw "Assessment does not exist: $AssessmentId"
+  39: }
+  40: 
+  41: $findings = @(Import-Csv $findingPath)
+  42: $finding = $findings | Where-Object FindingID -eq $FindingId | Select-Object -First 1
+  43: 
+  44: if (-not $finding) {
+  45:     throw "Finding does not exist: $FindingId"
+  46: }
+  47: 
+  48: $configuration = Get-Content "$workspaceRoot\ASSESSMENT_CONFIGURATION.json" -Raw | ConvertFrom-Json
+  49: $validations = @(Import-Csv $validationPath)
+  50: $validationId = "VAL-{0:D4}" -f ($validations.Count + 1)
+  51: 
+  52: $validation = [pscustomobject]@{
+  53:     ValidationID = $validationId
+  54:     AssessmentID = $AssessmentId
+  55:     FindingID = $FindingId
+  56:     ControlID = $finding.ControlID
+  57:     Validator = $Validator
+  58:     ValidationDate = (Get-Date).ToString('yyyy-MM-dd')
+  59:     SystemVersion = $configuration.system_version
+  60:     EvidenceReviewed = $EvidenceIds -join ' | '
+  61:     Method = $Method
+  62:     TestCases = $TestCases -join ' | '
+  63:     Result = $Result
+  64:     ResidualRisk = $ResidualRisk
+  65:     RequiredFollowUp = $RequiredFollowUp
+  66:     ClosureRecommendation = $ClosureRecommendation
+  67: }
+  68: 
+  69: $validation | Export-Csv $validationPath -Append -NoTypeInformation -Encoding UTF8
+  70: 
+  71: if ($Result -eq 'VALIDATED' -and $ClosureRecommendation -eq 'CLOSE') {
+  72:     foreach ($row in $findings) {
+  73:         if ($row.FindingID -eq $FindingId) {
+  74:             $row.VerificationStatus = 'CLOSED'
+  75:             $row.Disposition = 'CLOSED_VERIFIED'
+  76:             $row.ClosedDate = (Get-Date).ToString('yyyy-MM-dd')
+  77:         }
+  78:     }
+  79: 
+  80:     $findings | Export-Csv $findingPath -NoTypeInformation -Encoding UTF8
+  81: 
+  82:     $remediations = @(Import-Csv $remediationPath)
+  83: 
+  84:     foreach ($row in $remediations) {
+  85:         if ($row.FindingID -eq $FindingId) {
+  86:             $row.ValidationStatus = 'VALIDATED'
+  87:             $row.ClosureStatus = 'CLOSED'
+  88:         }
+  89:     }
+  90: 
+  91:     $remediations | Export-Csv $remediationPath -NoTypeInformation -Encoding UTF8
+  92: }
+  93: 
+  94: Write-Host "`nVALIDATION RECORDED" -ForegroundColor Green
+  95: Write-Host "Validation ID: $validationId" -ForegroundColor Green
+  96: Write-Host "Result: $Result" -ForegroundColor Green
+  97: Write-Host "Closure recommendation: $ClosureRecommendation" -ForegroundColor Green
+
+================================================================
+FILE: engine\Get-ConformanceDetermination.ps1
+================================================================
+
+   1: param(
+   2:     [Parameter(Mandatory=$true)]
+   3:     [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+   4:     [string]$AssessmentId,
+   5: 
+   6:     [Parameter(Mandatory=$true)]
+   7:     [string]$Approver
+   8: )
+   9: 
+  10: $ErrorActionPreference = 'Stop'
+  11: $repoRoot = Split-Path $PSScriptRoot -Parent
+  12: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  13: 
+  14: if (-not (Test-Path $workspaceRoot)) {
+  15:     throw "Assessment does not exist: $AssessmentId"
+  16: }
+  17: 
+  18: $configurationPath = "$workspaceRoot\ASSESSMENT_CONFIGURATION.json"
+  19: $evaluationPath = "$workspaceRoot\evaluations\CONTROL_EVALUATION_REGISTER.csv"
+  20: $findingPath = "$workspaceRoot\findings\FINDING_REGISTER.csv"
+  21: $conformancePath = "$workspaceRoot\reports\CONFORMANCE_REGISTER.csv"
+  22: 
+  23: $configuration = Get-Content $configurationPath -Raw | ConvertFrom-Json
+  24: $controls = Import-Csv "$workspaceRoot\CONTROL_REGISTER.csv"
+  25: $evaluations = Import-Csv $evaluationPath
+  26: $findings = Import-Csv $findingPath
+  27: 
+  28: $latestEvaluations = $evaluations |
+  29:     Group-Object ControlID |
+  30:     ForEach-Object { $_.Group | Select-Object -Last 1 }
+  31: 
+  32: $evaluatedControlIds = @($latestEvaluations.ControlID)
+  33: $mandatoryControlIds = @($controls | Where-Object Mandatory -eq 'TRUE' | Select-Object -ExpandProperty ControlID)
+  34: $missingMandatory = @($mandatoryControlIds | Where-Object { $evaluatedControlIds -notcontains $_ })
+  35: 
+  36: $satisfied = @($latestEvaluations | Where-Object EvaluationResult -eq 'SATISFIED' | Select-Object -ExpandProperty ControlID)
+  37: $partial = @($latestEvaluations | Where-Object EvaluationResult -eq 'PARTIALLY_SATISFIED' | Select-Object -ExpandProperty ControlID)
+  38: $failed = @($latestEvaluations | Where-Object EvaluationResult -eq 'NOT_SATISFIED' | Select-Object -ExpandProperty ControlID)
+  39: $notAssessable = @($latestEvaluations | Where-Object EvaluationResult -eq 'NOT_ASSESSABLE' | Select-Object -ExpandProperty ControlID)
+  40: 
+  41: $criticalControls = @('EA-01','EA-02','EA-03','AU-01','PO-01','DE-01','TE-01','EN-01','UN-01','HJ-01')
+  42: $criticalControlFailures = @($failed | Where-Object { $criticalControls -contains $_ })
+  43: 
+  44: $criticalFindings = @($findings | Where-Object Severity -eq 'CRITICAL')
+  45: $highFindings = @($findings | Where-Object Severity -eq 'HIGH')
+  46: $blockingFindings = @($findings | Where-Object {
+  47:     $_.BlockingStatus -eq 'BLOCKING' -and
+  48:     $_.VerificationStatus -notin @('VERIFIED','CLOSED')
+  49: })
+  50: 
+  51: if ($missingMandatory.Count -gt 0 -or $notAssessable.Count -gt 0) {
+  52:     $classification = 'NOT_ASSESSABLE'
+  53:     $rationale = 'One or more mandatory controls are missing or not assessable.'
+  54: }
+  55: elseif ($criticalControlFailures.Count -gt 0 -or $criticalFindings.Count -gt 0 -or $blockingFindings.Count -gt 0) {
+  56:     $classification = 'NON_CONFORMANT'
+  57:     $rationale = 'A critical control failure, critical finding, or unresolved blocking finding prevents conformance.'
+  58: }
+  59: elseif ($failed.Count -gt 0) {
+  60:     $classification = 'NON_CONFORMANT'
+  61:     $rationale = 'One or more mandatory controls are not satisfied.'
+  62: }
+  63: elseif ($partial.Count -gt 0) {
+  64:     $classification = 'PARTIALLY_CONFORMANT'
+  65:     $rationale = 'The core execution assurance boundary exists, but one or more controls are only partially satisfied.'
+  66: }
+  67: else {
+  68:     $classification = 'CONFORMANT'
+  69:     $rationale = 'All mandatory controls are satisfied and no unresolved blocking condition remains.'
+  70: }
+  71: 
+  72: $existingConformance = Import-Csv $conformancePath
+  73: $classificationId = "CONF-{0:D4}" -f ($existingConformance.Count + 1)
+  74: 
+  75: $record = [pscustomobject]@{
+  76:     ClassificationID = $classificationId
+  77:     AssessmentID = $AssessmentId
+  78:     System = $configuration.system
+  79:     SystemVersion = $configuration.system_version
+  80:     Scope = $configuration.scope
+  81:     ControlCatalogVersion = $configuration.control_catalog_version
+  82:     SatisfiedControls = $satisfied -join ' | '
+  83:     PartiallySatisfiedControls = $partial -join ' | '
+  84:     NotSatisfiedControls = $failed -join ' | '
+  85:     NotAssessableControls = (($notAssessable + $missingMandatory) | Select-Object -Unique) -join ' | '
+  86:     CriticalFindings = $criticalFindings.Count
+  87:     HighFindings = $highFindings.Count
+  88:     BlockingFindings = $blockingFindings.Count
+  89:     ScopeLimitations = ''
+  90:     Classification = $classification
+  91:     Rationale = $rationale
+  92:     Approver = $Approver
+  93:     Date = (Get-Date).ToString('yyyy-MM-dd')
+  94: }
+  95: 
+  96: $record | Export-Csv $conformancePath -Append -NoTypeInformation -Encoding UTF8
+  97: 
+  98: $reportLines = @(
+  99:     '# ORYNTH Conformance Determination',
+ 100:     '',
+ 101:     '```text',
+ 102:     "Classification ID: $classificationId",
+ 103:     "Assessment ID: $AssessmentId",
+ 104:     "System: $($configuration.system)",
+ 105:     "System Version: $($configuration.system_version)",
+ 106:     "Classification: $classification",
+ 107:     "Date: $((Get-Date).ToString('yyyy-MM-dd'))",
+ 108:     '```',
+ 109:     '',
+ 110:     '## Rationale',
+ 111:     '',
+ 112:     $rationale,
+ 113:     '',
+ 114:     '## Control Results',
+ 115:     '',
+ 116:     "| Satisfied | $($satisfied.Count) |",
+ 117:     "| Partially Satisfied | $($partial.Count) |",
+ 118:     "| Not Satisfied | $($failed.Count) |",
+ 119:     "| Not Assessable or Missing | $((($notAssessable + $missingMandatory) | Select-Object -Unique).Count) |",
+ 120:     '',
+ 121:     '## Finding Results',
+ 122:     '',
+ 123:     "| Critical | $($criticalFindings.Count) |",
+ 124:     "| High | $($highFindings.Count) |",
+ 125:     "| Blocking Open | $($blockingFindings.Count) |",
+ 126:     '',
+ 127:     'This classification applies only to the declared system version, scope, evidence set, assessment period, and control catalog version.'
+ 128: )
+ 129: 
+ 130: $reportLines | Set-Content "$workspaceRoot\reports\CONFORMANCE_DETERMINATION.md" -Encoding UTF8
+ 131: 
+ 132: Write-Host "`nCONFORMANCE DETERMINED" -ForegroundColor Green
+ 133: Write-Host "Classification: $classification" -ForegroundColor Green
+ 134: Write-Host "Record: $classificationId" -ForegroundColor Green
+
+================================================================
+FILE: engine\New-AuditReport.ps1
+================================================================
+
+   1: param(
+   2:     [Parameter(Mandatory=$true)]
+   3:     [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+   4:     [string]$AssessmentId
+   5: )
+   6: 
+   7: $ErrorActionPreference = 'Stop'
+   8: $repoRoot = Split-Path $PSScriptRoot -Parent
+   9: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  10: 
+  11: if (-not (Test-Path $workspaceRoot)) {
+  12:     throw "Assessment does not exist: $AssessmentId"
+  13: }
+  14: 
+  15: $configuration = Get-Content "$workspaceRoot\ASSESSMENT_CONFIGURATION.json" -Raw | ConvertFrom-Json
+  16: $evaluations = @(Import-Csv "$workspaceRoot\evaluations\CONTROL_EVALUATION_REGISTER.csv")
+  17: $findings = @(Import-Csv "$workspaceRoot\findings\FINDING_REGISTER.csv")
+  18: $evidence = @(Import-Csv "$workspaceRoot\evidence\EVIDENCE_REGISTER.csv")
+  19: $remediations = @(Import-Csv "$workspaceRoot\remediation\REMEDIATION_REGISTER.csv")
+  20: $validations = @(Import-Csv "$workspaceRoot\validation\VALIDATION_REGISTER.csv")
+  21: $conformance = @(Import-Csv "$workspaceRoot\reports\CONFORMANCE_REGISTER.csv" | Select-Object -Last 1)
+  22: 
+  23: $classification = if ($conformance) {
+  24:     $conformance.Classification
+  25: }
+  26: else {
+  27:     'NOT_DETERMINED'
+  28: }
+  29: 
+  30: $lines = [System.Collections.Generic.List[string]]::new()
+  31: 
+  32: $lines.Add('# ORYNTH Audit Report')
+  33: $lines.Add('')
+  34: $lines.Add('## Assessment Identity')
+  35: $lines.Add('')
+  36: $lines.Add('```text')
+  37: $lines.Add("Assessment ID: $AssessmentId")
+  38: $lines.Add("Organization: $($configuration.organization)")
+  39: $lines.Add("System: $($configuration.system)")
+  40: $lines.Add("System Version: $($configuration.system_version)")
+  41: $lines.Add("Framework Version: $($configuration.framework_version)")
+  42: $lines.Add("Control Catalog Version: $($configuration.control_catalog_version)")
+  43: $lines.Add("Classification: $classification")
+  44: $lines.Add("Report Generated UTC: $((Get-Date).ToUniversalTime().ToString('o'))")
+  45: $lines.Add('```')
+  46: $lines.Add('')
+  47: $lines.Add('## Scope')
+  48: $lines.Add('')
+  49: $lines.Add($configuration.scope)
+  50: $lines.Add('')
+  51: $lines.Add('## Assessment Totals')
+  52: $lines.Add('')
+  53: $lines.Add('| Record Type | Count |')
+  54: $lines.Add('|---|---:|')
+  55: $lines.Add("| Evidence | $($evidence.Count) |")
+  56: $lines.Add("| Control Evaluations | $($evaluations.Count) |")
+  57: $lines.Add("| Findings | $($findings.Count) |")
+  58: $lines.Add("| Remediations | $($remediations.Count) |")
+  59: $lines.Add("| Validations | $($validations.Count) |")
+  60: $lines.Add('')
+  61: $lines.Add('## Control Evaluation Summary')
+  62: $lines.Add('')
+  63: $lines.Add('| Control | Result | Evaluator | Date |')
+  64: $lines.Add('|---|---|---|---|')
+  65: 
+  66: foreach ($evaluation in $evaluations) {
+  67:     $lines.Add("| $($evaluation.ControlID) | $($evaluation.EvaluationResult) | $($evaluation.Evaluator) | $($evaluation.EvaluationDate) |")
+  68: }
+  69: 
+  70: $lines.Add('')
+  71: $lines.Add('## Findings')
+  72: $lines.Add('')
+  73: $lines.Add('| Finding | Control | Severity | Blocking | Status | Disposition |')
+  74: $lines.Add('|---|---|---|---|---|---|')
+  75: 
+  76: foreach ($finding in $findings) {
+  77:     $lines.Add("| $($finding.FindingID) | $($finding.ControlID) | $($finding.Severity) | $($finding.BlockingStatus) | $($finding.VerificationStatus) | $($finding.Disposition) |")
+  78: }
+  79: 
+  80: $lines.Add('')
+  81: $lines.Add('## Conformance Determination')
+  82: $lines.Add('')
+  83: 
+  84: if ($conformance) {
+  85:     $lines.Add("**Classification:** $($conformance.Classification)")
+  86:     $lines.Add('')
+  87:     $lines.Add($conformance.Rationale)
+  88: }
+  89: else {
+  90:     $lines.Add('Conformance has not yet been determined.')
+  91: }
+  92: 
+  93: $lines.Add('')
+  94: $lines.Add('## Classification Boundary')
+  95: $lines.Add('')
+  96: $lines.Add('This report applies only to the declared system version, audit scope, control catalog version, assessment period, and preserved evidence set.')
+  97: 
+  98: $reportPath = "$workspaceRoot\reports\AUDIT_REPORT.md"
+  99: $lines | Set-Content $reportPath -Encoding UTF8
+ 100: 
+ 101: Write-Host "`nAUDIT REPORT GENERATED" -ForegroundColor Green
+ 102: Write-Host "Report: $reportPath" -ForegroundColor Green
+ 103: Write-Host "Classification: $classification" -ForegroundColor Green
+
+================================================================
+FILE: engine\New-OrynthAssessment.ps1
+================================================================
+
+   1: param(
+   2:     [Parameter(Mandatory=$true)]
+   3:     [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+   4:     [string]$AssessmentId,
+   5: 
+   6:     [Parameter(Mandatory=$true)]
+   7:     [string]$Organization,
+   8: 
+   9:     [Parameter(Mandatory=$true)]
+  10:     [string]$System,
+  11: 
+  12:     [Parameter(Mandatory=$true)]
+  13:     [string]$SystemVersion,
+  14: 
+  15:     [Parameter(Mandatory=$true)]
+  16:     [string]$Scope,
+  17: 
+  18:     [Parameter(Mandatory=$true)]
+  19:     [string]$LeadAssessor,
+  20: 
+  21:     [Parameter(Mandatory=$true)]
+  22:     [string]$AuditAuthority
+  23: )
+  24: 
+  25: $ErrorActionPreference = 'Stop'
+  26: $repoRoot = Split-Path $PSScriptRoot -Parent
+  27: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  28: 
+  29: if (Test-Path $workspaceRoot) {
+  30:     throw "Assessment already exists: $AssessmentId"
+  31: }
+  32: 
+  33: @(
+  34:     $workspaceRoot,
+  35:     "$workspaceRoot\scope",
+  36:     "$workspaceRoot\evidence",
+  37:     "$workspaceRoot\evaluations",
+  38:     "$workspaceRoot\findings",
+  39:     "$workspaceRoot\remediation",
+  40:     "$workspaceRoot\validation",
+  41:     "$workspaceRoot\reports",
+  42:     "$workspaceRoot\reproducibility"
+  43: ) | ForEach-Object {
+  44:     New-Item -ItemType Directory -Path $_ -Force | Out-Null
+  45: }
+  46: 
+  47: $configuration = [ordered]@{
+  48:     assessment_id = $AssessmentId
+  49:     organization = $Organization
+  50:     system = $System
+  51:     system_version = $SystemVersion
+  52:     framework_version = (Get-Content "$repoRoot\VERSION" -Raw).Trim()
+  53:     control_catalog_version = '1.0.0'
+  54:     scope = $Scope
+  55:     lead_assessor = $LeadAssessor
+  56:     audit_authority = $AuditAuthority
+  57:     assessment_status = 'AUTHORIZED'
+  58:     created_utc = (Get-Date).ToUniversalTime().ToString('o')
+  59: }
+  60: 
+  61: $configuration |
+  62:     ConvertTo-Json -Depth 10 |
+  63:     Set-Content "$workspaceRoot\ASSESSMENT_CONFIGURATION.json" -Encoding UTF8
+  64: 
+  65: Copy-Item "$repoRoot\registers\CONTROL_REGISTER.csv" "$workspaceRoot\CONTROL_REGISTER.csv"
+  66: Copy-Item "$repoRoot\templates\AUDIT_SCOPE_TEMPLATE.md" "$workspaceRoot\scope\AUDIT_SCOPE.md"
+  67: 
+  68: $registerMap = @{
+  69:     "$repoRoot\registers\EVIDENCE_REGISTER.csv" = "$workspaceRoot\evidence\EVIDENCE_REGISTER.csv"
+  70:     "$repoRoot\registers\CONTROL_EVALUATION_REGISTER.csv" = "$workspaceRoot\evaluations\CONTROL_EVALUATION_REGISTER.csv"
+  71:     "$repoRoot\registers\FINDING_REGISTER.csv" = "$workspaceRoot\findings\FINDING_REGISTER.csv"
+  72:     "$repoRoot\registers\GAP_REGISTER.csv" = "$workspaceRoot\findings\GAP_REGISTER.csv"
+  73:     "$repoRoot\registers\WORKLIST.csv" = "$workspaceRoot\remediation\WORKLIST.csv"
+  74:     "$repoRoot\registers\REMEDIATION_REGISTER.csv" = "$workspaceRoot\remediation\REMEDIATION_REGISTER.csv"
+  75:     "$repoRoot\registers\VALIDATION_REGISTER.csv" = "$workspaceRoot\validation\VALIDATION_REGISTER.csv"
+  76:     "$repoRoot\registers\CONFORMANCE_REGISTER.csv" = "$workspaceRoot\reports\CONFORMANCE_REGISTER.csv"
+  77: }
+  78: 
+  79: foreach ($entry in $registerMap.GetEnumerator()) {
+  80:     Copy-Item $entry.Key $entry.Value
+  81: }
+  82: 
+  83: Write-Host "`nASSESSMENT INITIALIZED" -ForegroundColor Green
+  84: Write-Host "Assessment ID: $AssessmentId" -ForegroundColor Green
+  85: Write-Host "Workspace: $workspaceRoot" -ForegroundColor Green
+
+================================================================
+FILE: engine\New-ReproducibilityPackage.ps1
+================================================================
+
+   1: param(
+   2:     [Parameter(Mandatory=$true)]
+   3:     [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+   4:     [string]$AssessmentId
+   5: )
+   6: 
+   7: $ErrorActionPreference = 'Stop'
+   8: $repoRoot = Split-Path $PSScriptRoot -Parent
+   9: $workspaceRoot = Join-Path $repoRoot "audit-workspace\$AssessmentId"
+  10: $packageRoot = "$workspaceRoot\reproducibility"
+  11: 
+  12: if (-not (Test-Path $workspaceRoot)) {
+  13:     throw "Assessment does not exist: $AssessmentId"
+  14: }
+  15: 
+  16: $files = Get-ChildItem $workspaceRoot -Recurse -File |
+  17:     Where-Object {
+  18:         $_.FullName -notlike "$packageRoot\*" -and
+  19:         $_.Name -notin @('ASSESSMENT_MANIFEST.csv','ASSESSMENT_MANIFEST.json')
+  20:     } |
+  21:     Sort-Object FullName
+  22: 
+  23: $manifest = foreach ($file in $files) {
+  24:     $hash = Get-FileHash $file.FullName -Algorithm SHA256
+  25: 
+  26:     [pscustomobject]@{
+  27:         AssessmentID = $AssessmentId
+  28:         ArtifactPath = $file.FullName.Substring($workspaceRoot.Length).TrimStart('\')
+  29:         SHA256 = $hash.Hash
+  30:         SizeBytes = $file.Length
+  31:         ModifiedUTC = $file.LastWriteTimeUtc.ToString('o')
+  32:     }
+  33: }
+  34: 
+  35: $manifest | Export-Csv "$packageRoot\ASSESSMENT_MANIFEST.csv" -NoTypeInformation -Encoding UTF8
+  36: $manifest | ConvertTo-Json -Depth 10 | Set-Content "$packageRoot\ASSESSMENT_MANIFEST.json" -Encoding UTF8
+  37: 
+  38: $summary = @(
+  39:     '# ORYNTH Assessment Reproducibility Package',
+  40:     '',
+  41:     '```text',
+  42:     "Assessment ID: $AssessmentId",
+  43:     "Generated UTC: $((Get-Date).ToUniversalTime().ToString('o'))",
+  44:     "Artifact Count: $($manifest.Count)",
+  45:     'Hash Algorithm: SHA256',
+  46:     'Package Status: FROZEN',
+  47:     '```'
+  48: )
+  49: 
+  50: $summary | Set-Content "$packageRoot\REPRODUCIBILITY_PACKAGE.md" -Encoding UTF8
+  51: 
+  52: Write-Host "`nREPRODUCIBILITY PACKAGE GENERATED" -ForegroundColor Green
+  53: Write-Host "Artifacts: $($manifest.Count)" -ForegroundColor Green
+
+================================================================
+FILE: release\PUBLICATION_READINESS.md
+================================================================
+
+   1: # ORYNTH Audit Framework Publication Readiness
+   2: 
+   3: ## Publication Status
+   4: 
+   5: ```text
+   6: Framework Status: PUBLIC REFERENCE CANDIDATE
+   7: Framework Version: 1.0.0-draft
+   8: Control Catalog Version: 1.0.0
+   9: Conformance Profile: ORYNTH-CORE-1.0
+  10: ```
+  11: 
+  12: ## Publication Boundary
+  13: 
+  14: This release defines:
+  15: 
+  16: - canonical execution assurance controls
+  17: - assessment procedures
+  18: - evidence requirements
+  19: - findings and remediation mechanics
+  20: - validation requirements
+  21: - conformance classifications
+  22: - machine-readable schemas
+  23: - executable PowerShell assessment tooling
+  24: - reference assessment artifacts
+  25: 
+  26: This release does not represent:
+  27: 
+  28: - governmental certification
+  29: - statutory compliance certification
+  30: - legal advice
+  31: - financial audit opinion
+  32: - security penetration testing
+  33: - product endorsement
+  34: 
+  35: ## Required Final Actions
+  36: 
+  37: 1. Complete release validation.
+  38: 2. Review the public README.
+  39: 3. Confirm licensing.
+  40: 4. Tag the release candidate.
+  41: 5. Publish the release notes.
+  42: 6. Preserve the release manifest.
+
+================================================================
+FILE: release\RELEASE_CHECKLIST.md
+================================================================
+
+   1: # ORYNTH Audit Framework Release Checklist
+   2: 
+   3: ## Repository Integrity
+   4: 
+   5: - [ ] Required root documents exist
+   6: - [ ] Required directories exist
+   7: - [ ] JSON files parse successfully
+   8: - [ ] PowerShell scripts parse successfully
+   9: - [ ] CSV registers contain headers
+  10: - [ ] Artifact manifest is current
+  11: 
+  12: ## Control Integrity
+  13: 
+  14: - [ ] Fifteen canonical controls exist
+  15: - [ ] Every control has source authority
+  16: - [ ] Every control has required evidence
+  17: - [ ] Every control has a failure condition
+  18: - [ ] Every control has a not-assessable condition
+  19: - [ ] Every control has traceability
+  20: 
+  21: ## Operational Integrity
+  22: 
+  23: - [ ] Assessment initialization passes
+  24: - [ ] Evidence registration passes
+  25: - [ ] Control evaluation passes
+  26: - [ ] Finding creation passes
+  27: - [ ] Remediation creation passes
+  28: - [ ] Validation closure passes
+  29: - [ ] Conformance determination passes
+  30: - [ ] Audit report generation passes
+  31: - [ ] Reproducibility package generation passes
+  32: 
+  33: ## Publication Integrity
+  34: 
+  35: - [ ] Version declared
+  36: - [ ] Changelog updated
+  37: - [ ] Governance documents present
+  38: - [ ] Conformance profile present
+  39: - [ ] Reference assessment present
+  40: - [ ] Release validation passes
+  41: - [ ] Git working tree clean
+
+================================================================
+FILE: release\RELEASE_NOTES_v1.0.0-rc1.md
+================================================================
+
+   1: # ORYNTH Audit Framework v1.0.0-rc1
+   2: 
+   3: ## Release Classification
+   4: 
+   5: ```text
+   6: Release Type: PUBLIC REFERENCE CANDIDATE
+   7: Version: 1.0.0-rc1
+   8: Control Catalog Version: 1.0.0
+   9: Conformance Profile: ORYNTH-CORE-1.0
+  10: ```
+  11: 
+  12: ## Included
+  13: 
+  14: - constitutional audit purpose and scope
+  15: - fifteen canonical controls
+  16: - evidence model
+  17: - assessment procedure
+  18: - findings classification
+  19: - remediation and validation models
+  20: - conformance determination model
+  21: - traceability matrix
+  22: - machine-readable control catalog
+  23: - JSON schemas
+  24: - operational CSV registers
+  25: - PowerShell assessment engine
+  26: - reference non-conformant assessment
+  27: - reproducibility manifests
+  28: - governance and release policies
+  29: 
+  30: ## Release Candidate Constraint
+  31: 
+  32: This release candidate is intended for public review, implementation testing,
+  33: control mapping, reproducibility testing, and technical feedback before final 1.0.0 release.
+
+================================================================
+FILE: tests\Test-Phase3Engine.ps1
+================================================================
+
+   1: $ErrorActionPreference = 'Stop'
+   2: $repoRoot = Split-Path $PSScriptRoot -Parent
+   3: $failures = [System.Collections.Generic.List[string]]::new()
+   4: 
+   5: $requiredEngineFiles = @(
+   6:     'engine\New-OrynthAssessment.ps1',
+   7:     'engine\Add-ControlEvaluation.ps1',
+   8:     'engine\Get-ConformanceDetermination.ps1',
+   9:     'engine\New-ReproducibilityPackage.ps1',
+  10:     'catalog\CONTROL_CATALOG.json',
+  11:     'catalog\CONTROL_CATALOG.csv',
+  12:     'schemas\ASSESSMENT_CONFIGURATION_SCHEMA.json'
+  13: )
+  14: 
+  15: foreach ($file in $requiredEngineFiles) {
+  16:     if (-not (Test-Path "$repoRoot\$file")) {
+  17:         $failures.Add("Missing Phase 3 artifact: $file")
+  18:     }
+  19: }
+  20: 
+  21: try {
+  22:     $catalog = Get-Content "$repoRoot\catalog\CONTROL_CATALOG.json" -Raw | ConvertFrom-Json
+  23: }
+  24: catch {
+  25:     $failures.Add('Machine-readable control catalog is invalid JSON.')
+  26: }
+  27: 
+  28: if ($catalog.control_count -ne 15) {
+  29:     $failures.Add("Expected 15 controls but found $($catalog.control_count).")
+  30: }
+  31: 
+  32: $duplicateControls = $catalog.controls | Group-Object control_id | Where-Object Count -gt 1
+  33: 
+  34: foreach ($duplicate in $duplicateControls) {
+  35:     $failures.Add("Duplicate control ID: $($duplicate.Name)")
+  36: }
+  37: 
+  38: foreach ($control in $catalog.controls) {
+  39:     if (-not $control.requirement) {
+  40:         $failures.Add("Control lacks requirement: $($control.control_id)")
+  41:     }
+  42: 
+  43:     if (-not $control.failure_condition) {
+  44:         $failures.Add("Control lacks failure condition: $($control.control_id)")
+  45:     }
+  46: 
+  47:     if (-not $control.not_assessable_condition) {
+  48:         $failures.Add("Control lacks not-assessable condition: $($control.control_id)")
+  49:     }
+  50: 
+  51:     if ($control.required_evidence.Count -lt 1) {
+  52:         $failures.Add("Control lacks required evidence: $($control.control_id)")
+  53:     }
+  54: }
+  55: 
+  56: foreach ($script in Get-ChildItem "$repoRoot\engine" -Filter *.ps1 -File) {
+  57:     $tokens = $null
+  58:     $errors = $null
+  59:     [System.Management.Automation.Language.Parser]::ParseFile(
+  60:         $script.FullName,
+  61:         [ref]$tokens,
+  62:         [ref]$errors
+  63:     ) | Out-Null
+  64: 
+  65:     foreach ($error in $errors) {
+  66:         $failures.Add("PowerShell parse failure in $($script.Name): $($error.Message)")
+  67:     }
+  68: }
+  69: 
+  70: if ($failures.Count -gt 0) {
+  71:     Write-Host "`nPHASE 3 ENGINE VALIDATION: FAIL" -ForegroundColor Red
+  72:     $failures | ForEach-Object { Write-Host " - $_" -ForegroundColor Red }
+  73:     exit 1
+  74: }
+  75: 
+  76: Write-Host "`nPHASE 3 ENGINE VALIDATION: PASS" -ForegroundColor Green
+  77: Write-Host "Controls: $($catalog.control_count)" -ForegroundColor Green
+  78: Write-Host "Engine scripts: $((Get-ChildItem "$repoRoot\engine" -Filter *.ps1 -File).Count)" -ForegroundColor Green
+
+================================================================
+FILE: tests\Test-Phase4Engine.ps1
+================================================================
+
+   1: $ErrorActionPreference = 'Stop'
+   2: $repoRoot = Split-Path $PSScriptRoot -Parent
+   3: $failures = [System.Collections.Generic.List[string]]::new()
+   4: 
+   5: $requiredScripts = @(
+   6:     'Add-EvidenceRecord.ps1',
+   7:     'Add-AuditFinding.ps1',
+   8:     'Add-RemediationRecord.ps1',
+   9:     'Add-ValidationRecord.ps1',
+  10:     'New-AuditReport.ps1'
+  11: )
+  12: 
+  13: foreach ($scriptName in $requiredScripts) {
+  14:     $path = "$repoRoot\engine\$scriptName"
+  15: 
+  16:     if (-not (Test-Path $path)) {
+  17:         $failures.Add("Missing engine script: $scriptName")
+  18:         continue
+  19:     }
+  20: 
+  21:     $tokens = $null
+  22:     $errors = $null
+  23: 
+  24:     [System.Management.Automation.Language.Parser]::ParseFile(
+  25:         $path,
+  26:         [ref]$tokens,
+  27:         [ref]$errors
+  28:     ) | Out-Null
+  29: 
+  30:     foreach ($error in $errors) {
+  31:         $failures.Add("$scriptName parse failure: $($error.Message)")
+  32:     }
+  33: }
+  34: 
+  35: $requiredRegisters = @(
+  36:     'EVIDENCE_REGISTER.csv',
+  37:     'CONTROL_EVALUATION_REGISTER.csv',
+  38:     'FINDING_REGISTER.csv',
+  39:     'GAP_REGISTER.csv',
+  40:     'WORKLIST.csv',
+  41:     'REMEDIATION_REGISTER.csv',
+  42:     'VALIDATION_REGISTER.csv',
+  43:     'CONFORMANCE_REGISTER.csv'
+  44: )
+  45: 
+  46: foreach ($registerName in $requiredRegisters) {
+  47:     $path = "$repoRoot\registers\$registerName"
+  48: 
+  49:     if (-not (Test-Path $path)) {
+  50:         $failures.Add("Missing register: $registerName")
+  51:     }
+  52:     elseif ((Get-Item $path).Length -eq 0) {
+  53:         $failures.Add("Empty register: $registerName")
+  54:     }
+  55: }
+  56: 
+  57: if ($failures.Count -gt 0) {
+  58:     Write-Host "`nPHASE 4 ENGINE VALIDATION: FAIL" -ForegroundColor Red
+  59:     $failures | ForEach-Object {
+  60:         Write-Host " - $_" -ForegroundColor Red
+  61:     }
+  62:     exit 1
+  63: }
+  64: 
+  65: Write-Host "`nPHASE 4 ENGINE VALIDATION: PASS" -ForegroundColor Green
+  66: Write-Host "Operational scripts: $($requiredScripts.Count)" -ForegroundColor Green
+  67: Write-Host "Operational registers: $($requiredRegisters.Count)" -ForegroundColor Green
+
+================================================================
+FILE: tests\Test-Phase5Release.ps1
+================================================================
+
+   1: $ErrorActionPreference = 'Stop'
+   2: $repoRoot = Split-Path $PSScriptRoot -Parent
+   3: $failures = [System.Collections.Generic.List[string]]::new()
+   4: 
+   5: $requiredFiles = @(
+   6:     'README.md',
+   7:     'VERSION',
+   8:     'CHANGELOG.md',
+   9:     'catalog\CONTROL_CATALOG.json',
+  10:     'catalog\CONTROL_CATALOG.csv',
+  11:     'profiles\ORYNTH_CORE_PROFILE.json',
+  12:     'profiles\ORYNTH_CORE_PROFILE.md',
+  13:     'governance\CONTROL_CHANGE_GOVERNANCE.md',
+  14:     'governance\VERSIONING_POLICY.md',
+  15:     'governance\INDEPENDENCE_REQUIREMENTS.md',
+  16:     'governance\CONTROL_DEPRECATION_POLICY.md',
+  17:     'docs\IMPLEMENTATION_GUIDE.md',
+  18:     'docs\ARCHITECTURE.md',
+  19:     'release\RELEASE_CHECKLIST.md',
+  20:     'release\PUBLICATION_READINESS.md',
+  21:     'release\RELEASE_NOTES_v1.0.0-rc1.md',
+  22:     'reference-assessment\reports\AUDIT_REPORT.md',
+  23:     'reference-assessment\reproducibility\ASSESSMENT_MANIFEST.json'
+  24: )
+  25: 
+  26: foreach ($relativePath in $requiredFiles) {
+  27:     $path = Join-Path $repoRoot $relativePath
+  28: 
+  29:     if (-not (Test-Path $path -PathType Leaf)) {
+  30:         $failures.Add("Missing required release artifact: $relativePath")
+  31:     }
+  32:     elseif ((Get-Item $path).Length -eq 0) {
+  33:         $failures.Add("Empty release artifact: $relativePath")
+  34:     }
+  35: }
+  36: 
+  37: $catalog = $null
+  38: $profile = $null
+  39: 
+  40: try {
+  41:     $catalog = Get-Content "$repoRoot\catalog\CONTROL_CATALOG.json" -Raw | ConvertFrom-Json
+  42: }
+  43: catch {
+  44:     $failures.Add('Control catalog is invalid JSON.')
+  45: }
+  46: 
+  47: try {
+  48:     $profile = Get-Content "$repoRoot\profiles\ORYNTH_CORE_PROFILE.json" -Raw | ConvertFrom-Json
+  49: }
+  50: catch {
+  51:     $failures.Add('Core profile is invalid JSON.')
+  52: }
+  53: 
+  54: if ($catalog -and $catalog.control_count -ne 15) {
+  55:     $failures.Add("Expected 15 catalog controls; found $($catalog.control_count).")
+  56: }
+  57: 
+  58: if ($catalog -and $profile) {
+  59:     $catalogIds = @($catalog.controls.control_id)
+  60:     $profileIds = @($profile.mandatory_controls)
+  61: 
+  62:     foreach ($controlId in $profileIds) {
+  63:         if ($catalogIds -notcontains $controlId) {
+  64:             $failures.Add("Profile references unknown control: $controlId")
+  65:         }
+  66:     }
+  67: 
+  68:     foreach ($controlId in $catalogIds) {
+  69:         if ($profileIds -notcontains $controlId) {
+  70:             $failures.Add("Catalog control missing from core profile: $controlId")
+  71:         }
+  72:     }
+  73: }
+  74: 
+  75: $traceability = Import-Csv "$repoRoot\registers\TRACEABILITY_REGISTER.csv"
+  76: 
+  77: if ($catalog) {
+  78:     foreach ($control in $catalog.controls) {
+  79:         if ($traceability.ControlID -notcontains $control.control_id) {
+  80:             $failures.Add("Missing traceability record: $($control.control_id)")
+  81:         }
+  82:     }
+  83: }
+  84: 
+  85: Get-ChildItem $repoRoot -Recurse -Filter *.json -File |
+  86:     Where-Object { $_.FullName -notmatch '\\.git\\' } |
+  87:     ForEach-Object {
+  88:         try {
+  89:             Get-Content $_.FullName -Raw | ConvertFrom-Json | Out-Null
+  90:         }
+  91:         catch {
+  92:             $failures.Add("Invalid JSON: $($_.FullName)")
+  93:         }
+  94:     }
+  95: 
+  96: Get-ChildItem "$repoRoot\engine","$repoRoot\tests" -Recurse -Filter *.ps1 -File |
+  97:     ForEach-Object {
+  98:         $tokens = $null
+  99:         $errors = $null
+ 100: 
+ 101:         [System.Management.Automation.Language.Parser]::ParseFile(
+ 102:             $_.FullName,
+ 103:             [ref]$tokens,
+ 104:             [ref]$errors
+ 105:         ) | Out-Null
+ 106: 
+ 107:         foreach ($error in $errors) {
+ 108:             $failures.Add("PowerShell parse failure in $($_.Name): $($error.Message)")
+ 109:         }
+ 110:     }
+ 111: 
+ 112: $manifestCsv = "$repoRoot\ARTIFACT_MANIFEST.csv"
+ 113: $manifestJson = "$repoRoot\ARTIFACT_MANIFEST.json"
+ 114: 
+ 115: if (-not (Test-Path $manifestCsv)) {
+ 116:     $failures.Add('Artifact CSV manifest is missing.')
+ 117: }
+ 118: 
+ 119: if (-not (Test-Path $manifestJson)) {
+ 120:     $failures.Add('Artifact JSON manifest is missing.')
+ 121: }
+ 122: 
+ 123: if ($failures.Count -gt 0) {
+ 124:     Write-Host "`nPHASE 5 RELEASE VALIDATION: FAIL" -ForegroundColor Red
+ 125: 
+ 126:     $failures | ForEach-Object {
+ 127:         Write-Host " - $_" -ForegroundColor Red
+ 128:     }
+ 129: 
+ 130:     exit 1
+ 131: }
+ 132: 
+ 133: Write-Host "`nPHASE 5 RELEASE VALIDATION: PASS" -ForegroundColor Green
+ 134: Write-Host "Canonical controls: $($catalog.control_count)" -ForegroundColor Green
+ 135: Write-Host "Profile controls: $($profile.mandatory_controls.Count)" -ForegroundColor Green
+ 136: Write-Host "Required release artifacts: $($requiredFiles.Count)" -ForegroundColor Green
+
+================================================================
+FILE: validation\FRAMEWORK_VALIDATION_RULES.md
+================================================================
+
+   1: # Framework Validation Rules
+   2: 
+   3: 1. Every canonical control must exist in the control register.
+   4: 2. Every canonical control must have traceability.
+   5: 3. Every JSON schema must parse.
+   6: 4. Every finding must reference a valid control.
+   7: 5. Every remediation must reference a valid finding.
+   8: 6. Every validation must reference a valid finding.
+   9: 7. Open blocking findings prevent conformance.
+  10: 8. Remediation closure requires validation.
+  11: 9. Conformance remains bounded to scope and version.
+
+================================================================
+FILE: validation\PHASE_2_VALIDATION.md
+================================================================
+
+   1: # Phase 2 Validation
+   2: 
+   3: ```text
+   4: Framework: ORYNTH Audit Framework
+   5: Version: 1.0.0-draft
+   6: Validation UTC: 2026-07-21T18:01:33.0219454Z
+   7: Canonical Controls: 15
+   8: Traceability Records: 15
+   9: JSON Schemas: 6
+  10: Registers: 11
+  11: Templates: 6
+  12: Manifest Artifacts: 45
+  13: Result: PASS
+  14: ```
+
+================================================================
+FILE: validation\PHASE_3_VALIDATION.md
+================================================================
+
+   1: # Phase 3 Executable Assessment Engine Validation
+   2: 
+   3: ```text
+   4: Framework: ORYNTH Audit Framework
+   5: Version: 1.0.0-draft
+   6: Validation UTC: 2026-07-21T18:05:29.6002428Z
+   7: Machine-Readable Controls: 15
+   8: Engine Scripts: 4
+   9: Test Scripts: 1
+  10: Reference Evidence Records: 3
+  11: Reference Evaluation Records: 15
+  12: Reference Findings: 3
+  13: Reference Classification: NON_CONFORMANT
+  14: Reference Manifest Artifacts: 6
+  15: Framework Manifest Artifacts: 62
+  16: JSON Validation: PASS
+  17: PowerShell Parse Validation: PASS
+  18: Engine Validation: PASS
+  19: Phase 3 Result: PASS
+  20: ```
+
+================================================================
+FILE: validation\PHASE_4_VALIDATION.md
+================================================================
+
+   1: # Phase 4 Operational Audit Engine Validation
+   2: 
+   3: ```text
+   4: Framework: ORYNTH Audit Framework
+   5: Framework Version: 1.0.0-draft
+   6: Validation UTC: 2026-07-21T18:10:19.9664120Z
+   7: Total Engine Scripts: 9
+   8: Phase 4 Operational Scripts: 5
+   9: Total Test Scripts: 2
+  10: Framework Manifest Artifacts: 69
+  11: Phase 3 Regression Validation: PASS
+  12: Phase 4 Engine Validation: PASS
+  13: PowerShell Parse Validation: PASS
+  14: Phase 4 Result: PASS
+  15: ```
+
+================================================================
+FILE: validation\PHASE_5_VALIDATION.md
+================================================================
+
+   1: # Phase 5 Publication and Release Validation
+   2: 
+   3: ```text
+   4: Framework: ORYNTH Audit Framework
+   5: Framework Version: 1.0.0-draft
+   6: Release Candidate: 1.0.0-rc1
+   7: Control Catalog Version: 1.0.0
+   8: Conformance Profile: ORYNTH-CORE-1.0
+   9: Validation UTC: 2026-07-21T18:15:12.2101428Z
+  10: Canonical Controls: 15
+  11: Critical Controls: 10
+  12: Governance Documents: 4
+  13: Release Documents: 3
+  14: Documentation Files: 2
+  15: Total Engine Scripts: 9
+  16: Total Test Scripts: 3
+  17: Manifest Artifacts: 82
+  18: Phase 3 Regression: PASS
+  19: Phase 4 Regression: PASS
+  20: JSON Validation: PASS
+  21: PowerShell Parse Validation: PASS
+  22: Control Profile Alignment: PASS
+  23: Traceability Coverage: PASS
+  24: Release Validation: PASS
+  25: Phase 5 Result: PASS
+  26: ```

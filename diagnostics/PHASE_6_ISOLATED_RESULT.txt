@@ -1,0 +1,14 @@
+﻿ORYNTH PHASE 6 ISOLATED EXECUTION RESULT
+Generated: 2026-07-21 14:27:26
+Test repository: C:\Users\18177\AppData\Local\Temp\orynth-phase6-isolated-test
+Exit code: -1
+AUDIT-9001 workspace created: False
+Control evaluation register created: False
+Control evaluations: 
+Finding register created: False
+Findings: 
+Conformance register created: False
+Classification: 
+
+EXECUTION LOG
+============================================================

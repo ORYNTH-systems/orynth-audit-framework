@@ -1,0 +1,5 @@
+﻿"Gate","Result","Detail"
+"PowerShell source parsing","PASS","POWERSHELL-PARSER-REVALIDATION-20260721-161801.csv"
+"Git-tracked file integrity","FAIL","2 missing tracked file(s)"
+"Control evaluation coverage","PASS","15 of 15 controls evaluated"
+"Phase 6 completion evidence","PASS","PHASE6-COMPLETION-EVIDENCE-20260721-160142"

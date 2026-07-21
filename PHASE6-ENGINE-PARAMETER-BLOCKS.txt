@@ -1,0 +1,131 @@
+﻿
+============================================================
+.\engine\Add-AuditFinding.ps1
+============================================================
+   1: param(
+   2:     [Parameter(Mandatory=$true)]
+   3:     [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+   4:     [string]$AssessmentId,
+   5: 
+   6:     [Parameter(Mandatory=$true)]
+   7:     [ValidatePattern('^[A-Z]{2}-[0-9]{2}$')]
+   8:     [string]$ControlId,
+   9: 
+  10:     [Parameter(Mandatory=$true)]
+  11:     [string]$Category,
+  12: 
+  13:     [Parameter(Mandatory=$true)]
+  14:     [string]$Title,
+  15: 
+  16:     [Parameter(Mandatory=$true)]
+  17:     [string]$Description,
+  18: 
+  19:     [Parameter(Mandatory=$true)]
+  20:     [ValidateSet('CRITICAL','HIGH','MODERATE','LOW','OBSERVATION')]
+  21:     [string]$Severity,
+  22: 
+  23:     [Parameter(Mandatory=$true)]
+  24:     [ValidateSet('BLOCKING','NON_BLOCKING','NON_BLOCKING_PENDING_REVIEW','INFORMATIONAL')]
+  25:     [string]$BlockingStatus,
+  26: 
+  27:     [Parameter(Mandatory=$true)]
+  28:     [string]$RequiredCorrection,
+  29: 
+  30:     [string]$AffectedArtifact = '',
+  31:     [string]$AffectedComponent = '',
+  32:     [string]$AffectedExecutionStage = 'CROSS_STAGE',
+  33:     [string]$CorrectionClass = 'GOVERNED_CORRECTION',
+  34:     [string]$CorrectionMethod = '',
+  35:     [string]$CorrectionAuthority = 'Audit Authority',
+  36:     [string[]]$EvidenceIds = @()
+  37: )
+
+============================================================
+.\engine\Add-RemediationRecord.ps1
+============================================================
+   1: param(
+   2:     [Parameter(Mandatory=$true)]
+   3:     [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+   4:     [string]$AssessmentId,
+   5: 
+   6:     [Parameter(Mandatory=$true)]
+   7:     [ValidatePattern('^FIND-[0-9]{4,}$')]
+   8:     [string]$FindingId,
+   9: 
+  10:     [Parameter(Mandatory=$true)]
+  11:     [string]$PlannedAction,
+  12: 
+  13:     [Parameter(Mandatory=$true)]
+  14:     [string]$ImplementationOwner,
+  15: 
+  16:     [Parameter(Mandatory=$true)]
+  17:     [string]$ApprovalAuthority,
+  18: 
+  19:     [Parameter(Mandatory=$true)]
+  20:     [datetime]$TargetDate,
+  21: 
+  22:     [string]$ValidationRequirement = 'Reperform the associated control evaluation.',
+  23:     [string]$ResidualRisk = ''
+  24: )
+
+============================================================
+.\engine\Add-ValidationRecord.ps1
+============================================================
+   1: param(
+   2:     [Parameter(Mandatory=$true)]
+   3:     [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+   4:     [string]$AssessmentId,
+   5: 
+   6:     [Parameter(Mandatory=$true)]
+   7:     [ValidatePattern('^FIND-[0-9]{4,}$')]
+   8:     [string]$FindingId,
+   9: 
+  10:     [Parameter(Mandatory=$true)]
+  11:     [string]$Validator,
+  12: 
+  13:     [Parameter(Mandatory=$true)]
+  14:     [string]$Method,
+  15: 
+  16:     [Parameter(Mandatory=$true)]
+  17:     [ValidateSet('VALIDATED','PARTIALLY_VALIDATED','FAILED_VALIDATION','NOT_VALIDATABLE')]
+  18:     [string]$Result,
+  19: 
+  20:     [Parameter(Mandatory=$true)]
+  21:     [ValidateSet('CLOSE','REOPEN','KEEP_OPEN','REMEDIATE_FURTHER','NOT_ASSESSABLE')]
+  22:     [string]$ClosureRecommendation,
+  23: 
+  24:     [string[]]$EvidenceIds = @(),
+  25:     [string[]]$TestCases = @(),
+  26:     [string]$ResidualRisk = '',
+  27:     [string]$RequiredFollowUp = ''
+  28: )
+
+============================================================
+.\engine\Get-ConformanceDetermination.ps1
+============================================================
+   1: param(
+   2:     [Parameter(Mandatory=$true)]
+   3:     [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+   4:     [string]$AssessmentId,
+   5: 
+   6:     [Parameter(Mandatory=$true)]
+   7:     [string]$Approver
+   8: )
+
+============================================================
+.\engine\New-AuditReport.ps1
+============================================================
+   1: param(
+   2:     [Parameter(Mandatory=$true)]
+   3:     [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+   4:     [string]$AssessmentId
+   5: )
+
+============================================================
+.\engine\New-ReproducibilityPackage.ps1
+============================================================
+   1: param(
+   2:     [Parameter(Mandatory=$true)]
+   3:     [ValidatePattern('^AUDIT-[0-9]{4,}$')]
+   4:     [string]$AssessmentId
+   5: )

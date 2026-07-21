@@ -1,0 +1,50 @@
+﻿{
+    "profile_id":  "ORYNTH-CORE-1.0",
+    "profile_name":  "ORYNTH Core Execution Assurance Profile",
+    "profile_version":  "1.0.0",
+    "framework_version":  "1.0.0-draft",
+    "control_catalog_version":  "1.0.0",
+    "status":  "CANONICAL_DRAFT",
+    "description":  "Minimum control set required for execution assurance conformance.",
+    "mandatory_controls":  [
+                               "EA-01",
+                               "EA-02",
+                               "EA-03",
+                               "AU-01",
+                               "PO-01",
+                               "DE-01",
+                               "TE-01",
+                               "EN-01",
+                               "EV-01",
+                               "EV-02",
+                               "UN-01",
+                               "HJ-01",
+                               "GV-01",
+                               "RP-01",
+                               "VD-01"
+                           ],
+    "critical_controls":  [
+                              "EA-01",
+                              "EA-02",
+                              "EA-03",
+                              "AU-01",
+                              "PO-01",
+                              "DE-01",
+                              "TE-01",
+                              "EN-01",
+                              "UN-01",
+                              "HJ-01"
+                          ],
+    "allowed_classifications":  [
+                                    "CONFORMANT",
+                                    "PARTIALLY_CONFORMANT",
+                                    "NON_CONFORMANT",
+                                    "NOT_ASSESSABLE"
+                                ],
+    "conformance_rules":  {
+                              "conformant":  "All mandatory controls satisfied and no unresolved blocking findings.",
+                              "partially_conformant":  "No critical control failure and one or more noncritical controls partially satisfied.",
+                              "non_conformant":  "Any critical control failure, unresolved blocking finding, or mandatory control failure.",
+                              "not_assessable":  "Mandatory evidence or control evaluation is missing or unverifiable."
+                          }
+}

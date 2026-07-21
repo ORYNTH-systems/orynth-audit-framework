@@ -113,3 +113,37 @@ ORYNTH Public Reference Release
 ├── Governance Model
 └── Reproducibility Model
 
+
+---
+
+## Executable Assessment Engine
+
+The repository includes PowerShell tooling for:
+
+- assessment initialization
+- evidence registration
+- control evaluation
+- finding and gap creation
+- remediation planning
+- independent validation
+- conformance determination
+- audit report generation
+- reproducibility package generation
+
+See:
+
+- `docs/IMPLEMENTATION_GUIDE.md`
+- `docs/ARCHITECTURE.md`
+- `profiles/ORYNTH_CORE_PROFILE.md`
+- `reference-assessment/`
+
+## Release Status
+
+```text
+Document Type: Technical Specification
+Status: Public Reference Candidate
+Framework Version: 1.0.0-draft
+Release Candidate: 1.0.0-rc1
+Control Catalog Version: 1.0.0
+Core Profile: ORYNTH-CORE-1.0
+```

@@ -131,9 +131,25 @@
         "ArtifactPath":  "CHANGELOG.md",
         "ArtifactType":  "MARKDOWN",
         "FrameworkVersion":  "1.0.0-draft",
-        "SHA256":  "7B2ACE032ADD380E02CDBBDE8C455459E7326B44B1537B6846090B3BF7F14A1D",
-        "SizeBytes":  139,
-        "ModifiedUTC":  "2026-07-21T17:32:23.9800669Z"
+        "SHA256":  "1903159286BA91E2E91AF35DBEDE9C10F25C16540846659020A861A91FD18B61",
+        "SizeBytes":  607,
+        "ModifiedUTC":  "2026-07-21T18:15:11.4820417Z"
+    },
+    {
+        "ArtifactPath":  "docs\\ARCHITECTURE.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "CFC0DA1D3B327C98513460A366AB1AFF0B2944E08BC78CA39B493BF5847981E3",
+        "SizeBytes":  1099,
+        "ModifiedUTC":  "2026-07-21T18:15:10.9320654Z"
+    },
+    {
+        "ArtifactPath":  "docs\\IMPLEMENTATION_GUIDE.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "9D8DF20F8E4F70BA25533BFF087086C2C11CB82B9B216A7E0BC80AF93B2D5C74",
+        "SizeBytes":  2702,
+        "ModifiedUTC":  "2026-07-21T18:15:10.7980857Z"
     },
     {
         "ArtifactPath":  "engine\\Add-AuditFinding.ps1",
@@ -216,6 +232,38 @@
         "ModifiedUTC":  "2026-07-21T18:01:32.4907600Z"
     },
     {
+        "ArtifactPath":  "governance\\CONTROL_CHANGE_GOVERNANCE.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "4750499876B02250C16CF4A661622CDF9571B7D61DA694AAFC0BF94F66861F1A",
+        "SizeBytes":  1176,
+        "ModifiedUTC":  "2026-07-21T18:15:10.0180554Z"
+    },
+    {
+        "ArtifactPath":  "governance\\CONTROL_DEPRECATION_POLICY.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "2D27BFECBE257E6E1F80C3C899E270A983892BD45C65D8D9898124C72E980B83",
+        "SizeBytes":  565,
+        "ModifiedUTC":  "2026-07-21T18:15:10.0220621Z"
+    },
+    {
+        "ArtifactPath":  "governance\\INDEPENDENCE_REQUIREMENTS.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "73AF13C01B906A7B17971B8D036539E920C886A7AFB90823AB4947DC1ED7EBAD",
+        "SizeBytes":  1013,
+        "ModifiedUTC":  "2026-07-21T18:15:10.0379277Z"
+    },
+    {
+        "ArtifactPath":  "governance\\VERSIONING_POLICY.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "CF114C03A168543BFBD7F4D94CD73226A3EFF4E71BCB9DF5DF5FD8C4B1B4EBC6",
+        "SizeBytes":  958,
+        "ModifiedUTC":  "2026-07-21T18:15:10.0220621Z"
+    },
+    {
         "ArtifactPath":  "INITIALIZATION_VALIDATION.md",
         "ArtifactType":  "MARKDOWN",
         "FrameworkVersion":  "1.0.0-draft",
@@ -240,12 +288,28 @@
         "ModifiedUTC":  "2026-07-21T18:01:32.4446205Z"
     },
     {
+        "ArtifactPath":  "profiles\\ORYNTH_CORE_PROFILE.json",
+        "ArtifactType":  "JSON",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "BCB2E64192F7700378BE6E95E2BB86F017C3E807387281B0C759600C5260C2C3",
+        "SizeBytes":  2366,
+        "ModifiedUTC":  "2026-07-21T18:15:10.1883413Z"
+    },
+    {
+        "ArtifactPath":  "profiles\\ORYNTH_CORE_PROFILE.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "4C0BB0A134DCC8E7182FD97C88DB79C6133F5BC53DA0F47524A77D4E8DD4CEC4",
+        "SizeBytes":  1028,
+        "ModifiedUTC":  "2026-07-21T18:15:10.2970792Z"
+    },
+    {
         "ArtifactPath":  "README.md",
         "ArtifactType":  "MARKDOWN",
         "FrameworkVersion":  "1.0.0-draft",
-        "SHA256":  "54AF8CDAF2BECCD041AF5EF863FE6A44317E51AE5A0033E06A828B137B16964A",
-        "SizeBytes":  3205,
-        "ModifiedUTC":  "2026-07-21T17:32:23.9682370Z"
+        "SHA256":  "3E0BFE35DDF8C8F5B271D82A23B0549C4D996CF7154036DAF06A6EEC88BEEE09",
+        "SizeBytes":  3920,
+        "ModifiedUTC":  "2026-07-21T18:15:11.3712454Z"
     },
     {
         "ArtifactPath":  "reference-assessment\\ASSESSMENT_CONFIGURATION.json",
@@ -400,6 +464,30 @@
         "ModifiedUTC":  "2026-07-21T18:01:31.6006555Z"
     },
     {
+        "ArtifactPath":  "release\\PUBLICATION_READINESS.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "93B1828483F95E92FDAC61AE4E45E5B1ABFF916E2A62E839FD28008DF1E77B30",
+        "SizeBytes":  1006,
+        "ModifiedUTC":  "2026-07-21T18:15:10.5799169Z"
+    },
+    {
+        "ArtifactPath":  "release\\RELEASE_CHECKLIST.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "8FA009A65DFBEA4315748981A7DA2785D001668C0649929A1315B2FEF8BFFF85",
+        "SizeBytes":  1202,
+        "ModifiedUTC":  "2026-07-21T18:15:10.5648019Z"
+    },
+    {
+        "ArtifactPath":  "release\\RELEASE_NOTES_v1.0.0-rc1.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "3768AB9ACF9B3B6F29CEFAAED7FFD4118F9EB20A547F0F42C851525B2FB5456C",
+        "SizeBytes":  896,
+        "ModifiedUTC":  "2026-07-21T18:15:10.5568685Z"
+    },
+    {
         "ArtifactPath":  "schemas\\ASSESSMENT_CONFIGURATION_SCHEMA.json",
         "ArtifactType":  "JSON",
         "FrameworkVersion":  "1.0.0-draft",
@@ -520,6 +608,14 @@
         "ModifiedUTC":  "2026-07-21T18:10:19.2161682Z"
     },
     {
+        "ArtifactPath":  "tests\\Test-Phase5Release.ps1",
+        "ArtifactType":  "POWERSHELL",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "F1F0C3CB7A7C638F388FA9DA93296EA366A91DB3A042F3415F49F67C2FF2C61B",
+        "SizeBytes":  4259,
+        "ModifiedUTC":  "2026-07-21T18:15:11.2101428Z"
+    },
+    {
         "ArtifactPath":  "validation\\FRAMEWORK_VALIDATION_RULES.md",
         "ArtifactType":  "MARKDOWN",
         "FrameworkVersion":  "1.0.0-draft",
@@ -550,6 +646,14 @@
         "SHA256":  "D820D28EC433E5242F9EEDEA23800D8E64415504649D73B3D80A71B3419E3EC3",
         "SizeBytes":  420,
         "ModifiedUTC":  "2026-07-21T18:10:19.9864131Z"
+    },
+    {
+        "ArtifactPath":  "validation\\PHASE_5_VALIDATION.md",
+        "ArtifactType":  "MARKDOWN",
+        "FrameworkVersion":  "1.0.0-draft",
+        "SHA256":  "9EDA7D07C7766BB4FA49DD04AADB2A1DBA31A4256E45577B49DE6EAF67D81FE7",
+        "SizeBytes":  688,
+        "ModifiedUTC":  "2026-07-21T18:15:12.2376206Z"
     },
     {
         "ArtifactPath":  "VERSION",
